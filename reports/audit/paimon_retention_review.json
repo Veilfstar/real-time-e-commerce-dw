@@ -1,0 +1,26 @@
+{
+  "asset": "dwd.dwd_trade_order_item",
+  "before_snapshot_exclusive": 5,
+  "snapshot_range": [
+    1,
+    4
+  ],
+  "consumers": [],
+  "tags": [
+    [
+      "backfill_88dbadc77a22e4090a07",
+      4
+    ],
+    [
+      "backfill_e886a7295823450e4d09",
+      4
+    ]
+  ],
+  "blockers": [
+    "Requested boundary would leave no current snapshot",
+    "No registered Paimon consumer progress",
+    "Tag backfill_88dbadc77a22e4090a07 protects snapshot 4",
+    "Tag backfill_e886a7295823450e4d09 protects snapshot 4"
+  ],
+  "status": "BLOCKED"
+}

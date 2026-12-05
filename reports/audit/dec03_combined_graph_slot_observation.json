@@ -1,0 +1,9 @@
+{
+  "registered_c_graph_jobs": 47,
+  "streaming_jobs": 45,
+  "minimum_streaming_slots_at_parallelism_one": 45,
+  "reported_slots_total": 40,
+  "reported_slots_free": 22,
+  "currently_running_registered_streams": 18,
+  "additional_slots_required_at_existing_graph_minimum": 5
+}

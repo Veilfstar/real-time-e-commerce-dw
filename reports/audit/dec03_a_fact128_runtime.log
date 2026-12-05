@@ -1,0 +1,40 @@
+Saved and paused 18 B/C jobs for the A-batch rebuild
+Verified 18 B/C jobs after the maintenance window
+Traceback (most recent call last):
+  File "[workspace]\local-state\python-deps\pymysql\connections.py", line 789, in _read_bytes
+    data = self._rfile.read(num_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[profile]\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "[workspace]\ecommerce\a_rebuild.py", line 431, in <module>
+    evidence = rehearse(args.run_id, args.startup_timeout_seconds, args.settle_timeout_seconds)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[workspace]\ecommerce\a_rebuild.py", line 334, in rehearse
+    cursor.execute("SELECT COUNT(*) FROM replay_event WHERE source_table='orders' AND provenance='olist_source'")
+  File "[workspace]\local-state\python-deps\pymysql\cursors.py", line 153, in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+  File "[workspace]\local-state\python-deps\pymysql\cursors.py", line 322, in _query
+    conn.query(q)
+  File "[workspace]\local-state\python-deps\pymysql\connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[workspace]\local-state\python-deps\pymysql\connections.py", line 826, in _read_query_result
+    result.read()
+  File "[workspace]\local-state\python-deps\pymysql\connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[workspace]\local-state\python-deps\pymysql\connections.py", line 751, in _read_packet
+    packet_header = self._read_bytes(4)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "[workspace]\local-state\python-deps\pymysql\connections.py", line 795, in _read_bytes
+    raise err.OperationalError(
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query (timed out)')

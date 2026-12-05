@@ -1,0 +1,128 @@
+{
+  "cdc_geolocation": {
+    "job_id": "f56367c72e4fbf69ac3f451c3b02cd5f",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2600,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/f56367c72e4fbf69ac3f451c3b02cd5f/chk-2600"
+  },
+  "cdc_order_payments": {
+    "job_id": "0d2366bef9902dd34bb64c760be57935",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2605,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/0d2366bef9902dd34bb64c760be57935/chk-2605"
+  },
+  "cdc_reviews": {
+    "job_id": "d624c2bd42ba033a77e991a30c77358b",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2619,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/d624c2bd42ba033a77e991a30c77358b/chk-2619"
+  },
+  "dwd_order_review": {
+    "job_id": "d03b08cfd1735eb2b0cc5ca3373fe97d",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2571,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/d03b08cfd1735eb2b0cc5ca3373fe97d/chk-2571"
+  },
+  "dwd_trade_logistics": {
+    "job_id": "5bd604542b7fec0e427092de796ac676",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2591,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/5bd604542b7fec0e427092de796ac676/chk-2591"
+  },
+  "dwd_trade_payment": {
+    "job_id": "5d364a67d86602b3f0db18e5ee23317f",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2570,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/5d364a67d86602b3f0db18e5ee23317f/chk-2570"
+  },
+  "dws_customer_lifetime": {
+    "job_id": "c39873a20c3d444c7f05c8e387d5ddaf",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2580,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/c39873a20c3d444c7f05c8e387d5ddaf/chk-2580"
+  },
+  "dws_customer_trade_1d": {
+    "job_id": "bcd2f2710e7bd00b1a80d008546d6010",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2581,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/bcd2f2710e7bd00b1a80d008546d6010/chk-2581"
+  },
+  "dws_logistics_region_1d": {
+    "job_id": "a66bb3b93d714c827ed2247f9814cae3",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2554,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/a66bb3b93d714c827ed2247f9814cae3/chk-2554"
+  },
+  "dws_payment_type_1d": {
+    "job_id": "0aedda4026a2e607e4efbe281aa16ee1",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2548,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/0aedda4026a2e607e4efbe281aa16ee1/chk-2548"
+  },
+  "dws_review_order_1d": {
+    "job_id": "2207c8cebc5eede231b7090d0e185b9b",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2556,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/2207c8cebc5eede231b7090d0e185b9b/chk-2556"
+  },
+  "dws_trade_region_1d": {
+    "job_id": "ff609bf50dc589ac232f42acf6540fa3",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2574,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/ff609bf50dc589ac232f42acf6540fa3/chk-2574"
+  },
+  "sync_dws_customer_lifetime": {
+    "job_id": "cfeb46e0f9f7f86b964e3f5066d84885",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2544,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/cfeb46e0f9f7f86b964e3f5066d84885/chk-2544"
+  },
+  "sync_dws_customer_trade_1d": {
+    "job_id": "9753eb9075eb209cc062899e410a3212",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2548,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/9753eb9075eb209cc062899e410a3212/chk-2548"
+  },
+  "sync_dws_logistics_region_1d": {
+    "job_id": "d5420fb8823eb0735d978fd2120570af",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2525,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/d5420fb8823eb0735d978fd2120570af/chk-2525"
+  },
+  "sync_dws_payment_type_1d": {
+    "job_id": "94f12635437d02b061e5603eb0892772",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2509,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/94f12635437d02b061e5603eb0892772/chk-2509"
+  },
+  "sync_dws_review_order_1d": {
+    "job_id": "0f734863be41d56f77f4588700b1895b",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2518,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/0f734863be41d56f77f4588700b1895b/chk-2518"
+  },
+  "sync_dws_trade_region_1d": {
+    "job_id": "ed3154d26550d4e04563e1c95553a0fb",
+    "release": "local-test-extensions-v1",
+    "state": "RUNNING",
+    "checkpoint_id": 2536,
+    "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/ed3154d26550d4e04563e1c95553a0fb/chk-2536"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "status": "FAILED",
+  "source_hdfs_snapshot": "/warehouse/paimon/test/.snapshot/recovery_dec03_core",
+  "restored_warehouse": "/backfill/warehouse_dec03_core_restore",
+  "layers": [
+    "ods",
+    "dim",
+    "dwd",
+    "dws",
+    "quality",
+    "audit"
+  ],
+  "source_restore": "ecommerce_source_dec02_restore",
+  "serving_restore": "ecommerce_doris_dec02_restore",
+  "ods_baseline_snapshot_ids": {
+    "ods_customer": 3,
+    "ods_review": 3,
+    "ods_trade_order": 3,
+    "ods_trade_order_item": 3,
+    "ods_trade_payment": 4,
+    "ods_product": 3,
+    "ods_seller": 3,
+    "ods_geolocation": 9,
+    "ods_category_translation": 3
+  },
+  "mysql_fingerprint": {
+    "customers": "99441",
+    "reviews": "99224",
+    "orders": "99441",
+    "order_items": "112650",
+    "order_payments": "103886",
+    "products": "32951",
+    "sellers": "3095",
+    "geolocation": "1000163",
+    "category_translation": "71",
+    "item_centavos": "1359164370.00",
+    "freight_centavos": "225190954.00",
+    "payment_centavos": "1600887212.00",
+    "replay_events": "1550922"
+  },
+  "reused_hdfs_snapshot": true,
+  "archive_bytes": 546385920,
+  "archive_sha256": "3a1817f9b9be240e95caf7de25e83acc4fe3a2ce104f2f08276d7c4877db2269",
+  "phase": "reconcile_paimon",
+  "error_type": "FlinkError"
+}

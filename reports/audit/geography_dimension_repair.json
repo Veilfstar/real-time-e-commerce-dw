@@ -1,0 +1,30 @@
+{
+  "run_id": "dec02-geo-repair",
+  "boundary": "1970dbf2d2cbff38313dc7d11045d24db83376367f114d475f906f13eb075b3f",
+  "old_snapshot": 2,
+  "rollback_tag": "before_geo_repair_7cdf12ea41de6e",
+  "stage_job": "ee0c77c7b75844c08eabf13c056ed432",
+  "publish_job": "2e6ecb03601cf421077f43481fed0473",
+  "validation": {
+    "rule_id": "Q27",
+    "version": 1,
+    "asset": "dim.dim_geography",
+    "checked": 19025,
+    "failed": 0,
+    "status": "PASS",
+    "evidence": {
+      "snapshots": {
+        "ods.ods_geolocation": 9,
+        "ods.ods_customer": 3,
+        "ods.ods_trade_order": 3,
+        "dim.dim_geography": 4
+      },
+      "key_differences": 0,
+      "source_orders": 99441,
+      "mapped_orders": 99441,
+      "distinct_mapped_orders": 99441,
+      "unknown_orders": 278,
+      "matched_orders": 99163
+    }
+  }
+}

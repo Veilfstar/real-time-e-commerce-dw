@@ -1,0 +1,102 @@
+{
+  "anomalies": {
+    "carrier_before_approval": 1359,
+    "delivery_before_carrier": 23
+  },
+  "baseline_differences": {},
+  "canceled_orders": 625,
+  "counts": {
+    "category_translation": 71,
+    "customers": 99441,
+    "geolocation": 1000163,
+    "order_items": 112650,
+    "order_payments": 103886,
+    "orders": 99441,
+    "products": 32951,
+    "reviews": 99224,
+    "sellers": 3095
+  },
+  "delivered_item_centavos": 1322149811,
+  "delivered_orders": 96478,
+  "freight_centavos": 225190954,
+  "geolocation_redundant_rows": 261831,
+  "item_centavos": 1359164370,
+  "missing_fields": {
+    "category_translation": {},
+    "customers": {},
+    "geolocation": {},
+    "order_items": {},
+    "order_payments": {},
+    "orders": {
+      "order_approved_at": 160,
+      "order_delivered_carrier_date": 1783,
+      "order_delivered_customer_date": 2965
+    },
+    "products": {
+      "product_category_name": 610,
+      "product_description_lenght": 610,
+      "product_height_cm": 2,
+      "product_length_cm": 2,
+      "product_name_lenght": 610,
+      "product_photos_qty": 610,
+      "product_weight_g": 2,
+      "product_width_cm": 2
+    },
+    "reviews": {
+      "review_comment_message": 58247,
+      "review_comment_title": 87656
+    },
+    "sellers": {}
+  },
+  "missing_order_milestones": {
+    "order_approved_at": 160,
+    "order_delivered_carrier_date": 1783,
+    "order_delivered_customer_date": 2965
+  },
+  "orders_without_items": 775,
+  "orders_without_payments": 1,
+  "orphaned_foreign_keys": {
+    "category_translation": {},
+    "customers": {},
+    "geolocation": {},
+    "order_items": {},
+    "order_payments": {},
+    "orders": {},
+    "products": {
+      "product_category_name": 13
+    },
+    "reviews": {},
+    "sellers": {}
+  },
+  "payment_centavos": 1600887212,
+  "payment_item_differences": 303,
+  "primary_key_duplicates": {
+    "category_translation": 0,
+    "customers": 0,
+    "geolocation": 0,
+    "order_items": 0,
+    "order_payments": 0,
+    "orders": 0,
+    "products": 0,
+    "reviews": 0,
+    "sellers": 0
+  },
+  "products_missing_category": 610,
+  "purchase_end": "2018-10-17 17:30:18",
+  "purchase_start": "2016-09-04 21:15:19",
+  "review_composite_repeated": 0,
+  "review_id_repeated": 814,
+  "source_sha256": {
+    "category_translation": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+    "customers": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+    "geolocation": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+    "order_items": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+    "order_payments": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+    "orders": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "products": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    "reviews": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+    "sellers": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+  },
+  "total_rows": 1550922,
+  "unique_customers": 96096
+}

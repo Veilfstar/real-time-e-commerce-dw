@@ -1,0 +1,43 @@
+name: ecommerce-lakehouse
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    ports:
+      - "127.0.0.1:19090:9090"
+    volumes:
+      - ./monitoring/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yaml:/etc/prometheus/alerts.yaml:ro
+      - ${DS_PROMETHEUS_TARGET_FILE:-./monitoring/dolphinscheduler-targets.yaml}:/etc/prometheus/dolphinscheduler-targets.yaml:ro
+      - prometheus:/prometheus
+  alertmanager:
+    image: prom/alertmanager:v0.28.1@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+    volumes:
+      - ./monitoring/alertmanager.yaml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager:/alertmanager
+  alert-receiver:
+    image: python:3.12.12-alpine@sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+    command: ["python", "-u", "/app/webhook.py"]
+    user: "65534:65534"
+    read_only: true
+    volumes:
+      - ./monitoring/webhook.py:/app/webhook.py:ro
+  grafana:
+    image: grafana/grafana:12.3.0@sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-13300}:3000"
+    volumes:
+      - ./monitoring/grafana-datasources.yaml:/etc/grafana/provisioning/datasources/platform.yaml:ro
+      - ./monitoring/grafana-dashboards.yaml:/etc/grafana/provisioning/dashboards/platform.yaml:ro
+      - ../dashboards/grafana:/etc/grafana/lakehouse-dashboards:ro
+      - grafana:/var/lib/grafana
+volumes:
+  prometheus:
+  alertmanager:
+  grafana:
+networks:
+  default:
+    name: ecommerce-lakehouse-net
+    external: true

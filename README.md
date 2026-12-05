@@ -34,7 +34,9 @@
 - 异地独立数据服务与控制面的联合恢复待验收。现有证据覆盖同一宿主机上的双 Flink 集群和隔离命名空间恢复。
 - 测试环境中历史损坏的 Checkpoint 文件仍待处置。
 
-完整验收记录位于项目工作区的 `reports/acceptance/status.md`，逐项实测记录位于 `reports/audit/`。
+详见[逐项验收记录](reports/acceptance/status.md)、[实测证据](reports/audit/)和[组件版本锁](versions.lock.yaml)。
+
+仓库包含源码、基础设施配置、调度定义、测试与验收证据。原始数据导入在本地进行。数据 ZIP 中须包含源契约指定的九个 CSV，导入器逐文件核对 SHA-256，并写入本地数据目录。运行时配置和账号凭据通过环境变量注入。
 
 ## 本地测试环境
 

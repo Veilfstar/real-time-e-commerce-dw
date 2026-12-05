@@ -1,0 +1,293 @@
+{
+  "status": "PASS",
+  "batches": {
+    "B": {
+      "status": "PASS",
+      "requests": [
+        {
+          "label": "approve_verified_stage",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "same_approver_denied",
+          "status": 409,
+          "detail": "BACKFILL_DISTINCT_OPERATOR_REQUIRED"
+        },
+        {
+          "label": "switch_and_rollback",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "idempotent_publish",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "read_audit",
+          "status": 200,
+          "detail": null
+        }
+      ],
+      "publication": {
+        "id": "dec04-pay-generation-v2",
+        "run_id": "dec04-b-wf09-july",
+        "scenario": "ecommerce_dec04_v2_pay_scenario",
+        "manifest_sha": "534fb56abc9222166c10680a4323c21ab9c60b5e7dd4daba8616849ced72fffb",
+        "boundary_sha": "b1445b14027bbd86c8128c6289760ce12ae0b17e6efc15ae5320c1864821ef26",
+        "approved_by": "local-quality",
+        "executed_by": "local-release",
+        "status": "ROLLED_BACK",
+        "evidence": {
+          "job_ids": [
+            "fd7369a9a918b0a246370beb6cf1e86c",
+            "b5b4991b0d220ecf20a4ded0f328849b",
+            "af10ae85062f9caf4284e6f810176ffb"
+          ],
+          "scenario": "ecommerce_dec04_v2_pay_scenario",
+          "generation": "staging.payment_generation_e9bb7a0094adc66b",
+          "staged_run": "dec04-b-wf09-july",
+          "copy_job_id": "55dc0576d965990cc9411482766171a2",
+          "serving_view": "ecommerce_dec04_v2_pay_scenario.payment_active",
+          "source_asset": "dwd.dwd_trade_payment",
+          "target_asset": "dws.dws_payment_type_1d",
+          "backfill_days": 31,
+          "validated_days": 633,
+          "backfill_groups": 124,
+          "isolated_source": "staging.payment_source_e9bb7a0094adc66b",
+          "source_snapshot": 4,
+          "validated_groups": 2276,
+          "post_switch_events": [
+            {
+              "row": [
+                "2018-12-01",
+                "credit_card",
+                "25.30",
+                1
+              ],
+              "operation": "insert"
+            },
+            {
+              "row": [
+                "2018-12-01",
+                "debit_card",
+                "31.90",
+                1
+              ],
+              "operation": "update"
+            },
+            {
+              "row": null,
+              "operation": "delete"
+            }
+          ],
+          "serving_view_switched": true,
+          "previous_serving_table": "ecommerce_test.dws_payment_type_1d",
+          "serving_view_rolled_back": true
+        },
+        "approved_at": "2026-12-04T07:09:34.900292",
+        "finished_at": "2026-12-04T07:12:28.083112"
+      },
+      "rollback_verified": true
+    },
+    "C": {
+      "status": "PASS",
+      "requests": [
+        {
+          "label": "approve_verified_stage",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "same_approver_denied",
+          "status": 409,
+          "detail": "BACKFILL_DISTINCT_OPERATOR_REQUIRED"
+        },
+        {
+          "label": "switch_and_rollback",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "idempotent_publish",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "read_audit",
+          "status": 200,
+          "detail": null
+        }
+      ],
+      "publication": {
+        "id": "dec04-review-generation-v2",
+        "run_id": "dec04-c-wf09-july",
+        "scenario": "ecommerce_dec04_v2_review_scenario",
+        "manifest_sha": "534fb56abc9222166c10680a4323c21ab9c60b5e7dd4daba8616849ced72fffb",
+        "boundary_sha": "306bcad723b27f01b48c132290d0c0604f5487db069e7468899ae97d1e6100d1",
+        "approved_by": "local-quality",
+        "executed_by": "local-release",
+        "status": "ROLLED_BACK",
+        "evidence": {
+          "job_ids": [
+            "7ecf09c7cd6043f0e551b79cf3e1895b",
+            "333f0768cef8f7d49a9f46d5bcbd26bc",
+            "f8b9aa4822f4ae13dabb28d7ea7f27af"
+          ],
+          "scenario": "ecommerce_dec04_v2_review_scenario",
+          "generation": "staging.review_generation_96718101bf909a57",
+          "staged_run": "dec04-c-wf09-july",
+          "copy_job_id": "6409b9cfe7307f884b118ea817cf7195",
+          "serving_view": "ecommerce_dec04_v2_review_scenario.review_active",
+          "source_asset": "dwd.dwd_order_review",
+          "target_asset": "dws.dws_review_order_1d",
+          "backfill_days": 31,
+          "validated_days": 636,
+          "backfill_groups": 31,
+          "isolated_source": "staging.review_source_96718101bf909a57",
+          "source_snapshot": 4,
+          "validated_groups": 636,
+          "post_switch_events": [
+            {
+              "row": [
+                "2018-12-01",
+                5,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "operation": "insert"
+            },
+            {
+              "row": [
+                "2018-12-01",
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "operation": "update"
+            },
+            {
+              "row": null,
+              "operation": "delete"
+            }
+          ],
+          "serving_view_switched": true,
+          "previous_serving_table": "ecommerce_test.dws_review_order_1d",
+          "serving_view_rolled_back": true
+        },
+        "approved_at": "2026-12-04T07:12:28.301058",
+        "finished_at": "2026-12-04T07:15:34.811565"
+      },
+      "rollback_verified": true
+    },
+    "A": {
+      "status": "PASS",
+      "requests": [
+        {
+          "label": "approve_verified_stage",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "same_approver_denied",
+          "status": 409,
+          "detail": "BACKFILL_DISTINCT_OPERATOR_REQUIRED"
+        },
+        {
+          "label": "switch_and_rollback",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "idempotent_publish",
+          "status": 200,
+          "detail": null
+        },
+        {
+          "label": "read_audit",
+          "status": 200,
+          "detail": null
+        }
+      ],
+      "publication": {
+        "id": "dec04-trade-generation-v2",
+        "run_id": "dec04-api-backfill-july",
+        "scenario": "ecommerce_dec04_v2_trade_scenario",
+        "manifest_sha": "534fb56abc9222166c10680a4323c21ab9c60b5e7dd4daba8616849ced72fffb",
+        "boundary_sha": "44e3227e3aa66c80a30ba218dc80fc386f42b073b4a02e3f667f4481879858dd",
+        "approved_by": "local-quality",
+        "executed_by": "local-release",
+        "status": "ROLLED_BACK",
+        "evidence": {
+          "job_ids": [
+            "bf167706c45571f089e4f0a46690cf4a",
+            "fdaae438d3a3fb6fb694b09fb7e23b92",
+            "9edcc45fb2c6120e6ecd3c2851a6e5e8"
+          ],
+          "scenario": "ecommerce_dec04_v2_trade_scenario",
+          "generation": "staging.trade_generation_59e2da90fc8dd9c1",
+          "staged_run": "dec04-api-backfill-july",
+          "copy_job_id": "6c3e5b7411ccbdc6140561ec0c1d39f4",
+          "serving_view": "ecommerce_dec04_v2_trade_scenario.trade_amount_active",
+          "source_asset": "dwd.dwd_trade_order_item",
+          "target_asset": "dws.dws_trade_amount_1d",
+          "backfill_days": 31,
+          "validated_days": 616,
+          "backfill_groups": 31,
+          "isolated_source": "staging.trade_source_59e2da90fc8dd9c1",
+          "source_snapshot": 4,
+          "validated_groups": 616,
+          "post_switch_events": [
+            {
+              "row": [
+                "2018-12-01",
+                "25.30",
+                "25.30",
+                "2.10",
+                1
+              ],
+              "operation": "insert"
+            },
+            {
+              "row": [
+                "2018-12-01",
+                "31.90",
+                "0.00",
+                "2.10",
+                1
+              ],
+              "operation": "update"
+            },
+            {
+              "row": null,
+              "operation": "delete"
+            }
+          ],
+          "serving_view_switched": true,
+          "previous_serving_table": "ecommerce_test.dws_trade_amount_1d",
+          "serving_view_rolled_back": true
+        },
+        "approved_at": "2026-12-04T07:15:35.072752",
+        "finished_at": "2026-12-04T07:18:27.946955"
+      },
+      "rollback_verified": true
+    }
+  },
+  "manifest": {
+    "sha256": "534fb56abc9222166c10680a4323c21ab9c60b5e7dd4daba8616849ced72fffb",
+    "git_sha": "e06a98c7af91c2589960e619379e172c737d3ca7",
+    "intent": "rehearsal"
+  },
+  "original_streams_running": 18
+}

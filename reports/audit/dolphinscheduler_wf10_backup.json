@@ -1,0 +1,19 @@
+{
+  "workflow_instance": 7,
+  "workflow_state": "SUCCESS",
+  "tasks": [
+    {
+      "name": "verify_backup",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "backup_registry",
+      "state": "SUCCESS"
+    }
+  ],
+  "backup": {
+    "database": "ecommerce_control_test",
+    "sha256": "106f8ae07f3049af7d93d4399efd4b1f2b8c59419364ddbbcf82ca432bd1c2f9",
+    "bytes": 36380
+  }
+}

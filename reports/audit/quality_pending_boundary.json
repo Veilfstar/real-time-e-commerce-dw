@@ -1,0 +1,4 @@
+{
+  "status": "PENDING_BOUNDARY",
+  "reason": "PENDING_BOUNDARY: missing reconciled replay boundary for this batch"
+}

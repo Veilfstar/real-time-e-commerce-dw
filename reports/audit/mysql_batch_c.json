@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "customers": 99441,
+    "reviews": 99224,
+    "orders": 99441,
+    "order_items": 112650,
+    "order_payments": 103886,
+    "products": 32951,
+    "sellers": 3095,
+    "geolocation": 1000163,
+    "category_translation": 71
+  },
+  "metrics": {
+    "item_centavos": 1359164370,
+    "freight_centavos": 225190954,
+    "delivered_item_centavos": 1322149811,
+    "delivered_orders": 96478,
+    "canceled_orders": 625,
+    "unique_customers": 96096,
+    "payment_centavos": 1600887212
+  },
+  "differences": {},
+  "binlog": {
+    "enabled": true,
+    "format": "ROW",
+    "row_image": "FULL",
+    "server_id": 501
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "actual": {
+    "payments": 103886,
+    "payment_centavos": "1600887212.00",
+    "customers": 93358,
+    "lifetime_orders": 96478,
+    "logistics_total_seconds": 77773790568,
+    "logistics_samples": 96446,
+    "on_time_samples": 96470,
+    "on_time_orders": 89936,
+    "review_count": 99224,
+    "review_score_sum": 405471,
+    "review_bad_count": 14575,
+    "geography_ods": 1000163,
+    "region_orders": 99441,
+    "region_item_centavos": "1359164370.00"
+  },
+  "differences": {}
+}

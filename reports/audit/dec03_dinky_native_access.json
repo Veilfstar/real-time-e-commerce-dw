@@ -1,0 +1,31 @@
+{
+  "tenant": 34,
+  "user": "dec03developer_dfaa7b",
+  "checks": [
+    {
+      "operation": "developer_task_catalogue",
+      "http": 401,
+      "native_code": null,
+      "matched": false
+    },
+    {
+      "operation": "developer_debug",
+      "http": 401,
+      "native_code": null,
+      "matched": false
+    },
+    {
+      "operation": "developer_user_admin_denial",
+      "http": 200,
+      "native_code": 5,
+      "matched": true
+    },
+    {
+      "operation": "unassigned_tenant_denial",
+      "http": 200,
+      "native_code": 0,
+      "matched": false
+    }
+  ],
+  "status": "FAILED"
+}

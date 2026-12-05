@@ -1,0 +1,30 @@
+{
+  "workflow_instance": 6,
+  "workflow_state": "SUCCESS",
+  "task": "stage",
+  "task_state": "SUCCESS",
+  "result": {
+    "actual": [
+      [
+        7092,
+        "895507.22",
+        "867953.46",
+        "163220.81"
+      ]
+    ],
+    "job_id": "1d9cd5101d97b01d73e1aa5c7d19a563",
+    "expected": [
+      [
+        7092,
+        "895507.22",
+        "867953.46",
+        "163220.81"
+      ]
+    ],
+    "snapshot_id": 4,
+    "snapshot_tag": "backfill_88dbadc77a22e4090a07",
+    "staging_asset": "staging.trade_amount_88dbadc77a22e4090a07",
+    "reconciled_days": 31,
+    "days_with_differences": []
+  }
+}

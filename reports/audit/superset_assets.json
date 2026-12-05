@@ -1,0 +1,22 @@
+{
+  "olist-trade": {
+    "id": 1,
+    "created": true,
+    "charts": 1
+  },
+  "olist-products": {
+    "id": 2,
+    "created": true,
+    "charts": 2
+  },
+  "olist-sellers": {
+    "id": 3,
+    "created": true,
+    "charts": 1
+  },
+  "olist-replay": {
+    "id": 4,
+    "created": true,
+    "charts": 1
+  }
+}

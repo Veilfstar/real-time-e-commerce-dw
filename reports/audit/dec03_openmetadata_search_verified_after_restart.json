@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "project": "ecommerce-om-restore-dec03native",
+  "archive_sha256": "d1e618266ed092558c4a76f39fee22b1c44bd5b5171051317b13757c9cb4a4dc",
+  "restored_postgresql": {
+    "tables": 68,
+    "pipelines": 1,
+    "relationships": 378,
+    "glossary_terms": 8,
+    "quality_cases": 20
+  },
+  "reindex_http": [
+    200
+  ],
+  "before_indexed": {
+    "tables": 0,
+    "pipelines": 0,
+    "glossary_terms": 0,
+    "quality_cases": 0
+  },
+  "after_search_only_restart": {
+    "tables": {
+      "expected": 68,
+      "indexed": 68,
+      "missing_ids": []
+    },
+    "pipelines": {
+      "expected": 1,
+      "indexed": 1,
+      "missing_ids": []
+    },
+    "glossary_terms": {
+      "expected": 8,
+      "indexed": 8,
+      "missing_ids": []
+    },
+    "quality_cases": {
+      "expected": 20,
+      "indexed": 20,
+      "missing_ids": []
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "workflow": "drill_failure_notification_ab9e01f34b",
+  "definition_code": 191246061461248,
+  "instance_id": 19,
+  "state": "FAILURE",
+  "failed_task_id": 48,
+  "warning_group_id": 3,
+  "blocked_task": "blocked_downstream",
+  "delivery": {
+    "received_at": "2026-12-02T06:48:59.194700+00:00",
+    "source": "dolphinscheduler",
+    "records": [
+      {
+        "projectCode": 191178018015104,
+        "projectName": "olist_lakehouse",
+        "processId": 19,
+        "processName": "drill_failure_notification_ab9e01f34b-1-20261202144853128",
+        "processDefinitionCode": 191246061461248,
+        "taskName": "intentional_failure",
+        "taskState": "FAILURE"
+      }
+    ]
+  }
+}

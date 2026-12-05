@@ -1,0 +1,15 @@
+{
+  "bytes": 128582,
+  "sha256": "844cb96433696264bc05a394429f381ce90584043d0818b515d5f8e144074d07",
+  "source": {
+    "databases": 11,
+    "tables": 45,
+    "storage_descriptors": 45
+  },
+  "restore_database": "metastore_dec02_restore",
+  "restored": {
+    "databases": 11,
+    "tables": 45,
+    "storage_descriptors": 45
+  }
+}

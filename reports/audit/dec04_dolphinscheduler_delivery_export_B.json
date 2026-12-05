@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "project": "olist_v21_delivery_dec04",
+  "project_code": 191405372355328,
+  "batch": "B",
+  "matches_source": true,
+  "workflows": {
+    "WF01_release_B": {
+      "code": 191405450699520,
+      "version": 1,
+      "tasks": 5,
+      "dependencies": 4,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF02_dimension_init_B": {
+      "code": 191405450751744,
+      "version": 1,
+      "tasks": 1,
+      "dependencies": 0,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF03_replay_B": {
+      "code": 191405450824448,
+      "version": 1,
+      "tasks": 3,
+      "dependencies": 2,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF04_stream_health_B": {
+      "code": 191405451211520,
+      "version": 1,
+      "tasks": 38,
+      "dependencies": 0,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF05_quality_daily_B": {
+      "code": 191405451271936,
+      "version": 1,
+      "tasks": 3,
+      "dependencies": 2,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF06_metadata_lineage_B": {
+      "code": 191405451330304,
+      "version": 1,
+      "tasks": 3,
+      "dependencies": 2,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF07_semantic_release_B": {
+      "code": 191405451363072,
+      "version": 1,
+      "tasks": 1,
+      "dependencies": 0,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF08_lakehouse_maintenance_B": {
+      "code": 191405451406080,
+      "version": 1,
+      "tasks": 1,
+      "dependencies": 0,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF09_backfill_B": {
+      "code": 191405451434752,
+      "version": 1,
+      "tasks": 1,
+      "dependencies": 0,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF10_backup_restore_B": {
+      "code": 191405451501312,
+      "version": 1,
+      "tasks": 2,
+      "dependencies": 1,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF11_serve_verify_B": {
+      "code": 191405451544320,
+      "version": 1,
+      "tasks": 2,
+      "dependencies": 1,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    },
+    "WF12_stop_restore_B": {
+      "code": 191405451741952,
+      "version": 1,
+      "tasks": 4,
+      "dependencies": 3,
+      "scheduled": false,
+      "graph_matches_source": true,
+      "scripts_match_source": true
+    }
+  },
+  "sha256": "9cc97ff28d74306b79f841bb38b5db09fde2467f40992393416b657c2b502658",
+  "native_export": "scheduler/exports/olist_lakehouse_B.json",
+  "all_offline": true
+}

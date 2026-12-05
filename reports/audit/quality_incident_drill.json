@@ -1,0 +1,32 @@
+{
+  "scenario": "ecommerce_dec01_quality_scenario",
+  "failed": {
+    "checked": 1,
+    "failed": 1,
+    "rule_id": "Q04",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "status": "FAIL"
+  },
+  "passed": {
+    "checked": 1,
+    "failed": 0,
+    "rule_id": "Q04",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "status": "PASS"
+  },
+  "premature_closure": "Closure requires a newer passing result for the same asset and rule version",
+  "duplicate_failed_run_kept_one_incident": true,
+  "closure": {
+    "incident_id": 1,
+    "status": "CLOSED",
+    "resolution_run": "380dd0169992-passed"
+  },
+  "audit": {
+    "first_run": "380dd0169992-failed",
+    "last_failed_run": "380dd0169992-failed",
+    "closed_by": "scenario-operator",
+    "resolution_run": "380dd0169992-passed"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "project_code": 191422848746240,
+  "batches": {
+    "B": {
+      "workflow_count": 12,
+      "offline": true,
+      "export_sha256": "49097cfd9b918bc999924e24e87f150ad13e5ba882d2da4b3c2f3e8e83f31c05",
+      "verified_wf09": {
+        "code": 191422848868096,
+        "version": 1,
+        "tasks": 1,
+        "native_name": "WF09_backfill_B_import_20261204144614713",
+        "dependencies": 0,
+        "scheduled": false,
+        "graph_matches_source": true,
+        "scripts_match_source": true
+      }
+    },
+    "C": {
+      "workflow_count": 12,
+      "offline": true,
+      "export_sha256": "95e8bc8110adbb2d5f0bfddb5d7934bb3b553de17af907608606efa5918bf9a9",
+      "verified_wf09": {
+        "code": 191422849236736,
+        "version": 1,
+        "tasks": 1,
+        "native_name": "WF09_backfill_C_import_20261204144615073",
+        "dependencies": 0,
+        "scheduled": false,
+        "graph_matches_source": true,
+        "scripts_match_source": true
+      }
+    }
+  }
+}

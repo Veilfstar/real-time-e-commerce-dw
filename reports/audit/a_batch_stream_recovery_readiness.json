@@ -1,0 +1,222 @@
+{
+  "checkpoint_storage_healthy": true,
+  "savepoint_storage_healthy": true,
+  "jobs": {
+    "cdc_category_translation": {
+      "job_id": "4e6d780ab12062f8de6e5367ea76e61c",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/4e6d780ab12062f8de6e5367ea76e61c/chk-37",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "cdc_customers": {
+      "job_id": "f532824db8adf9b7298131331512b99a",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/f532824db8adf9b7298131331512b99a/chk-39",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "cdc_order_items": {
+      "job_id": "884d0db4070d0dcf49162610c9f321b6",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/884d0db4070d0dcf49162610c9f321b6/chk-37",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "cdc_orders": {
+      "job_id": "57c5aa7f0ba10a3ab5c63ec47c9f7ea8",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/57c5aa7f0ba10a3ab5c63ec47c9f7ea8/chk-41",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "cdc_products": {
+      "job_id": "3f4714eff82ca95706a937a383880da2",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/3f4714eff82ca95706a937a383880da2/chk-38",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "cdc_replay_event": {
+      "job_id": "548c9d20341cf6aebaf6083af8822b3c",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/548c9d20341cf6aebaf6083af8822b3c/chk-36",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "cdc_sellers": {
+      "job_id": "97506cdcef9908be8a47bc61a1af1ac5",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/97506cdcef9908be8a47bc61a1af1ac5/chk-38",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "dim_category": {
+      "job_id": "2d89fede8c7d4b2df382ff401c0a9bcf",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "dim_customer": {
+      "job_id": "3367070d68a1e772da2d76821a4ea5a6",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/3367070d68a1e772da2d76821a4ea5a6/chk-36",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "dim_product": {
+      "job_id": "d50e19450183c6ce71eafffa65f2b091",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "dim_seller": {
+      "job_id": "3dbc0145e0ee849e30e83aceb26343d7",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/3dbc0145e0ee849e30e83aceb26343d7/chk-36",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "dwd_trade_order": {
+      "job_id": "350b7e53af7a1487d9b436231324751d",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "dwd_trade_order_item": {
+      "job_id": "40631e8753c55db57aeeb9de1b8813c9",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "dws_replay_ingest_1min": {
+      "job_id": "58d7fe52a7ba2aa70895f9098e534d5c",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/58d7fe52a7ba2aa70895f9098e534d5c/chk-35",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "dws_trade_amount_1d": {
+      "job_id": "6fc7ffb586263901848f6fef0960d491",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "dws_trade_category_1d": {
+      "job_id": "67ddc49d2028daa106287777c938eadf",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "dws_trade_order_1d": {
+      "job_id": "28b56480f922cc9e7ddddb935957fbb7",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "dws_trade_product_1d": {
+      "job_id": "20c905780222437265e7c171cffc896c",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "dws_trade_seller_1d": {
+      "job_id": "5da0eb3a03d8fb80936fcaa0158d21c5",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "quarantine_item": {
+      "job_id": "04de4fab8da042d5cf8393eca0721826",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/04de4fab8da042d5cf8393eca0721826/chk-35",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "quarantine_order": {
+      "job_id": "e4e0460b9ef6beb54d269a7410addf52",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/e4e0460b9ef6beb54d269a7410addf52/chk-34",
+      "same_version_savepoint": null,
+      "status": "CANDIDATE"
+    },
+    "sync_dws_replay_ingest_1min": {
+      "job_id": "fa40a6c73706ce55efbae8e26f507f71",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "sync_dws_trade_amount_1d": {
+      "job_id": "99555deb468d83a9eac7db52d6d6e7ac",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "sync_dws_trade_category_1d": {
+      "job_id": "ffc65bc1afa0c14103d985102746e569",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "sync_dws_trade_order_1d": {
+      "job_id": "3838d6a2f3bec14086ff54c4c3e03f36",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "sync_dws_trade_product_1d": {
+      "job_id": "2ea1e36da3d77551c5d6e1048a53cc8c",
+      "registered_state": "FAILED",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    },
+    "sync_dws_trade_seller_1d": {
+      "job_id": "032cbd7069399f655da33bbc86d25b5e",
+      "registered_state": "RUNNING",
+      "release": "local-test-v1",
+      "archive_checkpoint": null,
+      "same_version_savepoint": null,
+      "status": "NO_HEALTHY_METADATA"
+    }
+  }
+}

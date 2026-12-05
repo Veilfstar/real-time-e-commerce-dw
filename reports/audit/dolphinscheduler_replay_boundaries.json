@@ -1,0 +1,38 @@
+{
+  "instances": [
+    {
+      "id": 8,
+      "name": "WF02_dimension_init-2-20261201205507235",
+      "state": "SUCCESS",
+      "tasks": [
+        {
+          "name": "import_dimensions",
+          "state": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "WF03_replay_C-1-20261201205509271",
+      "state": "SUCCESS",
+      "tasks": [
+        {
+          "name": "reconcile_boundary",
+          "state": "SUCCESS"
+        },
+        {
+          "name": "import_review_and_geography",
+          "state": "SUCCESS"
+        },
+        {
+          "name": "import_payments",
+          "state": "SUCCESS"
+        },
+        {
+          "name": "import_trade",
+          "state": "SUCCESS"
+        }
+      ]
+    }
+  ]
+}

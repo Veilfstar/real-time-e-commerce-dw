@@ -1,0 +1,35 @@
+{
+  "dashboard": "ecommerce-lakehouse",
+  "panel": "DolphinScheduler 运行与队列",
+  "queries": [
+    "ds_workflow_instance_running",
+    "ds_worker_execute_queue_size",
+    "increase(ds_task_dispatch_failure_count_total[5m])"
+  ],
+  "metrics": {
+    "up{job=\"dolphinscheduler\"}": [
+      {
+        "instance": "ecommerce-lakehouse-scheduler-acceptance:12345",
+        "value": "1"
+      }
+    ],
+    "ds_workflow_instance_running": [
+      {
+        "instance": "ecommerce-lakehouse-scheduler-acceptance:12345",
+        "value": "0"
+      }
+    ],
+    "ds_worker_execute_queue_size": [
+      {
+        "instance": "ecommerce-lakehouse-scheduler-acceptance:12345",
+        "value": "0"
+      }
+    ],
+    "ds_task_dispatch_failure_count_total": [
+      {
+        "instance": "ecommerce-lakehouse-scheduler-acceptance:12345",
+        "value": "0"
+      }
+    ]
+  }
+}

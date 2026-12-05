@@ -1,0 +1,15 @@
+{
+  "source": {
+    "definitions": 19,
+    "workflow_instances": 14,
+    "task_instances": 42
+  },
+  "restored": {
+    "definitions": 19,
+    "workflow_instances": 14,
+    "task_instances": 42
+  },
+  "sha256": "4cd5dbadb546c668c0db83dcb8bd8fcb53d7bf772df23996c625c16bf430f53a",
+  "bytes": 133894,
+  "scheduler_restarted": true
+}

@@ -1,0 +1,40 @@
+{
+  "uid": "ecommerce-lakehouse",
+  "title": "Olist Lakehouse Operations",
+  "schemaVersion": 40,
+  "time": {"from": "now-6h", "to": "now"},
+  "refresh": "30s",
+  "panels": [
+    {
+      "type": "timeseries", "title": "Service scrape health", "id": 1,
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "ecommerce-prometheus"},
+      "targets": [{"refId": "A", "expr": "up{job=~\"flink|doris|dolphinscheduler\"}", "legendFormat": "{{instance}}"}]
+    },
+    {
+      "type": "timeseries", "title": "Flink checkpoint duration (milliseconds)", "id": 2,
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "ecommerce-prometheus"},
+      "targets": [{"refId": "A", "expr": "flink_jobmanager_job_lastCheckpointDuration", "legendFormat": "{{job_name}}"}]
+    },
+    {
+      "type": "timeseries", "title": "Checkpoint completions and failures", "id": 3,
+      "gridPos": {"x": 0, "y": 8, "w": 24, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "ecommerce-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "increase(flink_jobmanager_job_numberOfCompletedCheckpoints[5m])", "legendFormat": "{{job_name}} completed"},
+        {"refId": "B", "expr": "increase(flink_jobmanager_job_numberOfFailedCheckpoints[5m])", "legendFormat": "{{job_name}} failed"}
+      ]
+    },
+    {
+      "type": "timeseries", "title": "DolphinScheduler 运行与队列", "id": 4,
+      "gridPos": {"x": 0, "y": 16, "w": 24, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "ecommerce-prometheus"},
+      "targets": [
+        {"refId": "A", "expr": "ds_workflow_instance_running", "legendFormat": "运行中的工作流"},
+        {"refId": "B", "expr": "ds_worker_execute_queue_size", "legendFormat": "Worker 执行队列"},
+        {"refId": "C", "expr": "increase(ds_task_dispatch_failure_count_total[5m])", "legendFormat": "5 分钟任务派发失败"}
+      ]
+    }
+  ]
+}

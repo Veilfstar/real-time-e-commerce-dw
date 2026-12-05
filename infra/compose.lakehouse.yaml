@@ -1,0 +1,145 @@
+name: ecommerce-lakehouse
+x-hdfs: &hdfs
+  image: apache/hadoop:3.3.6@sha256:62a22627f35a1bbf29c721192c02fe311c93749cc43d51df01792b2ac40ff144
+  user: root
+x-flink: &flink
+  image: flink:1.18.1-scala_2.12-java11@sha256:f0e9ffd07f3d43291dfaf7e0609eb2871462193275d452affbe5fac091017ae3
+  environment:
+    HADOOP_CONF_DIR: /hadoop
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: jobmanager
+      rest.bind-address: 0.0.0.0
+      rest.address: jobmanager
+      execution.target: remote
+      jobmanager.memory.process.size: 1600m
+      taskmanager.memory.process.size: ${OLIST_TASKMANAGER_MEMORY:-4096m}
+      taskmanager.numberOfTaskSlots: ${OLIST_TASKMANAGER_SLOTS:-48}
+      metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+      metrics.reporter.prom.port: 9249
+      sql-gateway.endpoint.rest.address: 0.0.0.0
+      sql-gateway.endpoint.rest.port: 8083
+  volumes:
+    - ./hadoop:/hadoop:ro
+    - ../local-state/flink-libs:/opt/flink/usrlib:ro
+  depends_on:
+    hdfs-init:
+      condition: service_completed_successfully
+services:
+  namenode:
+    <<: *hdfs
+    hostname: namenode
+    entrypoint: ["/bin/bash", "-ec"]
+    command: ["test -f /var/lib/hadoop/name/current/VERSION || hdfs namenode -format -nonInteractive; exec hdfs namenode"]
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - namenode:/var/lib/hadoop/name
+    healthcheck:
+      test: ["CMD", "hdfs", "dfsadmin", "-safemode", "get"]
+      interval: 5s
+      timeout: 8s
+      retries: 30
+  datanode:
+    <<: *hdfs
+    hostname: datanode
+    entrypoint: ["/bin/bash", "-ec"]
+    command: ["exec hdfs datanode"]
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - datanode:/var/lib/hadoop/data
+    depends_on:
+      namenode:
+        condition: service_healthy
+  hdfs-init:
+    <<: *hdfs
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - >
+        hdfs dfsadmin -safemode wait;
+        hdfs dfs -mkdir -p /warehouse/paimon/test /warehouse/paimon/prod /flink/checkpoints/test /flink/checkpoints/prod /flink/savepoints/test /flink/savepoints/prod /backfill/staging;
+        hdfs dfs -chown -R flink /warehouse /flink /backfill;
+        hdfs dfs -chmod -R 755 /warehouse /flink /backfill
+    volumes:
+      - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    depends_on:
+      datanode:
+        condition: service_started
+  hive-metastore:
+    image: apache/hive:3.1.3@sha256:d102ba29ad07e93c303894896203a80b903c0001d80221f1cb9fea92dcac06e4
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - >
+        export HADOOP_CLIENT_OPTS="-Xmx1G
+        -Djavax.jdo.option.ConnectionDriverName=org.postgresql.Driver
+        -Djavax.jdo.option.ConnectionURL=jdbc:postgresql://hms-db:5432/hive
+        -Djavax.jdo.option.ConnectionUserName=hive
+        -Djavax.jdo.option.ConnectionPassword=$$HMS_DB_PASSWORD
+        -Dhive.metastore.warehouse.dir=hdfs://namenode:8020/warehouse/paimon";
+        /opt/hive/bin/schematool -dbType postgres -info >/tmp/hms-schema.log 2>&1
+        || /opt/hive/bin/schematool -dbType postgres -initSchema;
+        exec /opt/hive/bin/hive --skiphadoopversion --skiphbasecp --service metastore
+    environment:
+      HMS_DB_PASSWORD: ${HMS_DB_PASSWORD:?Set HMS_DB_PASSWORD}
+      HADOOP_CONF_DIR: /hadoop
+      HADOOP_USER_NAME: flink
+    volumes:
+      - ./hadoop:/hadoop:ro
+      - ../local-state/hive-libs/postgresql.jar:/opt/hive/lib/postgresql-9.4.1208.jre7.jar:ro
+    depends_on:
+      hdfs-init:
+        condition: service_completed_successfully
+      hms-db:
+        condition: service_healthy
+  hms-db:
+    image: postgres:16-alpine@sha256:44c4ee9810eff91f7eab4d822642e01115b1a9eccce4bcbdde7604752d68eac6
+    environment:
+      POSTGRES_DB: hive
+      POSTGRES_USER: hive
+      POSTGRES_PASSWORD: ${HMS_DB_PASSWORD:?Set HMS_DB_PASSWORD}
+    volumes:
+      - hms-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hive", "-d", "hive"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  jobmanager:
+    <<: *flink
+    command: ["bash", "-ec", "ln -sf /opt/flink/usrlib/*.jar /opt/flink/lib/; exec /docker-entrypoint.sh jobmanager"]
+    ports:
+      - "127.0.0.1:${FLINK_REST_PORT:-18081}:8081"
+  taskmanager:
+    <<: *flink
+    command: ["bash", "-ec", "ln -sf /opt/flink/usrlib/*.jar /opt/flink/lib/; exec /docker-entrypoint.sh taskmanager"]
+    depends_on:
+      jobmanager:
+        condition: service_started
+  sql-gateway:
+    <<: *flink
+    command:
+      - bash
+      - -ec
+      - ln -sf /opt/flink/usrlib/*.jar /opt/flink/lib/; exec /docker-entrypoint.sh /opt/flink/bin/sql-gateway.sh start-foreground -Dexecution.target=remote -Drest.address=jobmanager -Drest.port=8081
+    ports:
+      - "127.0.0.1:${FLINK_GATEWAY_PORT:-18083}:8083"
+    depends_on:
+      jobmanager:
+        condition: service_started
+      hive-metastore:
+        condition: service_started
+  doris:
+    image: apache/doris:all-in-one-4.1.3@sha256:82a5cabc7900ebcd3d080412d636c0cebd6602799fffe2605c652b2ea7d42609
+    hostname: doris
+    ports:
+      - "127.0.0.1:${DORIS_PORT:-19030}:9030"
+    volumes:
+      - doris-fe:/opt/apache-doris/fe/doris-meta
+      - doris-be:/opt/apache-doris/be/storage
+volumes:
+  namenode:
+  datanode:
+  hms-db:
+  doris-fe:
+  doris-be:

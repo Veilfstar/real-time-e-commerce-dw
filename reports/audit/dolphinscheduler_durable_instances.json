@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "name": "WF07_semantic_release-2-20261201202126668",
+    "state": "SUCCESS",
+    "commandType": "START_PROCESS",
+    "processDefinitionCode": 191178018637696,
+    "tasks": [
+      {
+        "id": 1,
+        "name": "metric_regression",
+        "state": "SUCCESS",
+        "retryTimes": 0
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "WF08_lakehouse_maintenance-2-20261201202127757",
+    "state": "SUCCESS",
+    "commandType": "START_PROCESS",
+    "processDefinitionCode": 191178018683776,
+    "tasks": [
+      {
+        "id": 2,
+        "name": "inspection",
+        "state": "SUCCESS",
+        "retryTimes": 0
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "drill_worker_retry_e60190370e13-1-20261201202541112",
+    "state": "SUCCESS",
+    "commandType": "START_PROCESS",
+    "processDefinitionCode": 191178282082176,
+    "tasks": [
+      {
+        "id": 6,
+        "name": "retry_once",
+        "state": "SUCCESS",
+        "retryTimes": 1
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "drill_upstream_gate_e60190370e13-1-20261201202542121",
+    "state": "FAILURE",
+    "commandType": "START_PROCESS",
+    "processDefinitionCode": 191178282121088,
+    "tasks": [
+      {
+        "id": 4,
+        "name": "upstream_failure",
+        "state": "FAILURE",
+        "retryTimes": 0
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "WF08_lakehouse_maintenance-3-20261201202600155",
+    "state": "SUCCESS",
+    "commandType": "SCHEDULER",
+    "processDefinitionCode": 191178018683776,
+    "tasks": [
+      {
+        "id": 5,
+        "name": "inspection",
+        "state": "SUCCESS",
+        "retryTimes": 0
+      }
+    ]
+  }
+]

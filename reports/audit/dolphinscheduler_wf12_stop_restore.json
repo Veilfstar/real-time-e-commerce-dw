@@ -1,0 +1,38 @@
+{
+  "workflow_instance": 12,
+  "state": "SUCCESS",
+  "tasks": [
+    {
+      "name": "reconcile",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191187336574688/1/12/23.log"
+    },
+    {
+      "name": "health",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191187336574688/1/12/22.log"
+    },
+    {
+      "name": "restore",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191187336574688/1/12/21.log"
+    },
+    {
+      "name": "stop",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191187336574688/1/12/20.log"
+    }
+  ],
+  "previous": {
+    "flink_job_id": "fcb0df16487d4c7a4ac0f3c6b918f48b",
+    "savepoint_uri": "hdfs://namenode:8020/flink/savepoints/test/savepoint-fcb0df-d7499504e4db",
+    "status": "FINISHED"
+  },
+  "restored": {
+    "flink_job_id": "20733a39ac4b7dda7e825997098229de",
+    "savepoint_uri": null,
+    "status": "RUNNING"
+  },
+  "running_extension_jobs": 18,
+  "completed_checkpoint": 1414
+}

@@ -1,0 +1,14 @@
+{
+  "failed_exit_code": 20,
+  "failed": {
+    "run_id": "380dd0169992-failed",
+    "critical_failures": [
+      "Q04"
+    ]
+  },
+  "passed_exit_code": 0,
+  "passed": {
+    "run_id": "380dd0169992-passed",
+    "critical_failures": []
+  }
+}

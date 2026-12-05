@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "temporary_jobs_by_batch": {
+    "B": {
+      "55dc0576d965990cc9411482766171a2": "FINISHED",
+      "fd7369a9a918b0a246370beb6cf1e86c": "CANCELED",
+      "b5b4991b0d220ecf20a4ded0f328849b": "CANCELED",
+      "af10ae85062f9caf4284e6f810176ffb": "CANCELED"
+    },
+    "C": {
+      "6409b9cfe7307f884b118ea817cf7195": "FINISHED",
+      "7ecf09c7cd6043f0e551b79cf3e1895b": "CANCELED",
+      "333f0768cef8f7d49a9f46d5bcbd26bc": "CANCELED",
+      "f8b9aa4822f4ae13dabb28d7ea7f27af": "CANCELED"
+    },
+    "A": {
+      "6c3e5b7411ccbdc6140561ec0c1d39f4": "FINISHED",
+      "bf167706c45571f089e4f0a46690cf4a": "CANCELED",
+      "fdaae438d3a3fb6fb694b09fb7e23b92": "CANCELED",
+      "9edcc45fb2c6120e6ecd3c2851a6e5e8": "CANCELED"
+    }
+  },
+  "original_running_jobs": {
+    "cdc_reviews": {
+      "job_id": "c40a7fdb10b7be39e2da21b3020ccc85",
+      "checkpoint_id": 4360
+    },
+    "cdc_order_payments": {
+      "job_id": "c6bd1f951a0fe4824352913e0b891d93",
+      "checkpoint_id": 4344
+    },
+    "cdc_geolocation": {
+      "job_id": "63df18dd377ed7e6784de661153e4a97",
+      "checkpoint_id": 4337
+    },
+    "dwd_trade_logistics": {
+      "job_id": "49754365ee37c9281e2205cd4fc58a1b",
+      "checkpoint_id": 4319
+    },
+    "dws_customer_trade_1d": {
+      "job_id": "fd1595de3bf388d14b3878fb5c3c256d",
+      "checkpoint_id": 4305
+    },
+    "dws_customer_lifetime": {
+      "job_id": "1ee427849e42da87a0e94d4b16076e22",
+      "checkpoint_id": 4303
+    },
+    "dws_trade_region_1d": {
+      "job_id": "4116b21e1ea711800b360878335bd8f2",
+      "checkpoint_id": 4293
+    },
+    "dwd_trade_payment": {
+      "job_id": "3433bf69647df411f095224855938c04",
+      "checkpoint_id": 4297
+    },
+    "dwd_order_review": {
+      "job_id": "fc99fe045301e5f338b497c5562f01d0",
+      "checkpoint_id": 4301
+    },
+    "dws_logistics_region_1d": {
+      "job_id": "6d460bbd78c65b76227bcc0ea93f0710",
+      "checkpoint_id": 4271
+    },
+    "sync_dws_customer_trade_1d": {
+      "job_id": "64065eec33904a787b5f01c8c896ede8",
+      "checkpoint_id": 4258
+    },
+    "sync_dws_customer_lifetime": {
+      "job_id": "d03b1b84cab6559373bc0c5e1957bed2",
+      "checkpoint_id": 4253
+    },
+    "sync_dws_trade_region_1d": {
+      "job_id": "aec1221e3fa8d3957937d29dd4809b3d",
+      "checkpoint_id": 4240
+    },
+    "dws_payment_type_1d": {
+      "job_id": "1a34b9338c72cc1845b816b0d4ffa16c",
+      "checkpoint_id": 4265
+    },
+    "dws_review_order_1d": {
+      "job_id": "9f946039582f5d6da858cd8ca65e1723",
+      "checkpoint_id": 4280
+    },
+    "sync_dws_logistics_region_1d": {
+      "job_id": "a63d61440b606aeddd613389d4dcb11c",
+      "checkpoint_id": 4228
+    },
+    "sync_dws_payment_type_1d": {
+      "job_id": "0c066838f8aea0b2432bf3362ffcc921",
+      "checkpoint_id": 4214
+    },
+    "sync_dws_review_order_1d": {
+      "job_id": "a3bc9b47c7796736aaae2380fa2f93bc",
+      "checkpoint_id": 4231
+    }
+  }
+}

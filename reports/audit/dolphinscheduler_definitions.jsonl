@@ -1,0 +1,12 @@
+{"workflow": "WF01_release", "code": 191136359319744, "triggered": false}
+{"workflow": "WF02_dimension_init", "code": 191136499435712, "triggered": false}
+{"workflow": "WF03_replay", "code": 191136499719360, "triggered": false}
+{"workflow": "WF04_stream_health", "code": 191136500235456, "triggered": false}
+{"workflow": "WF05_quality_daily", "code": 191136500478144, "triggered": false}
+{"workflow": "WF06_metadata_lineage", "code": 191136500801728, "triggered": false}
+{"workflow": "WF07_semantic_release", "code": 191136500897984, "triggered": false}
+{"workflow": "WF08_lakehouse_maintenance", "code": 191136500990144, "triggered": false}
+{"workflow": "WF09_backfill", "code": 191136501114048, "triggered": false}
+{"workflow": "WF10_backup_restore", "code": 191136501187776, "triggered": false}
+{"workflow": "WF11_serve_verify", "code": 191136501305536, "triggered": false}
+{"workflow": "WF12_stop_restore", "code": 191136501397696, "triggered": false}

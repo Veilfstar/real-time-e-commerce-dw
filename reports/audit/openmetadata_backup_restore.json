@@ -1,0 +1,19 @@
+{
+  "bytes": 1069093,
+  "sha256": "d1e618266ed092558c4a76f39fee22b1c44bd5b5171051317b13757c9cb4a4dc",
+  "source": {
+    "tables": 68,
+    "pipelines": 1,
+    "relationships": 378,
+    "glossary_terms": 8,
+    "quality_cases": 20
+  },
+  "restore_database": "openmetadata_dec02_restore",
+  "restored": {
+    "tables": 68,
+    "pipelines": 1,
+    "relationships": 378,
+    "glossary_terms": 8,
+    "quality_cases": 20
+  }
+}

@@ -1,0 +1,47 @@
+services:
+  postgresql:
+    container_name: ${OM_RESTORE_PREFIX:-ecommerce-openmetadata-restore}-db
+    restart: "no"
+    ports: !reset []
+    volumes: !override
+      - restored-postgres:/var/lib/postgresql/data
+    mem_limit: 384m
+    cpus: 0.75
+  elasticsearch:
+    container_name: ${OM_RESTORE_PREFIX:-ecommerce-openmetadata-restore}-search
+    ports: !reset []
+    environment:
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m -XX:ActiveProcessorCount=2"
+    mem_limit: 1280m
+    cpus: 1.25
+    healthcheck:
+      start_period: 120s
+      interval: 10s
+      timeout: 5s
+      retries: 18
+  execute-migrate-all:
+    container_name: ${OM_RESTORE_PREFIX:-ecommerce-openmetadata-restore}-migrate
+    environment:
+      OPENMETADATA_HEAP_OPTS: "-Xms256m -Xmx640m"
+    mem_limit: 1152m
+    cpus: 1.25
+  openmetadata-server:
+    container_name: ${OM_RESTORE_PREFIX:-ecommerce-openmetadata-restore}-api
+    restart: "no"
+    environment:
+      OPENMETADATA_HEAP_OPTS: "-Xms256m -Xmx640m"
+      AUTHORIZER_ENABLE_SMTP: "false"
+    mem_limit: 1152m
+    cpus: 1.25
+    ports: !override
+      - "127.0.0.1:28585:8585"
+    healthcheck:
+      start_period: 150s
+      interval: 5s
+      timeout: 5s
+      retries: 24
+volumes:
+  restored-postgres:
+networks:
+  app_net:
+    ipam: !reset null

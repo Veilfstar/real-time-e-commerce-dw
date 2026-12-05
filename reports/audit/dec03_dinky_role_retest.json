@@ -1,0 +1,33 @@
+{
+  "tenant": 98,
+  "user": "dec03developer_db1538",
+  "checks": [
+    {
+      "operation": "developer_task_catalogue",
+      "http": 200,
+      "native_code": 5,
+      "matched": false
+    },
+    {
+      "operation": "developer_debug",
+      "http": 200,
+      "native_code": 0,
+      "matched": true
+    },
+    {
+      "operation": "developer_user_admin_denial",
+      "http": 200,
+      "native_code": 5,
+      "matched": true
+    },
+    {
+      "operation": "unassigned_tenant_task_denial",
+      "http": 200,
+      "native_code": null,
+      "response_type": "text/plain",
+      "response_bytes": 0,
+      "matched": true
+    }
+  ],
+  "status": "FAILED"
+}

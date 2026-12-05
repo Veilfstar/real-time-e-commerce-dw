@@ -1,0 +1,12 @@
+{
+  "catalog": {
+    "sources": 10,
+    "tables": 35,
+    "serving_assets": 23,
+    "edges": 67
+  },
+  "glossary": {
+    "glossary": "olist_metrics",
+    "terms": 8
+  }
+}

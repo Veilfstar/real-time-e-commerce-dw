@@ -1,0 +1,123 @@
+{
+  "namespace": "compat_dec04double",
+  "jobs": {
+    "cdc": "80b9c4f1763d86be4eae83f455a86cd3",
+    "aggregate": "6fcf1baae3c9724ab70276aa62bcf0a4",
+    "doris": "0ef56c47ca21b5ef793dea2efe9ce81c",
+    "restore_aggregate": "5c477914b815d6d8ae7952dcb6d62792",
+    "restore_cdc": "eafd23c9c69ae86f0aff24e09f2a30a5"
+  },
+  "observations": [
+    {
+      "step": "insert",
+      "amount": "25.30",
+      "line_count": 1
+    },
+    {
+      "step": "update",
+      "amount": "31.90",
+      "line_count": 1
+    },
+    {
+      "step": "delete_after_restore",
+      "amount": null,
+      "line_count": 0
+    },
+    {
+      "step": "insert_after_restore",
+      "amount": "7.75",
+      "line_count": 1
+    }
+  ],
+  "cluster_workers": {
+    "source": [
+      "192.168.80.9:33251-2c1482"
+    ],
+    "recovery": [
+      "192.168.80.18:39611-b6eb85"
+    ]
+  },
+  "status": "PASS",
+  "savepoint_uri": "hdfs://namenode:8020/flink/savepoints/test/savepoint-80b9c4-a01a04ea2e67",
+  "archives": {
+    "cdc": {
+      "path": "local-state\\recovery-state\\dec04double\\savepoint-80b9c4-a01a04ea2e67.tar",
+      "bytes": 10240,
+      "sha256": "547197c31d0a976e980219b3eae38676c7c9c731df5c7808e5914fd32a62448a",
+      "files": {
+        "_metadata": "2111ad09beca6c3516145eabddd3e4fc52f90882531390c55641c989c5351b69"
+      },
+      "target_uri": "file:///recovery-state/dec04double/savepoint-80b9c4-a01a04ea2e67"
+    },
+    "aggregate": {
+      "path": "local-state\\recovery-state\\dec04double\\savepoint-6fcf1b-603b209e5576.tar",
+      "bytes": 20480,
+      "sha256": "547e71afedc0bf0d768bb5bf68ab3203c74b719c45fb54b85484ce0234481710",
+      "files": {
+        "_metadata": "11818c3dc67c56407871a18aa9167d4e5ab4dd2fd0917fbc55924bcd6fa2e2b9"
+      },
+      "target_uri": "file:///recovery-state/dec04double/savepoint-6fcf1b-603b209e5576"
+    }
+  },
+  "aggregate_savepoint_uri": "hdfs://namenode:8020/flink/savepoints/test/savepoint-6fcf1b-603b209e5576",
+  "target_state": {
+    "aggregate": {
+      "restored": {
+        "id": 4,
+        "restore_timestamp": 1796351622147,
+        "is_savepoint": true,
+        "external_path": "file:/recovery-state/dec04double/savepoint-6fcf1b-603b209e5576"
+      },
+      "completed": {
+        "className": "completed",
+        "id": 10,
+        "status": "COMPLETED",
+        "is_savepoint": false,
+        "savepointFormat": null,
+        "trigger_timestamp": 1796351703109,
+        "latest_ack_timestamp": 1796351703248,
+        "checkpointed_size": 8259,
+        "state_size": 8259,
+        "end_to_end_duration": 139,
+        "alignment_buffered": 0,
+        "processed_data": 0,
+        "persisted_data": 0,
+        "num_subtasks": 3,
+        "num_acknowledged_subtasks": 3,
+        "checkpoint_type": "CHECKPOINT",
+        "tasks": {},
+        "external_path": "file:/recovery-state/dec04double/checkpoints/5c477914b815d6d8ae7952dcb6d62792/chk-10",
+        "discarded": false
+      }
+    },
+    "cdc": {
+      "restored": {
+        "id": 5,
+        "restore_timestamp": 1796351634457,
+        "is_savepoint": true,
+        "external_path": "file:/recovery-state/dec04double/savepoint-80b9c4-a01a04ea2e67"
+      },
+      "completed": {
+        "className": "completed",
+        "id": 9,
+        "status": "COMPLETED",
+        "is_savepoint": false,
+        "savepointFormat": null,
+        "trigger_timestamp": 1796351691097,
+        "latest_ack_timestamp": 1796351691118,
+        "checkpointed_size": 2940,
+        "state_size": 2940,
+        "end_to_end_duration": 21,
+        "alignment_buffered": 0,
+        "processed_data": 0,
+        "persisted_data": 0,
+        "num_subtasks": 2,
+        "num_acknowledged_subtasks": 2,
+        "checkpoint_type": "CHECKPOINT",
+        "tasks": {},
+        "external_path": "file:/recovery-state/dec04double/checkpoints/eafd23c9c69ae86f0aff24e09f2a30a5/chk-9",
+        "discarded": false
+      }
+    }
+  }
+}

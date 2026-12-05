@@ -1,0 +1,88 @@
+{
+  "olist-trade": [
+    {
+      "id": 1,
+      "sample_size": 5,
+      "fields": [
+        "biz_date",
+        "order_count",
+        "delivered_order_count",
+        "canceled_order_count",
+        "item_amount",
+        "delivered_item_amount",
+        "freight_amount"
+      ],
+      "first_row": {
+        "biz_date": 1475625600000.0,
+        "order_count": 47,
+        "delivered_order_count": 35,
+        "canceled_order_count": 2,
+        "item_amount": 8343.25,
+        "delivered_item_amount": 6169.77,
+        "freight_amount": 1302.69
+      }
+    }
+  ],
+  "olist-products": [
+    {
+      "id": 2,
+      "sample_size": 5,
+      "fields": [
+        "product_id",
+        "item_amount",
+        "lines"
+      ],
+      "first_row": {
+        "product_id": "bb50f2e236e5eea0100680137654686c",
+        "item_amount": 63885.0,
+        "lines": 195
+      }
+    },
+    {
+      "id": 3,
+      "sample_size": 5,
+      "fields": [
+        "category_code",
+        "item_amount",
+        "lines"
+      ],
+      "first_row": {
+        "category_code": "beleza_saude",
+        "item_amount": 1258681.34,
+        "lines": 9670
+      }
+    }
+  ],
+  "olist-sellers": [
+    {
+      "id": 4,
+      "sample_size": 5,
+      "fields": [
+        "seller_id",
+        "delivered_item_amount",
+        "lines"
+      ],
+      "first_row": {
+        "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "delivered_item_amount": 226987.93,
+        "lines": 1156
+      }
+    }
+  ],
+  "olist-replay": [
+    {
+      "id": 5,
+      "sample_size": 1,
+      "fields": [
+        "scenario_id",
+        "replay_minute",
+        "replay_ingest_count"
+      ],
+      "first_row": {
+        "scenario_id": "olist_original",
+        "replay_minute": 1796041920000.0,
+        "replay_ingest_count": 99441
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "boundary_id": "b32be0de4daf215f0ca4ce58f1c67cc592dcd8fe39c456b2b6612cc87fc46a82",
+  "batch": "A",
+  "run_id": "verify-olist",
+  "snapshot_map": {
+    "ods_customer": 3,
+    "ods_trade_order": 3,
+    "ods_trade_order_item": 3,
+    "ods_product": 3,
+    "ods_seller": 3,
+    "ods_category_translation": 3
+  },
+  "replay_markers": {
+    "category_translation": [
+      71,
+      71
+    ],
+    "customers": [
+      99441,
+      99441
+    ],
+    "geolocation": [
+      1000163,
+      1000163
+    ],
+    "order_payments": [
+      103886,
+      103886
+    ],
+    "products": [
+      32951,
+      32951
+    ],
+    "reviews": [
+      99224,
+      99224
+    ],
+    "sellers": [
+      3095,
+      3095
+    ],
+    "trade": [
+      99441,
+      212091
+    ]
+  }
+}

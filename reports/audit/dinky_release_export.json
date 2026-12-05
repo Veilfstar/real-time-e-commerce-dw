@@ -1,0 +1,12 @@
+{
+  "tenant_id": 1,
+  "task_id": 65,
+  "name": "olist_reviewed_trade_amount",
+  "updated_at": "2026-12-02T04:57:39",
+  "sql_sha256": "7b5cac730035acd0f3831e675ae551d147a188e362c04f6b66d2a52c3e531c03",
+  "artifact_sha256": "01993ea8c35a0d19f63e546cb540c66526ea7e8bb4477220dd8c78cd8185f4bd",
+  "registered_job": "dws_trade_amount_1d",
+  "artifact": "source/dinky/dws_trade_amount_1d.sql",
+  "mismatched_revision_rejected": true,
+  "flink_explain": "PASS"
+}

@@ -1,0 +1,79 @@
+{
+  "workflow_instance": 13,
+  "name": "WF04_stream_health_C_after_A-1-20261201225656008",
+  "state": "SUCCESS",
+  "tasks": [
+    {
+      "name": "cdc_geolocation",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "cdc_order_payments",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "cdc_reviews",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dwd_order_review",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dwd_trade_logistics",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dwd_trade_payment",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dws_customer_lifetime",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dws_customer_trade_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dws_logistics_region_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dws_payment_type_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dws_review_order_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "dws_trade_region_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "sync_dws_customer_lifetime",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "sync_dws_customer_trade_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "sync_dws_logistics_region_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "sync_dws_payment_type_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "sync_dws_review_order_1d",
+      "state": "SUCCESS"
+    },
+    {
+      "name": "sync_dws_trade_region_1d",
+      "state": "SUCCESS"
+    }
+  ]
+}

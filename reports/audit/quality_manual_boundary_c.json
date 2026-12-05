@@ -1,0 +1,501 @@
+[
+  {
+    "rule_id": "Q02",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q03",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q17",
+    "version": 1,
+    "asset": "ods.ods_trade_payment",
+    "checked": 103886,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q24",
+    "version": 1,
+    "asset": "ods.ods_review",
+    "checked": 99224,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q01",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q04",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q05",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q06",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q07",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q08",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q09",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q10",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q11",
+    "version": 1,
+    "asset": "ods.ods_product",
+    "checked": 32951,
+    "failed": 610,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q16",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 775,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q18",
+    "version": 1,
+    "asset": "ods.ods_trade_payment",
+    "checked": 103886,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q19",
+    "version": 1,
+    "asset": "ods.ods_trade_payment",
+    "checked": 103886,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q20",
+    "version": 1,
+    "asset": "ods.ods_trade_payment",
+    "checked": 98665,
+    "failed": 303,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q21",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 8,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q22",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 1359,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q23",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 23,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q25",
+    "version": 1,
+    "asset": "ods.ods_review",
+    "checked": 99224,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q26",
+    "version": 1,
+    "asset": "ods.ods_geolocation",
+    "checked": 1000163,
+    "failed": 261831,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q12",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 12,
+    "failed": 0,
+    "status": "PASS",
+    "evidence": {
+      "ods_counts": {
+        "ods_customer": 99441,
+        "ods_review": 99224,
+        "ods_trade_order": 99441,
+        "ods_trade_order_item": 112650,
+        "ods_trade_payment": 103886,
+        "ods_product": 32951,
+        "ods_seller": 3095,
+        "ods_geolocation": 1000163,
+        "ods_category_translation": 71
+      },
+      "snapshot_ids": {
+        "ods_customer": 3,
+        "ods_review": 3,
+        "ods_trade_order": 3,
+        "ods_trade_order_item": 3,
+        "ods_trade_payment": 4,
+        "ods_product": 3,
+        "ods_seller": 3,
+        "ods_geolocation": 9,
+        "ods_category_translation": 3
+      },
+      "metrics": {
+        "item_centavos": 1359164370,
+        "freight_centavos": 225190954,
+        "payment_centavos": 1600887212
+      },
+      "differences": {}
+    }
+  },
+  {
+    "rule_id": "Q13",
+    "version": 1,
+    "asset": "dws.dws_trade_amount_1d",
+    "checked": 1253,
+    "failed": 0,
+    "status": "PASS",
+    "evidence": {
+      "snapshots": {
+        "dwd.dwd_trade_order": 4,
+        "dwd.dwd_trade_order_item": 4,
+        "dws.dws_trade_order_1d": 4,
+        "dws.dws_trade_amount_1d": 4
+      },
+      "tables": {
+        "dws.dws_trade_order_1d": {
+          "checked_days": 634,
+          "different_days": []
+        },
+        "dws.dws_trade_amount_1d": {
+          "checked_days": 616,
+          "different_days": []
+        }
+      },
+      "original_ods_totals_matched": {
+        "order_count": true,
+        "item_line_count": true,
+        "item_centavos": true
+      }
+    }
+  },
+  {
+    "rule_id": "Q14",
+    "version": 1,
+    "asset": "dws.dws_trade_amount_1d",
+    "checked": 1250,
+    "failed": 0,
+    "status": "PASS",
+    "evidence": {
+      "snapshots": {
+        "dwd.dwd_trade_order": 4,
+        "dwd.dwd_trade_order_item": 4,
+        "dws.dws_trade_order_1d": 4,
+        "dws.dws_trade_amount_1d": 4
+      },
+      "tables": {
+        "dws.dws_trade_order_1d": {
+          "checked_days": 634,
+          "different_days": []
+        },
+        "dws.dws_trade_amount_1d": {
+          "checked_days": 616,
+          "different_days": []
+        }
+      }
+    }
+  },
+  {
+    "rule_id": "Q15",
+    "version": 1,
+    "asset": "audit.replay_event",
+    "checked": 46,
+    "failed": 28,
+    "status": "WARN",
+    "evidence": {
+      "limit_seconds": 180,
+      "jobs": {
+        "cdc_category_translation": {
+          "state": "MISSING"
+        },
+        "cdc_customers": {
+          "state": "MISSING"
+        },
+        "cdc_geolocation": {
+          "state": "HEALTHY",
+          "job_id": "f39b760e6226e542e14dd4fd80c88aa5",
+          "checkpoint_id": 2299,
+          "age_seconds": 27
+        },
+        "cdc_order_items": {
+          "state": "MISSING"
+        },
+        "cdc_order_payments": {
+          "state": "HEALTHY",
+          "job_id": "cd0ae6362f718ec6e8b05e411c22e527",
+          "checkpoint_id": 2301,
+          "age_seconds": 8
+        },
+        "cdc_orders": {
+          "state": "MISSING"
+        },
+        "cdc_products": {
+          "state": "MISSING"
+        },
+        "cdc_replay_event": {
+          "state": "MISSING"
+        },
+        "cdc_reviews": {
+          "state": "HEALTHY",
+          "job_id": "92ca9111e042c71ea457cd1fbbeb1ab0",
+          "checkpoint_id": 2312,
+          "age_seconds": 12
+        },
+        "cdc_sellers": {
+          "state": "MISSING"
+        },
+        "dim_category": {
+          "state": "MISSING"
+        },
+        "dim_customer": {
+          "state": "MISSING"
+        },
+        "dim_product": {
+          "state": "MISSING"
+        },
+        "dim_seller": {
+          "state": "MISSING"
+        },
+        "dwd_order_review": {
+          "state": "HEALTHY",
+          "job_id": "679d045467b8ea4f145f9a958b3d1201",
+          "checkpoint_id": 2278,
+          "age_seconds": 18
+        },
+        "dwd_trade_logistics": {
+          "state": "HEALTHY",
+          "job_id": "8ec9e3ea67d0f1b33141e65d14bfd71e",
+          "checkpoint_id": 2298,
+          "age_seconds": 15
+        },
+        "dwd_trade_order": {
+          "state": "MISSING"
+        },
+        "dwd_trade_order_item": {
+          "state": "MISSING"
+        },
+        "dwd_trade_payment": {
+          "state": "HEALTHY",
+          "job_id": "35ef4929d4dd85ac97e06bf9e2d77899",
+          "checkpoint_id": 2280,
+          "age_seconds": 28
+        },
+        "dws_customer_lifetime": {
+          "state": "HEALTHY",
+          "job_id": "4c1a3317d578c937a47b0f4cf75ec27b",
+          "checkpoint_id": 2295,
+          "age_seconds": 13
+        },
+        "dws_customer_trade_1d": {
+          "state": "HEALTHY",
+          "job_id": "5bcd0a52b26e4df7bc05f650b55f1f7b",
+          "checkpoint_id": 2295,
+          "age_seconds": 10
+        },
+        "dws_logistics_region_1d": {
+          "state": "HEALTHY",
+          "job_id": "2df4e4f3061301c6bfc05a4ef4741f9d",
+          "checkpoint_id": 2277,
+          "age_seconds": 13
+        },
+        "dws_payment_type_1d": {
+          "state": "HEALTHY",
+          "job_id": "d8aab92bc34a68fb614d86037637e53a",
+          "checkpoint_id": 2270,
+          "age_seconds": 3
+        },
+        "dws_replay_ingest_1min": {
+          "state": "MISSING"
+        },
+        "dws_review_order_1d": {
+          "state": "HEALTHY",
+          "job_id": "5a102f4dea5ac89af4e0df8be6273391",
+          "checkpoint_id": 2270,
+          "age_seconds": 16
+        },
+        "dws_trade_amount_1d": {
+          "state": "MISSING"
+        },
+        "dws_trade_category_1d": {
+          "state": "MISSING"
+        },
+        "dws_trade_order_1d": {
+          "state": "MISSING"
+        },
+        "dws_trade_product_1d": {
+          "state": "MISSING"
+        },
+        "dws_trade_region_1d": {
+          "state": "HEALTHY",
+          "job_id": "230007c2da93df67266b379c84cd1012",
+          "checkpoint_id": 2293,
+          "age_seconds": 2
+        },
+        "dws_trade_seller_1d": {
+          "state": "MISSING"
+        },
+        "quarantine_item": {
+          "state": "MISSING"
+        },
+        "quarantine_order": {
+          "state": "MISSING"
+        },
+        "sync_dws_customer_lifetime": {
+          "state": "HEALTHY",
+          "job_id": "11a5950ccd2b5a3d62616ddf593f0a14",
+          "checkpoint_id": 2270,
+          "age_seconds": 29
+        },
+        "sync_dws_customer_trade_1d": {
+          "state": "HEALTHY",
+          "job_id": "5dd95fd9cc00fcaf26149e23f40c3f52",
+          "checkpoint_id": 2273,
+          "age_seconds": 27
+        },
+        "sync_dws_logistics_region_1d": {
+          "state": "HEALTHY",
+          "job_id": "416c4e3ab2a402af3c88eceadda43538",
+          "checkpoint_id": 2259,
+          "age_seconds": 5
+        },
+        "sync_dws_payment_type_1d": {
+          "state": "HEALTHY",
+          "job_id": "98dac8d73b1774a00f94e5e2f4925679",
+          "checkpoint_id": 2242,
+          "age_seconds": 5
+        },
+        "sync_dws_replay_ingest_1min": {
+          "state": "MISSING"
+        },
+        "sync_dws_review_order_1d": {
+          "state": "HEALTHY",
+          "job_id": "ffacb0fe64e7300f49289ed0d2ba6b8a",
+          "checkpoint_id": 2241,
+          "age_seconds": 29
+        },
+        "sync_dws_trade_amount_1d": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_category_1d": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_order_1d": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_product_1d": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_region_1d": {
+          "state": "HEALTHY",
+          "job_id": "e72a378e5a60cfb1435c796cdeca7d66",
+          "checkpoint_id": 2268,
+          "age_seconds": 2
+        },
+        "sync_dws_trade_seller_1d": {
+          "state": "MISSING"
+        }
+      },
+      "replay_visibility": "HEARTBEAT_UNAVAILABLE",
+      "replay_snapshot": 9,
+      "source_latest_utc": "2026-11-30 13:01:27.019682",
+      "lake_latest_utc": "2026-11-30 13:01:27.019000"
+    }
+  },
+  {
+    "rule_id": "Q27",
+    "version": 1,
+    "asset": "dim.dim_geography",
+    "checked": 19025,
+    "failed": 0,
+    "status": "PASS",
+    "evidence": {
+      "snapshots": {
+        "ods.ods_geolocation": 9,
+        "ods.ods_customer": 3,
+        "ods.ods_trade_order": 3,
+        "dim.dim_geography": 4
+      },
+      "key_differences": 0,
+      "source_orders": 99441,
+      "mapped_orders": 99441,
+      "distinct_mapped_orders": 99441,
+      "unknown_orders": 278,
+      "matched_orders": 99163
+    }
+  }
+]

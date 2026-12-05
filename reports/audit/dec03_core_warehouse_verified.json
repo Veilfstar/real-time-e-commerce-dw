@@ -1,0 +1,293 @@
+{
+  "status": "PASS",
+  "source_hdfs_snapshot": "/warehouse/paimon/test/.snapshot/recovery_dec03_core",
+  "restored_warehouse": "/backfill/warehouse_dec03_core_restore",
+  "layers": [
+    "ods",
+    "dim",
+    "dwd",
+    "dws",
+    "quality",
+    "audit"
+  ],
+  "source_restore": "ecommerce_source_dec02_restore",
+  "serving_restore": "ecommerce_doris_dec02_restore",
+  "ods_baseline_snapshot_ids": {
+    "ods_customer": 3,
+    "ods_review": 3,
+    "ods_trade_order": 3,
+    "ods_trade_order_item": 3,
+    "ods_trade_payment": 4,
+    "ods_product": 3,
+    "ods_seller": 3,
+    "ods_geolocation": 9,
+    "ods_category_translation": 3
+  },
+  "mysql_fingerprint": {
+    "customers": "99441",
+    "reviews": "99224",
+    "orders": "99441",
+    "order_items": "112650",
+    "order_payments": "103886",
+    "products": "32951",
+    "sellers": "3095",
+    "geolocation": "1000163",
+    "category_translation": "71",
+    "item_centavos": "1359164370.00",
+    "freight_centavos": "225190954.00",
+    "payment_centavos": "1600887212.00",
+    "replay_events": "1550922"
+  },
+  "reused_hdfs_snapshot": true,
+  "archive_bytes": 546385920,
+  "archive_sha256": "3a1817f9b9be240e95caf7de25e83acc4fe3a2ce104f2f08276d7c4877db2269",
+  "verified_existing_restore": true,
+  "archived_table_snapshot_ids": {
+    "ods.ods_customer": 3,
+    "ods.ods_review": 3,
+    "ods.ods_trade_order": 3,
+    "ods.ods_trade_order_item": 3,
+    "ods.ods_trade_payment": 4,
+    "ods.ods_product": 3,
+    "ods.ods_seller": 3,
+    "ods.ods_geolocation": 9,
+    "ods.ods_category_translation": 3,
+    "dim.dim_customer": 4,
+    "dim.dim_seller": 4,
+    "dim.dim_category": 4,
+    "dim.dim_product": 4,
+    "dim.dim_date": 2,
+    "dim.dim_geography": 4,
+    "dwd.dwd_trade_order": 4,
+    "dwd.dwd_trade_order_item": 4,
+    "quality.quarantine_order": null,
+    "quality.quarantine_item": null,
+    "dwd.dwd_trade_payment": 4,
+    "dwd.dwd_trade_logistics": 4,
+    "dwd.dwd_order_review": 4,
+    "dws.dws_trade_order_1d": 4,
+    "dws.dws_trade_amount_1d": 4,
+    "dws.dws_trade_product_1d": 4,
+    "dws.dws_trade_category_1d": 4,
+    "dws.dws_trade_seller_1d": 4,
+    "dws.dws_replay_ingest_1min": 12,
+    "dws.dws_payment_type_1d": 4,
+    "dws.dws_customer_trade_1d": 4,
+    "dws.dws_customer_lifetime": 4,
+    "dws.dws_logistics_region_1d": 4,
+    "dws.dws_review_order_1d": 4,
+    "dws.dws_trade_region_1d": 4,
+    "audit.replay_event": 9
+  },
+  "restored_table_counts": {
+    "ods.ods_customer": 99441,
+    "ods.ods_review": 99224,
+    "ods.ods_trade_order": 99441,
+    "ods.ods_trade_order_item": 112650,
+    "ods.ods_trade_payment": 103886,
+    "ods.ods_product": 32951,
+    "ods.ods_geolocation": 1000163,
+    "ods.ods_category_translation": 71,
+    "ods.ods_seller": 3095,
+    "dim.dim_customer": 99441,
+    "dim.dim_seller": 3095,
+    "dim.dim_category": 72,
+    "dim.dim_product": 32951,
+    "dim.dim_date": 1096,
+    "dim.dim_geography": 19023,
+    "dwd.dwd_trade_order_item": 112650,
+    "dwd.dwd_trade_order": 99441,
+    "quality.quarantine_order": 0,
+    "quality.quarantine_item": 0,
+    "dwd.dwd_trade_payment": 103886,
+    "dwd.dwd_trade_logistics": 96478,
+    "dwd.dwd_order_review": 99224,
+    "dws.dws_trade_order_1d": 634,
+    "dws.dws_trade_amount_1d": 616,
+    "dws.dws_trade_product_1d": 94591,
+    "dws.dws_trade_category_1d": 18972,
+    "dws.dws_trade_seller_1d": 69413,
+    "dws.dws_customer_trade_1d": 95588,
+    "dws.dws_payment_type_1d": 2276,
+    "dws.dws_replay_ingest_1min": 1,
+    "dws.dws_customer_lifetime": 93358,
+    "dws.dws_logistics_region_1d": 10608,
+    "dws.dws_review_order_1d": 636,
+    "dws.dws_trade_region_1d": 10742,
+    "audit.replay_event": 1550922
+  },
+  "restored_amount_centavos": {
+    "item_centavos": 1359164370,
+    "freight_centavos": 225190954,
+    "payment_centavos": 1600887212
+  },
+  "restored_doris_fingerprints": {
+    "dws.dws_trade_order_1d": {
+      "paimon": {
+        "rows": 634,
+        "sha256": "6358233d02f0bd93567fd46e812e8e7efd8f66df5c5604ab6869c39e175beff1"
+      },
+      "doris": {
+        "rows": 634,
+        "sha256": "6358233d02f0bd93567fd46e812e8e7efd8f66df5c5604ab6869c39e175beff1"
+      },
+      "matched": true
+    },
+    "dws.dws_trade_amount_1d": {
+      "paimon": {
+        "rows": 616,
+        "sha256": "7fd1542c8e3286b20b0ede4b567037de9ccd1e82a40bf57672024f241d974321"
+      },
+      "doris": {
+        "rows": 616,
+        "sha256": "7fd1542c8e3286b20b0ede4b567037de9ccd1e82a40bf57672024f241d974321"
+      },
+      "matched": true
+    },
+    "dws.dws_trade_product_1d": {
+      "paimon": {
+        "rows": 94591,
+        "sha256": "92f7e7f7c87507ae4264fa0034395a8c31235600022371d1c14ae29e04365c5c"
+      },
+      "doris": {
+        "rows": 94591,
+        "sha256": "92f7e7f7c87507ae4264fa0034395a8c31235600022371d1c14ae29e04365c5c"
+      },
+      "matched": true
+    },
+    "dws.dws_trade_category_1d": {
+      "paimon": {
+        "rows": 18972,
+        "sha256": "390e6e8161aac1fd1f0cf67e6f89c05fad81463cd5f5fffc9ee7ed9098de092a"
+      },
+      "doris": {
+        "rows": 18972,
+        "sha256": "390e6e8161aac1fd1f0cf67e6f89c05fad81463cd5f5fffc9ee7ed9098de092a"
+      },
+      "matched": true
+    },
+    "dws.dws_trade_seller_1d": {
+      "paimon": {
+        "rows": 69413,
+        "sha256": "2bdb0065f17594adce07b88eae3422c0446f427b3118fa2acedbafd7c678bc05"
+      },
+      "doris": {
+        "rows": 69413,
+        "sha256": "2bdb0065f17594adce07b88eae3422c0446f427b3118fa2acedbafd7c678bc05"
+      },
+      "matched": true
+    },
+    "dws.dws_replay_ingest_1min": {
+      "paimon": {
+        "rows": 1,
+        "sha256": "6a91d353b96a6a5de856caf16392a7206eee33abb85cad01b11955ce89e9ba6c"
+      },
+      "doris": {
+        "rows": 1,
+        "sha256": "6a91d353b96a6a5de856caf16392a7206eee33abb85cad01b11955ce89e9ba6c"
+      },
+      "matched": true
+    },
+    "dws.dws_payment_type_1d": {
+      "paimon": {
+        "rows": 2276,
+        "sha256": "090839df0869ae64f46850376b9cbe28c711bb1b68c7bfab04d003c724a02705"
+      },
+      "doris": {
+        "rows": 2276,
+        "sha256": "090839df0869ae64f46850376b9cbe28c711bb1b68c7bfab04d003c724a02705"
+      },
+      "matched": true
+    },
+    "dws.dws_customer_trade_1d": {
+      "paimon": {
+        "rows": 95588,
+        "sha256": "cf7b285d09e647bd203e8124d4ec6131cc43c05f6c0714337e81d4342c9b969c"
+      },
+      "doris": {
+        "rows": 95588,
+        "sha256": "cf7b285d09e647bd203e8124d4ec6131cc43c05f6c0714337e81d4342c9b969c"
+      },
+      "matched": true
+    },
+    "dws.dws_customer_lifetime": {
+      "paimon": {
+        "rows": 93358,
+        "sha256": "0f76872a4f7678ed6ce6221c311fd2108c5603b4edc1316e713e1e1312d3b60b"
+      },
+      "doris": {
+        "rows": 93358,
+        "sha256": "0f76872a4f7678ed6ce6221c311fd2108c5603b4edc1316e713e1e1312d3b60b"
+      },
+      "matched": true
+    },
+    "dws.dws_logistics_region_1d": {
+      "paimon": {
+        "rows": 10608,
+        "sha256": "83053aa9d3a9c8acdf22abbd79a12dd921420f2c09681419e586eba2853c2336"
+      },
+      "doris": {
+        "rows": 10608,
+        "sha256": "83053aa9d3a9c8acdf22abbd79a12dd921420f2c09681419e586eba2853c2336"
+      },
+      "matched": true
+    },
+    "dws.dws_review_order_1d": {
+      "paimon": {
+        "rows": 636,
+        "sha256": "1f35ef81c1752c6945c807df9ee2a3fca31c663ba3d7ba4bd1a6d00f03303882"
+      },
+      "doris": {
+        "rows": 636,
+        "sha256": "1f35ef81c1752c6945c807df9ee2a3fca31c663ba3d7ba4bd1a6d00f03303882"
+      },
+      "matched": true
+    },
+    "dws.dws_trade_region_1d": {
+      "paimon": {
+        "rows": 10742,
+        "sha256": "a3dafa06953264f555ef39c2fc64d4fcb62a08839dd9eed4d0923c46171998ed"
+      },
+      "doris": {
+        "rows": 10742,
+        "sha256": "a3dafa06953264f555ef39c2fc64d4fcb62a08839dd9eed4d0923c46171998ed"
+      },
+      "matched": true
+    }
+  },
+  "phase": "verified",
+  "restored_storage_profile": {
+    "ods.db": {
+      "directories": 55,
+      "files": 230,
+      "bytes": 135236089
+    },
+    "dim.db": {
+      "directories": 38,
+      "files": 135,
+      "bytes": 15227255
+    },
+    "dwd.db": {
+      "directories": 32,
+      "files": 117,
+      "bytes": 61055028
+    },
+    "dws.db": {
+      "directories": 72,
+      "files": 326,
+      "bytes": 23760442
+    },
+    "quality.db": {
+      "directories": 5,
+      "files": 2,
+      "bytes": 1352
+    },
+    "audit.db": {
+      "directories": 7,
+      "files": 75,
+      "bytes": 310330493
+    }
+  },
+  "mysql_replay_reconciled": true,
+  "mysql_currency_reconciled": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": "RUNNING",
+  "project_code": 191405637242624,
+  "targets": {
+    "logistics": {
+      "target": "dws.dws_logistics_region_1d",
+      "run_id": "dec04-wf09-logistics",
+      "instance_id": 30,
+      "task_id": 67,
+      "job_id": "dd69c112e873970a8f3a180a42ab0c35",
+      "source_snapshots": {
+        "dwd.dwd_trade_logistics": 1
+      },
+      "verified_snapshots": {
+        "dwd.dwd_trade_logistics": 1
+      },
+      "tag": "backfill_0959070fe189bbfe0eff",
+      "groups": 617,
+      "source_groups": 617,
+      "mismatch_count": 0,
+      "history_scope": "DATE_RANGE",
+      "days": 31,
+      "sample_differences": []
+    }
+  }
+}

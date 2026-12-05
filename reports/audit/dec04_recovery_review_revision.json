@@ -1,0 +1,16 @@
+{
+  "intent": "local_recovery_review",
+  "approval": "pending",
+  "git_revision": "2ab9782beadacca16af79ee613fa0f8709083fbf",
+  "checkout": "local-state/v21-release-review-dec03",
+  "clean_checkout": true,
+  "verified_sha256": {
+    "README.md": "5ef97c312f6f2245d6da5e8bb360a75f38031a608312ef973a80c25786617c34",
+    "ecommerce/control.py": "1c755059494c9c802ba77f1615052565d75daf0c819aa2aece5a5dbc7da6fd23",
+    "ecommerce/checkpoint_manifest.py": "166dec7d7489cd9fe9728f0f8820b8a2afeab3bcfae613aab87ba9fa725f1ed0",
+    "tests/test_contract.py": "9ede3b3f6a2cb71c14624d2a04b833532f3fd7e9ae8479ee29032dfddddd481b",
+    "ecommerce/acceptance.py": "4840339c689ece7924b9fc5c3030975d4b1801d14575ebef8777cd0c3c68082d",
+    "ecommerce/semantic.py": "68e0d8949c8e1b6c70e328b725f2a3e70777494d5f0927895ca4bb9ec6aef0b4",
+    "ecommerce/warehouse_recovery.py": "1b9f94582b2ae98309e75ed0c859362bc564bce1c53d718f223728ee7b87bc1e"
+  }
+}

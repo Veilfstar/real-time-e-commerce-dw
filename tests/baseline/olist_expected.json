@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "orders": 99441, "order_items": 112650, "customers": 99441,
+    "products": 32951, "sellers": 3095, "category_translation": 71,
+    "order_payments": 103886, "reviews": 99224, "geolocation": 1000163
+  },
+  "total_rows": 1550922,
+  "purchase_start": "2016-09-04 21:15:19",
+  "purchase_end": "2018-10-17 17:30:18",
+  "unique_customers": 96096,
+  "delivered_orders": 96478,
+  "canceled_orders": 625,
+  "item_centavos": 1359164370,
+  "freight_centavos": 225190954,
+  "delivered_item_centavos": 1322149811,
+  "payment_centavos": 1600887212,
+  "orders_without_payments": 1,
+  "orders_without_items": 775,
+  "payment_item_differences": 303,
+  "review_id_repeated": 814,
+  "review_composite_repeated": 0,
+  "geolocation_redundant_rows": 261831,
+  "products_missing_category": 610,
+  "missing_order_milestones": {
+    "order_approved_at": 160,
+    "order_delivered_carrier_date": 1783,
+    "order_delivered_customer_date": 2965
+  }
+}

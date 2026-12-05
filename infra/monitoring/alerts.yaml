@@ -1,0 +1,17 @@
+groups:
+  - name: lakehouse
+    rules:
+      - alert: LakehouseTargetUnavailable
+        expr: up{job=~"flink|doris|dolphinscheduler"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} target {{ $labels.instance }} is unreachable"
+      - alert: FlinkRepeatedCheckpointFailures
+        expr: increase(flink_jobmanager_job_numberOfFailedCheckpoints[5m]) >= 3
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Three or more failed Flink checkpoints in five minutes"

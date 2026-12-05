@@ -1,0 +1,11 @@
+{
+  "jobs": 19,
+  "streaming_jobs": 18,
+  "minimum_steady_slots": 18,
+  "minimum_startup_slots": 18,
+  "registered_slots": 40,
+  "available_slots": 18,
+  "taskmanagers": 1,
+  "startup_slot_shortfall": 0,
+  "basis": "one slot per job, excluding other workloads, memory and throughput"
+}

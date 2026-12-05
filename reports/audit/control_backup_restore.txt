@@ -1,0 +1,6 @@
+MySQL 8.0.44 native dump and restore drill
+Source: ecommerce_control_test
+Restore database: ecommerce_control_20261201_restore
+Dump SHA-256: 2aabb9e900c126e73a2affd4fd81a08ae8898a5fe3b8319836bff46cada8abe5
+Restored tables: active_job, backfill_run, job_instance, operation_audit, quality_result
+Restored job_instance row count: 51

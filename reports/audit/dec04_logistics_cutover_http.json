@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "manifest": {
+    "sha256": "a3ea56dd33e691b63408873b363b53271ca04c1263da5d7ffc5b0a6901e2754a",
+    "git_sha": "848493828a1fe4a7ceaffdd6f76939248789bf7d",
+    "intent": "rehearsal"
+  },
+  "requests": [
+    {
+      "label": "approve_staged_logistics",
+      "status": 200,
+      "detail": null
+    },
+    {
+      "label": "approval_cannot_self_publish",
+      "status": 409,
+      "detail": "BACKFILL_DISTINCT_OPERATOR_REQUIRED"
+    },
+    {
+      "label": "switch_and_rollback",
+      "status": 200,
+      "detail": null
+    },
+    {
+      "label": "publish_retry",
+      "status": 200,
+      "detail": null
+    },
+    {
+      "label": "read_back_receipt",
+      "status": 200,
+      "detail": null
+    }
+  ],
+  "publication": {
+    "id": "dec04-logistics-generation",
+    "run_id": "dec04-wf09-logistics",
+    "scenario": "ecommerce_dec04_logistics_scenario",
+    "manifest_sha": "a3ea56dd33e691b63408873b363b53271ca04c1263da5d7ffc5b0a6901e2754a",
+    "boundary_sha": "401ea6496504ef3611e8bede942c65c917b6524444daad395684209c2fd9511c",
+    "approved_by": "local-quality",
+    "executed_by": "local-release",
+    "status": "ROLLED_BACK",
+    "evidence": {
+      "job_ids": [
+        "9aa90a5fe63610c2673a7509553b2bf0",
+        "440ae177652b90e991a2d393fe69a3f7",
+        "2f46059be4791e16a380fee5c67f73bc"
+      ],
+      "scenario": "ecommerce_dec04_logistics_scenario",
+      "generation": "staging.logistics_generation_cb9d05f669bdaf14",
+      "staged_run": "dec04-wf09-logistics",
+      "copy_job_id": "8a2450d2cf6cdca7be1c7692fd534701",
+      "serving_view": "ecommerce_dec04_logistics_scenario.logistics_active",
+      "source_asset": "dwd.dwd_trade_logistics",
+      "target_asset": "dws.dws_logistics_region_1d",
+      "backfill_days": 31,
+      "validated_days": 612,
+      "backfill_groups": 617,
+      "isolated_source": "staging.logistics_source_cb9d05f669bdaf14",
+      "source_snapshot": 4,
+      "validated_groups": 10608,
+      "post_switch_events": [
+        {
+          "row": [
+            "2018-12-01",
+            "SP",
+            3600,
+            1,
+            1,
+            1
+          ],
+          "operation": "insert"
+        },
+        {
+          "row": [
+            "2018-12-01",
+            "RJ",
+            5400,
+            1,
+            0,
+            1
+          ],
+          "operation": "update"
+        },
+        {
+          "row": null,
+          "operation": "delete"
+        }
+      ],
+      "serving_view_switched": true,
+      "previous_serving_table": "ecommerce_test.dws_logistics_region_1d",
+      "serving_view_rolled_back": true
+    },
+    "approved_at": "2026-12-04T07:40:09.265396",
+    "finished_at": "2026-12-04T07:43:11.913563"
+  },
+  "rollback_view_verified": true,
+  "original_stream_jobs": 18
+}

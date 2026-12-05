@@ -1,0 +1,62 @@
+{
+  "repository": "hdfs://namenode:8020/backfill/repo_dec02_serving",
+  "label": "snapshot_dec02_serving",
+  "timestamp": "2026-12-02-04-25-28",
+  "backup_job": "1796173568549",
+  "restore_job": "1796173568579",
+  "restore_database": "ecommerce_doris_dec02_restore",
+  "matched_tables": {
+    "dws_trade_order_1d": {
+      "rows": 634,
+      "sha256": "24dd5b8029175aa435ecb0d8a022f872aea916d925a0cb30ddd7f934faed6840"
+    },
+    "dws_trade_amount_1d": {
+      "rows": 616,
+      "sha256": "39f57b8677a2f0cb9fbd685027b1b385ada1910adceee256083627355404c7c0"
+    },
+    "dws_trade_product_1d": {
+      "rows": 94591,
+      "sha256": "3fbd0187d4c6de781ff914d05517eb03edeaa3def16eaad9b7fb7551860bce36"
+    },
+    "dws_trade_category_1d": {
+      "rows": 18972,
+      "sha256": "233c4c69d5457096620e09e3fbac3daeca79c70005bba19c80a1aee972a7b3d8"
+    },
+    "dws_trade_seller_1d": {
+      "rows": 69413,
+      "sha256": "0a293d74382752ac08ee59e4dc8cc146a5222c302381cb23901f17ff0c5a7502"
+    },
+    "dws_replay_ingest_1min": {
+      "rows": 1,
+      "sha256": "70aa79f07922cc9e325c4049122b98ec1c13ac1a090b1bd7ff9cfab76ac533f0"
+    },
+    "dws_payment_type_1d": {
+      "rows": 2276,
+      "sha256": "9bd59a696a2f2c34fcee8ea97467cec8f503b3c66de90f3e9d35b52c1a888f5e"
+    },
+    "dws_customer_trade_1d": {
+      "rows": 95588,
+      "sha256": "b58bb49a6b30b5a63291dd41823d36c48f83d0e5256d8853c7bfdbfa39e7acf5"
+    },
+    "dws_customer_lifetime": {
+      "rows": 93358,
+      "sha256": "71e7498ebaa92a115d86bc187b9080adac1df2cc6f40a6df1aed5c35f2cbc3aa"
+    },
+    "dws_logistics_region_1d": {
+      "rows": 10608,
+      "sha256": "fe07ed284b070b0753717cefbfbeda1dcef13b9614b2ada9dbde568de9b18df9"
+    },
+    "dws_review_order_1d": {
+      "rows": 636,
+      "sha256": "2437a9dfd9c9ce5d75a8a91d6b918377b66f623bdd81615a97991af67090e0e8"
+    },
+    "dws_trade_region_1d": {
+      "rows": 10742,
+      "sha256": "af0a603ab49315386f26660b1f98538af9f3ffc2382c63940f017158b473da43"
+    },
+    "ads_customer_rfm": {
+      "rows": 93358,
+      "sha256": "3fdc4fcb356aacd5e63cf31c6d38e603422cb18ec295c3da78b0edc343ea5960"
+    }
+  }
+}

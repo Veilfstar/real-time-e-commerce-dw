@@ -1,0 +1,82 @@
+{
+  "order_count": {
+    "expected": "99441",
+    "actual": "99441",
+    "pass": true,
+    "sources": [
+      "dwd.dwd_trade_order"
+    ]
+  },
+  "delivered_order_count": {
+    "expected": "96478",
+    "actual": "96478",
+    "pass": true,
+    "sources": [
+      "dwd.dwd_trade_order"
+    ]
+  },
+  "canceled_order_count": {
+    "expected": "625",
+    "actual": "625",
+    "pass": true,
+    "sources": [
+      "dwd.dwd_trade_order"
+    ]
+  },
+  "cancel_rate": {
+    "expected": "0.006285133898492573485785541175",
+    "actual": "0.006285133898492574",
+    "pass": true,
+    "sources": [
+      "dwd.dwd_trade_order"
+    ]
+  },
+  "item_amount": {
+    "expected": "13591643.7",
+    "actual": "13591643.70",
+    "pass": true,
+    "sources": [
+      "dwd.dwd_trade_order_item"
+    ]
+  },
+  "delivered_item_amount": {
+    "expected": "13221498.11",
+    "actual": "13221498.11",
+    "pass": true,
+    "sources": [
+      "dwd.dwd_trade_order_item"
+    ]
+  },
+  "freight_amount": {
+    "expected": "2251909.54",
+    "actual": "2251909.54",
+    "pass": true,
+    "sources": [
+      "dwd.dwd_trade_order_item"
+    ]
+  },
+  "item_line_count": {
+    "expected": "112650",
+    "actual": "112650",
+    "pass": true,
+    "sources": [
+      "dwd.dwd_trade_order_item"
+    ]
+  },
+  "delivered_avg_order_amount": {
+    "expected": "137.0415857501191981591658202",
+    "actual": "137.041585",
+    "pass": true,
+    "sources": [
+      "ads_trade_daily_report"
+    ]
+  },
+  "replay_ingest_count": {
+    "expected": "99441",
+    "actual": "99441",
+    "pass": true,
+    "sources": [
+      "ads_replay_overview"
+    ]
+  }
+}

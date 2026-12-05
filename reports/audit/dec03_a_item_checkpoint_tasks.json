@@ -1,0 +1,192 @@
+{
+  "job_id": "57c8a108f30fb54b30c23ecbfa593d14",
+  "checkpoint_counts": {
+    "restored": 0,
+    "total": 1,
+    "in_progress": 1,
+    "completed": 0,
+    "failed": 0
+  },
+  "vertices": [
+    {
+      "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+      "name": "Source: rebuild_000983d8a6_ods_trade_order_item",
+      "parallelism": 2,
+      "acked": 2,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 1251328,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 8192,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 80343,
+        "accumulated-idle-time": 405,
+        "accumulated-busy-time": 0.0
+      }
+    },
+    {
+      "id": "feca28aff5a3958840bee985ee7de4d3",
+      "name": "Source: rebuild_000983d8a6_dwd_trade_order",
+      "parallelism": 2,
+      "acked": 0,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 1048576,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 10091,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 73845,
+        "accumulated-idle-time": 410,
+        "accumulated-busy-time": 5548.0
+      }
+    },
+    {
+      "id": "605b35e407e90cda15ad084365733fdd",
+      "name": "Source: rebuild_000983d8a6_dim_product",
+      "parallelism": 2,
+      "acked": 2,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 902744,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 10240,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 80738,
+        "accumulated-idle-time": 336,
+        "accumulated-busy-time": 0.0
+      }
+    },
+    {
+      "id": "3ba1d27b7fde4848a86e865c6c402dfa",
+      "name": "Source: rebuild_000983d8a6_dim_seller",
+      "parallelism": 2,
+      "acked": 2,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 0,
+        "read-bytes-complete": true,
+        "write-bytes": 201175,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 3095,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 80783,
+        "accumulated-busy-time": 0.0
+      }
+    },
+    {
+      "id": "0d16729c106872a5c7aa471575968e72",
+      "name": "Join",
+      "parallelism": 2,
+      "acked": 0,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 688160,
+        "read-bytes-complete": true,
+        "write-bytes": 425984,
+        "write-bytes-complete": true,
+        "read-records": 4711,
+        "read-records-complete": true,
+        "write-records": 2325,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 4,
+        "accumulated-busy-time": 77996.0
+      }
+    },
+    {
+      "id": "00d57afe57841458c9859a7e5d286c78",
+      "name": "Join",
+      "parallelism": 2,
+      "acked": 0,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 615518,
+        "read-bytes-complete": true,
+        "write-bytes": 294912,
+        "write-bytes-complete": true,
+        "read-records": 4302,
+        "read-records-complete": true,
+        "write-records": 1830,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 2,
+        "accumulated-busy-time": 77991.0
+      }
+    },
+    {
+      "id": "ae428df9a9f3748f32e5d1b34ba9b8fd",
+      "name": "Join",
+      "parallelism": 2,
+      "acked": 0,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 549315,
+        "read-bytes-complete": true,
+        "write-bytes": 425984,
+        "write-bytes-complete": true,
+        "read-records": 4356,
+        "read-records-complete": true,
+        "write-records": 2399,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 4965,
+        "accumulated-busy-time": 73042.0
+      }
+    },
+    {
+      "id": "932e0a540fb0d707ad387ab16550a16f",
+      "name": "Writer : probe_dec03_a_item",
+      "parallelism": 2,
+      "acked": 0,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 503583,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 2399,
+        "read-records-complete": true,
+        "write-records": 0,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 79767,
+        "accumulated-busy-time": 224.0
+      }
+    },
+    {
+      "id": "89d2e8c93ac24711d44405888f6c3f0c",
+      "name": "Global Committer : probe_dec03_a_item -> end: Writer",
+      "parallelism": 1,
+      "acked": 0,
+      "checkpoint_status": null,
+      "metrics": {
+        "read-bytes": 8,
+        "read-bytes-complete": true,
+        "write-bytes": 0,
+        "write-bytes-complete": true,
+        "read-records": 0,
+        "read-records-complete": true,
+        "write-records": 0,
+        "write-records-complete": true,
+        "accumulated-backpressured-time": 0,
+        "accumulated-idle-time": 39753,
+        "accumulated-busy-time": 50.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "workflow_instance": 11,
+  "name": "WF06_metadata_lineage_C-1-20261201223120512",
+  "state": "SUCCESS",
+  "tasks": [
+    {
+      "name": "publish_glossary",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191186002045664/1/11/19.log"
+    },
+    {
+      "name": "publish",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191186002045664/1/11/18.log"
+    }
+  ]
+}

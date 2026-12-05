@@ -1,0 +1,11 @@
+{
+  "http": {
+    "prometheus": 200,
+    "grafana": 200,
+    "scheduler": 200,
+    "flink": 200
+  },
+  "bc_running_with_checkpoint": 18,
+  "business_checks": 14,
+  "business_differences": 0
+}

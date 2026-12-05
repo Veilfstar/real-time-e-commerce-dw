@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "project_code": 191405637242624,
+  "targets": {
+    "logistics": {
+      "target": "dws.dws_logistics_region_1d",
+      "run_id": "dec04-wf09-logistics",
+      "instance_id": 30,
+      "task_id": 67,
+      "job_id": "dd69c112e873970a8f3a180a42ab0c35",
+      "source_snapshots": {
+        "dwd.dwd_trade_logistics": 1
+      },
+      "verified_snapshots": {
+        "dwd.dwd_trade_logistics": 1
+      },
+      "tag": "backfill_0959070fe189bbfe0eff",
+      "groups": 617,
+      "source_groups": 617,
+      "mismatch_count": 0,
+      "history_scope": "DATE_RANGE",
+      "days": 31,
+      "sample_differences": []
+    },
+    "customer_daily": {
+      "target": "dws.dws_customer_trade_1d",
+      "run_id": "dec04-wf09-v2-customer-daily",
+      "instance_id": 32,
+      "task_id": 69,
+      "job_id": "dabd55ddf9dfef3c149e5d16a311b89e",
+      "source_snapshots": {
+        "dwd.dwd_trade_order": 1,
+        "dwd.dwd_trade_order_item": 1
+      },
+      "verified_snapshots": {
+        "dwd.dwd_trade_order": 1,
+        "dwd.dwd_trade_order_item": 1
+      },
+      "tag": "backfill_4b2c95ae1cbb87c962cd",
+      "groups": 6122,
+      "source_groups": 6122,
+      "mismatch_count": 0,
+      "history_scope": "DATE_RANGE",
+      "days": 31,
+      "sample_differences": []
+    },
+    "region": {
+      "target": "dws.dws_trade_region_1d",
+      "run_id": "dec04-wf09-v2-region",
+      "instance_id": 33,
+      "task_id": 70,
+      "job_id": "7979393f03a1d65bd6fa268a9880dca0",
+      "source_snapshots": {
+        "dwd.dwd_trade_order": 1,
+        "dwd.dwd_trade_order_item": 1
+      },
+      "verified_snapshots": {
+        "dwd.dwd_trade_order": 1,
+        "dwd.dwd_trade_order_item": 1
+      },
+      "tag": "backfill_4a14c07f1657a7a263d4",
+      "groups": 619,
+      "source_groups": 619,
+      "mismatch_count": 0,
+      "history_scope": "DATE_RANGE",
+      "days": 31,
+      "sample_differences": []
+    },
+    "customer_lifetime": {
+      "target": "dws.dws_customer_lifetime",
+      "run_id": "dec04-wf09-v2-customer-lifetime",
+      "instance_id": 34,
+      "task_id": 71,
+      "job_id": "7e0d13b9eff3ffb2e3a9819a68379a5c",
+      "source_snapshots": {
+        "dwd.dwd_trade_order": 1,
+        "dwd.dwd_trade_order_item": 1
+      },
+      "verified_snapshots": {
+        "dwd.dwd_trade_order": 1,
+        "dwd.dwd_trade_order_item": 1
+      },
+      "tag": "backfill_c0a70b403e9ae2c8ebcd",
+      "groups": 93358,
+      "source_groups": 93358,
+      "mismatch_count": 0,
+      "history_scope": "FULL_HISTORY",
+      "days": 31,
+      "sample_differences": []
+    }
+  },
+  "previous_customer_attempt": 31
+}

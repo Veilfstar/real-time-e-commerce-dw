@@ -1,0 +1,1 @@
+INSERT INTO dws.dws_trade_amount_1d SELECT biz_date,SUM(price),SUM(CASE WHEN order_status='delivered' THEN price ELSE CAST(0 AS DECIMAL(18,2)) END),SUM(freight_value),COUNT(*) FROM dwd.dwd_trade_order_item GROUP BY biz_date

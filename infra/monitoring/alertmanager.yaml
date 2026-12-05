@@ -1,0 +1,11 @@
+route:
+  receiver: local-audit
+  group_by: [alertname, job, instance]
+  group_wait: 5s
+  group_interval: 30s
+  repeat_interval: 4h
+receivers:
+  - name: local-audit
+    webhook_configs:
+      - url: http://alert-receiver:8080/alerts
+        send_resolved: true

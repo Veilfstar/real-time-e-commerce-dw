@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "current_manifest": {
+    "sha256": "40e267d94905cc5b05ea951482ec36baf39cd27c9e94686c7de50670f74b9699",
+    "batch": "A",
+    "git_sha": "46148df4091d2a711f19775546d5af1e4a4bd5f8",
+    "approved_by": "V2.1 Local Rehearsal"
+  },
+  "legacy_stage_replayed": true,
+  "unsupported_switch_targets_denied": [
+    "B",
+    "C"
+  ],
+  "live_streams_with_completed_checkpoints": 18
+}

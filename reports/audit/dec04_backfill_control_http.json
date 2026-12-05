@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "stage_run_id": "dec04-api-backfill-july",
+  "approval_id": "dec04-july-approval",
+  "scenario": "ecommerce_dec04_api_scenario",
+  "requests": [
+    {
+      "label": "unauthenticated_stage",
+      "status": 401,
+      "detail": "UNAUTHORIZED"
+    },
+    {
+      "label": "analyst_stage_rejected",
+      "status": 403,
+      "detail": "FORBIDDEN"
+    },
+    {
+      "label": "stage_fixed_snapshot",
+      "status": 200,
+      "detail": null
+    },
+    {
+      "label": "stage_replay",
+      "status": 200,
+      "detail": null
+    },
+    {
+      "label": "stage_boundary_conflict",
+      "status": 409,
+      "detail": "Backfill ID already refers to a different input boundary"
+    },
+    {
+      "label": "publish_requires_approval",
+      "status": 409,
+      "detail": "BACKFILL_APPROVAL_REQUIRED"
+    },
+    {
+      "label": "release_cannot_approve",
+      "status": 403,
+      "detail": "FORBIDDEN"
+    },
+    {
+      "label": "approval_checks_manifest",
+      "status": 409,
+      "detail": "Approved release manifest was not found"
+    },
+    {
+      "label": "approval_binds_boundary",
+      "status": 200,
+      "detail": null
+    },
+    {
+      "label": "parallel_boundary_cannot_reuse_approval",
+      "status": 409,
+      "detail": "BACKFILL_APPROVAL_ID_CONFLICT"
+    },
+    {
+      "label": "same_principal_cannot_publish",
+      "status": 409,
+      "detail": "BACKFILL_DISTINCT_OPERATOR_REQUIRED"
+    },
+    {
+      "label": "analyst_cannot_publish",
+      "status": 403,
+      "detail": "FORBIDDEN"
+    },
+    {
+      "label": "switch_incremental_rollback",
+      "status": 200,
+      "detail": null
+    },
+    {
+      "label": "publish_retry_is_read_only",
+      "status": 200,
+      "detail": null
+    },
+    {
+      "label": "approval_readback",
+      "status": 200,
+      "detail": null
+    }
+  ],
+  "stage": {
+    "snapshot_id": 4,
+    "snapshot_tag": "backfill_5f7ada59eec5f30821fe",
+    "staging_asset": "staging.trade_amount_5f7ada59eec5f30821fe",
+    "expected": [
+      [
+        7092,
+        "895507.22",
+        "867953.46",
+        "163220.81"
+      ]
+    ],
+    "actual": [
+      [
+        7092,
+        "895507.22",
+        "867953.46",
+        "163220.81"
+      ]
+    ],
+    "job_id": "cfabb937472998466ed12cc40381d391",
+    "reconciled_days": 31,
+    "days_with_differences": []
+  },
+  "formal_intent_rejected": true,
+  "publication": {
+    "id": "dec04-july-approval",
+    "run_id": "dec04-api-backfill-july",
+    "scenario": "ecommerce_dec04_api_scenario",
+    "manifest_sha": "efe2dbb26ad9e21538f1e504824c0f82be10d49a8203b15fc2c7e8a5e1fc34ac",
+    "boundary_sha": "44e3227e3aa66c80a30ba218dc80fc386f42b073b4a02e3f667f4481879858dd",
+    "approved_by": "local-quality",
+    "executed_by": "local-release",
+    "status": "ROLLED_BACK",
+    "evidence": {
+      "job_ids": [
+        "4dc045967573070366040a2d7f3fa3d7",
+        "84866768e5d324106e20dcad0da0a181",
+        "ccef1573ed5fda92f89593fb5149b52f"
+      ],
+      "scenario": "ecommerce_dec04_api_scenario",
+      "generation": "staging.trade_generation_8003f94f0353aed6",
+      "staged_run": "dec04-api-backfill-july",
+      "copy_job_id": "cb2d08ba0618ca39a3346bc120ad6a54",
+      "backfill_days": 31,
+      "validated_days": 616,
+      "isolated_source": "staging.trade_source_8003f94f0353aed6",
+      "source_snapshot": 4,
+      "post_switch_events": [
+        {
+          "row": [
+            "2018-12-01",
+            "25.30",
+            "25.30",
+            "2.10",
+            1
+          ],
+          "operation": "insert"
+        },
+        {
+          "row": [
+            "2018-12-01",
+            "31.90",
+            "0.00",
+            "2.10",
+            1
+          ],
+          "operation": "update"
+        },
+        {
+          "row": null,
+          "operation": "delete"
+        }
+      ],
+      "serving_view_switched": true,
+      "serving_view_rolled_back": true
+    },
+    "approved_at": "2026-12-04T06:35:59.476341",
+    "finished_at": "2026-12-04T06:40:56.614297"
+  },
+  "original_streams_running": 18,
+  "rollback_view_readback": true
+}

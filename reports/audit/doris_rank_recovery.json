@@ -1,0 +1,14 @@
+{
+  "dws_trade_product_1d": {
+    "source_count": 94591,
+    "target_count": 94591
+  },
+  "dws_trade_category_1d": {
+    "source_count": 18972,
+    "target_count": 18972
+  },
+  "dws_trade_seller_1d": {
+    "source_count": 69413,
+    "target_count": 69413
+  }
+}

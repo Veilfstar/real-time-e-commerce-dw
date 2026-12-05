@@ -1,0 +1,16 @@
+{
+  "asset": "dwd.dwd_trade_order_item",
+  "older_than_utc": "2026-11-30T00:00:00",
+  "dry_run": true,
+  "columns": [
+    "result"
+  ],
+  "procedure_rows": [
+    [
+      "0"
+    ],
+    [
+      "0"
+    ]
+  ]
+}

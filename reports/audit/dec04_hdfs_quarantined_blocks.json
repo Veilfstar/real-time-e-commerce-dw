@@ -1,0 +1,6 @@
+{
+  "corrupt_files": 29,
+  "outside_quarantine": [],
+  "status": "Status: CORRUPT",
+  "quarantine": "/quarantine/dec02-checkpoint-corruption"
+}

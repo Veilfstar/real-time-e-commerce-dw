@@ -1,0 +1,27 @@
+{
+  "pipeline": "olist_flink.sync_dws_review_order_1d",
+  "timestamp": 1796134507660,
+  "executionId": "3edaa48b6a503646d6404a10a649be18",
+  "executionStatus": "Successful",
+  "taskStatus": [
+    {
+      "name": "sync_dws_review_order_1d",
+      "executionStatus": "Successful",
+      "taskId": "3edaa48b6a503646d6404a10a649be18"
+    }
+  ],
+  "parameters": {
+    "flink_state": "FINISHED",
+    "release_version": "local-test-extensions-v1"
+  },
+  "inputs": [
+    {
+      "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_review_order_1d"
+    }
+  ],
+  "outputs": [
+    {
+      "datasetFQN": "olist_doris.ecommerce_test.default.dws_review_order_1d"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "manifest": {
+    "sha256": "5a99617df41920f2e959326dc531524cff746d1bccb138056372fa125d00e651",
+    "batch": "A",
+    "git_sha": "e06a98c7af91c2589960e619379e172c737d3ca7",
+    "approved_by": "V2.1 Local Rehearsal"
+  },
+  "checks": {
+    "B": {
+      "denied": true,
+      "reason": "Release does not include the requested job"
+    },
+    "C": {
+      "denied": true,
+      "reason": "Release does not include the requested job"
+    }
+  }
+}

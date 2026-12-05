@@ -1,0 +1,37 @@
+{
+  "run_id": "dec03govern",
+  "test_case_id": "fcd06458-d767-48bd-adff-ba1460ed885a",
+  "checks": [
+    {
+      "actor": "reader",
+      "operation": "read_test_case",
+      "http": 200,
+      "matched": true
+    },
+    {
+      "actor": "reader",
+      "operation": "edit_description",
+      "http": 403,
+      "matched": true
+    },
+    {
+      "actor": "governance",
+      "operation": "read_test_case",
+      "http": 200,
+      "matched": true
+    },
+    {
+      "actor": "governance",
+      "operation": "edit_description",
+      "http": 403,
+      "matched": false
+    },
+    {
+      "actor": "admin",
+      "operation": "read_back_edit",
+      "http": 200,
+      "matched": false
+    }
+  ],
+  "status": "FAILED"
+}

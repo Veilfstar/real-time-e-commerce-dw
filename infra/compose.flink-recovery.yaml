@@ -1,0 +1,48 @@
+name: ecommerce-flink-recovery
+
+x-recovery-flink: &recovery-flink
+  image: flink:1.18.1-scala_2.12-java11@sha256:f0e9ffd07f3d43291dfaf7e0609eb2871462193275d452affbe5fac091017ae3
+  environment:
+    HADOOP_CONF_DIR: /hadoop
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: recovery-jobmanager
+      rest.address: recovery-jobmanager
+      rest.bind-address: 0.0.0.0
+      jobmanager.memory.process.size: 1024m
+      taskmanager.memory.process.size: 1600m
+      taskmanager.numberOfTaskSlots: 2
+      sql-gateway.endpoint.rest.address: 0.0.0.0
+      sql-gateway.endpoint.rest.port: 8083
+  volumes:
+    - ./hadoop:/hadoop:ro
+    - ../local-state/flink-libs:/opt/flink/usrlib:ro
+    - ../local-state/recovery-state:/recovery-state
+  networks:
+    - lakehouse
+
+services:
+  recovery-jobmanager:
+    <<: *recovery-flink
+    mem_limit: 1152m
+    command: ["bash", "-ec", "ln -sf /opt/flink/usrlib/*.jar /opt/flink/lib/; exec /docker-entrypoint.sh jobmanager"]
+    ports:
+      - "127.0.0.1:${FLINK_RECOVERY_REST_PORT:-28081}:8081"
+  recovery-taskmanager:
+    <<: *recovery-flink
+    mem_limit: 1728m
+    command: ["bash", "-ec", "ln -sf /opt/flink/usrlib/*.jar /opt/flink/lib/; exec /docker-entrypoint.sh taskmanager"]
+    depends_on:
+      - recovery-jobmanager
+  recovery-gateway:
+    <<: *recovery-flink
+    mem_limit: 768m
+    command: ["bash", "-ec", "ln -sf /opt/flink/usrlib/*.jar /opt/flink/lib/; exec /docker-entrypoint.sh /opt/flink/bin/sql-gateway.sh start-foreground -Dexecution.target=remote -Drest.address=recovery-jobmanager -Drest.port=8081"]
+    ports:
+      - "127.0.0.1:${FLINK_RECOVERY_GATEWAY_PORT:-28083}:8083"
+    depends_on:
+      - recovery-jobmanager
+
+networks:
+  lakehouse:
+    external: true
+    name: ecommerce-lakehouse-net

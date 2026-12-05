@@ -1,0 +1,202 @@
+{
+  "status": "PASS",
+  "scope": "short bursts of unique Olist order items with materialized order, product, and seller dependencies",
+  "replay_runs": [
+    {
+      "run_id": "dec04_item_10ps",
+      "committed": 150,
+      "visible": 150,
+      "source_commit_rate_per_second": 9.989,
+      "observed_throughput_per_second": 1.228,
+      "latency_p50_seconds": 109.109,
+      "latency_p95_seconds": 116.14,
+      "doris_query_p95_ms": 110.0,
+      "target_met": true,
+      "stage_durations_seconds": {
+        "mysql_to_ods": {
+          "samples": 150,
+          "p50": 23.977163,
+          "p95": 30.998078
+        },
+        "ods_to_dwd": {
+          "samples": 150,
+          "p50": 13.559,
+          "p95": 13.559
+        },
+        "dwd_to_dws": {
+          "samples": 150,
+          "p50": 35.346,
+          "p95": 36.626
+        },
+        "dws_to_doris": {
+          "samples": 150,
+          "p50": 36.239374,
+          "p95": 36.239374
+        }
+      }
+    },
+    {
+      "run_id": "dec04_item_50ps",
+      "committed": 300,
+      "visible": 300,
+      "source_commit_rate_per_second": 49.362,
+      "observed_throughput_per_second": 3.3,
+      "latency_p50_seconds": 87.89,
+      "latency_p95_seconds": 90.703,
+      "doris_query_p95_ms": 47.0,
+      "target_met": true,
+      "stage_durations_seconds": {
+        "mysql_to_ods": {
+          "samples": 300,
+          "p50": 19.021642,
+          "p95": 21.841101
+        },
+        "ods_to_dwd": {
+          "samples": 300,
+          "p50": 29.132,
+          "p95": 29.132
+        },
+        "dwd_to_dws": {
+          "samples": 300,
+          "p50": 22.621,
+          "p95": 22.621
+        },
+        "dws_to_doris": {
+          "samples": 300,
+          "p50": 17.114212,
+          "p95": 17.114212
+        }
+      }
+    },
+    {
+      "run_id": "dec04_item_100ps",
+      "committed": 400,
+      "visible": 400,
+      "source_commit_rate_per_second": 100.257,
+      "observed_throughput_per_second": 3.361,
+      "latency_p50_seconds": 117.0,
+      "latency_p95_seconds": 118.765,
+      "doris_query_p95_ms": 32.0,
+      "target_met": true,
+      "stage_durations_seconds": {
+        "mysql_to_ods": {
+          "samples": 400,
+          "p50": 16.174282,
+          "p95": 17.936484
+        },
+        "ods_to_dwd": {
+          "samples": 400,
+          "p50": 32.135,
+          "p95": 32.135
+        },
+        "dwd_to_dws": {
+          "samples": 400,
+          "p50": 34.057,
+          "p95": 34.057
+        },
+        "dws_to_doris": {
+          "samples": 400,
+          "p50": 34.63427,
+          "p95": 34.635269
+        }
+      }
+    }
+  ],
+  "bc_jobs_with_advanced_checkpoints": {
+    "cdc_reviews": {
+      "job_id": "c40a7fdb10b7be39e2da21b3020ccc85",
+      "checkpoint_id": 3723,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/c40a7fdb10b7be39e2da21b3020ccc85/chk-3723"
+    },
+    "cdc_order_payments": {
+      "job_id": "c6bd1f951a0fe4824352913e0b891d93",
+      "checkpoint_id": 3707,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/c6bd1f951a0fe4824352913e0b891d93/chk-3707"
+    },
+    "cdc_geolocation": {
+      "job_id": "63df18dd377ed7e6784de661153e4a97",
+      "checkpoint_id": 3700,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/63df18dd377ed7e6784de661153e4a97/chk-3700"
+    },
+    "dwd_trade_logistics": {
+      "job_id": "49754365ee37c9281e2205cd4fc58a1b",
+      "checkpoint_id": 3682,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/49754365ee37c9281e2205cd4fc58a1b/chk-3682"
+    },
+    "dws_customer_trade_1d": {
+      "job_id": "fd1595de3bf388d14b3878fb5c3c256d",
+      "checkpoint_id": 3668,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/fd1595de3bf388d14b3878fb5c3c256d/chk-3668"
+    },
+    "dws_customer_lifetime": {
+      "job_id": "1ee427849e42da87a0e94d4b16076e22",
+      "checkpoint_id": 3666,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/1ee427849e42da87a0e94d4b16076e22/chk-3666"
+    },
+    "dws_trade_region_1d": {
+      "job_id": "4116b21e1ea711800b360878335bd8f2",
+      "checkpoint_id": 3656,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/4116b21e1ea711800b360878335bd8f2/chk-3656"
+    },
+    "dwd_trade_payment": {
+      "job_id": "3433bf69647df411f095224855938c04",
+      "checkpoint_id": 3660,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/3433bf69647df411f095224855938c04/chk-3660"
+    },
+    "dwd_order_review": {
+      "job_id": "fc99fe045301e5f338b497c5562f01d0",
+      "checkpoint_id": 3664,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/fc99fe045301e5f338b497c5562f01d0/chk-3664"
+    },
+    "dws_logistics_region_1d": {
+      "job_id": "6d460bbd78c65b76227bcc0ea93f0710",
+      "checkpoint_id": 3634,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/6d460bbd78c65b76227bcc0ea93f0710/chk-3634"
+    },
+    "sync_dws_customer_trade_1d": {
+      "job_id": "64065eec33904a787b5f01c8c896ede8",
+      "checkpoint_id": 3621,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/64065eec33904a787b5f01c8c896ede8/chk-3621"
+    },
+    "sync_dws_customer_lifetime": {
+      "job_id": "d03b1b84cab6559373bc0c5e1957bed2",
+      "checkpoint_id": 3616,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/d03b1b84cab6559373bc0c5e1957bed2/chk-3616"
+    },
+    "sync_dws_trade_region_1d": {
+      "job_id": "aec1221e3fa8d3957937d29dd4809b3d",
+      "checkpoint_id": 3603,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/aec1221e3fa8d3957937d29dd4809b3d/chk-3603"
+    },
+    "dws_payment_type_1d": {
+      "job_id": "1a34b9338c72cc1845b816b0d4ffa16c",
+      "checkpoint_id": 3628,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/1a34b9338c72cc1845b816b0d4ffa16c/chk-3628"
+    },
+    "dws_review_order_1d": {
+      "job_id": "9f946039582f5d6da858cd8ca65e1723",
+      "checkpoint_id": 3642,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/9f946039582f5d6da858cd8ca65e1723/chk-3642"
+    },
+    "sync_dws_logistics_region_1d": {
+      "job_id": "a63d61440b606aeddd613389d4dcb11c",
+      "checkpoint_id": 3591,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/a63d61440b606aeddd613389d4dcb11c/chk-3591"
+    },
+    "sync_dws_payment_type_1d": {
+      "job_id": "0c066838f8aea0b2432bf3362ffcc921",
+      "checkpoint_id": 3577,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/0c066838f8aea0b2432bf3362ffcc921/chk-3577"
+    },
+    "sync_dws_review_order_1d": {
+      "job_id": "a3bc9b47c7796736aaae2380fa2f93bc",
+      "checkpoint_id": 3594,
+      "checkpoint_path": "hdfs://namenode:8020/flink/checkpoints/test/a3bc9b47c7796736aaae2380fa2f93bc/chk-3594"
+    }
+  },
+  "candidate_jobs_still_running": [],
+  "slots": {
+    "total": 40,
+    "available": 22
+  }
+}

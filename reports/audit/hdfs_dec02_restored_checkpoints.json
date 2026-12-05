@@ -1,0 +1,23 @@
+{
+  "running_with_completed_checkpoint": 18,
+  "completed": {
+    "cdc_reviews": 1425,
+    "cdc_order_payments": 1414,
+    "cdc_geolocation": 1412,
+    "dwd_trade_logistics": 1411,
+    "dws_customer_trade_1d": 1408,
+    "dws_customer_lifetime": 1408,
+    "dws_trade_region_1d": 1406,
+    "dwd_trade_payment": 1394,
+    "dwd_order_review": 1391,
+    "dws_logistics_region_1d": 1390,
+    "sync_dws_customer_trade_1d": 1387,
+    "sync_dws_customer_lifetime": 1384,
+    "sync_dws_trade_region_1d": 1381,
+    "dws_payment_type_1d": 1383,
+    "dws_review_order_1d": 1383,
+    "sync_dws_logistics_region_1d": 1372,
+    "sync_dws_payment_type_1d": 1355,
+    "sync_dws_review_order_1d": 1355
+  }
+}

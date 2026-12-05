@@ -1,0 +1,12 @@
+{
+  "repository": "hdfs://namenode:8020/backfill/repo_dec02_serving",
+  "label": "snapshot_dec02_serving",
+  "timestamp": "2026-12-02-04-25-28",
+  "status": "PASS",
+  "scope": "host_archive_inventory",
+  "archive": "local-state\\dec04_doris_portable_repository.tar",
+  "archive_bytes": 18882560,
+  "archive_sha256": "0949189e9d8653117d78eb0cd02a713040e0e49c0bc1d9939d674cda1ca90ae7",
+  "native_files": 54,
+  "native_file_bytes": 18680126
+}

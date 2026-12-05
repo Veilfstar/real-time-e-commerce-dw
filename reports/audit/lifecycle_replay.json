@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "scenario": "ecommerce_dec01_scenario",
+  "after_first_invocation": {
+    "unit": "lifecycle",
+    "committed_units": 500,
+    "records_written": 500,
+    "complete": false,
+    "skipped": {
+      "non_delivered_final_status": 2963,
+      "missing_or_inverted_milestones": 1396
+    }
+  },
+  "completed": {
+    "unit": "lifecycle",
+    "committed_units": 380328,
+    "records_written": 380328,
+    "complete": true,
+    "skipped": {
+      "non_delivered_final_status": 2963,
+      "missing_or_inverted_milestones": 1396
+    }
+  },
+  "repeat": {
+    "unit": "lifecycle",
+    "committed_units": 380328,
+    "records_written": 380328,
+    "complete": true,
+    "skipped": {
+      "non_delivered_final_status": 2963,
+      "missing_or_inverted_milestones": 1396
+    }
+  },
+  "expected_orders": 95082,
+  "final_orders": 95082,
+  "milestones": {
+    "approved:UPDATE": 95082,
+    "shipped:UPDATE": 95082,
+    "created:INSERT": 95082,
+    "delivered:UPDATE": 95082
+  },
+  "invalid_lifecycles": 0,
+  "original_status_counts_unchanged": true
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "role": "unauthenticated",
+    "method": "GET",
+    "route": "/api/v1/metrics",
+    "code": 401
+  },
+  {
+    "role": "analyst",
+    "method": "GET",
+    "route": "/api/v1/metrics",
+    "code": 200
+  },
+  {
+    "role": "analyst",
+    "method": "POST",
+    "route": "/v1/jobs/unknown/ensure-running",
+    "code": 403
+  },
+  {
+    "role": "developer",
+    "method": "POST",
+    "route": "/v1/releases/validate?batch=D",
+    "code": 422
+  },
+  {
+    "role": "developer",
+    "method": "POST",
+    "route": "/v1/jobs/unknown/ensure-running",
+    "code": 403
+  },
+  {
+    "role": "release_operator",
+    "method": "POST",
+    "route": "/v1/jobs/unknown/ensure-running",
+    "code": 404
+  },
+  {
+    "role": "release_operator",
+    "method": "POST",
+    "route": "/v1/quality/incidents/1/close",
+    "code": 403
+  },
+  {
+    "role": "governance_operator",
+    "method": "POST",
+    "route": "/v1/jobs/unknown/ensure-running",
+    "code": 403
+  },
+  {
+    "role": "governance_operator",
+    "method": "GET",
+    "route": "/v1/quality/runs/dec02-manual-quality-c",
+    "code": 200,
+    "rules": 27
+  },
+  {
+    "role": "governance_operator",
+    "method": "POST",
+    "route": "/v1/quality/incidents/1/close",
+    "code": 200,
+    "incident_status": "CLOSED"
+  },
+  {
+    "role": "admin",
+    "method": "GET",
+    "route": "/api/v1/metrics",
+    "code": 200
+  }
+]

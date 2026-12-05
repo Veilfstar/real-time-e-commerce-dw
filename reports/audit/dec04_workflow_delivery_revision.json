@@ -1,0 +1,20 @@
+{
+  "intent": "local_performance_and_workflow_delivery_review",
+  "approval": "pending",
+  "git_revision": "e0b1db9cdc8ede901a02f5b573be8ea1f6aa62a1",
+  "checkout": "local-state/v21-release-review-dec03",
+  "clean_checkout": true,
+  "verified_sha256": {
+    ".gitattributes": "1ae7d3ec11585fec610bbbe942cfdbb4c95e589f70cff376a11250dd34a32f3e",
+    "README.md": "337bb729fcc6dc85a5823f72762e6100b4b91e2292be589fd92a3d0a1e122b34",
+    "scheduler/alerts.py": "12f88b60bde433d6fe380513ecd638b50aea847edeb68993851021253b30a9d8",
+    "scheduler/export_workflows.py": "ec8381347fd37cdd4c878488849b44c4fe4c7263274074ea03befaf7f9a33227",
+    "scheduler/exports/olist_lakehouse_A.json": "fb26324d66a6c07f39dfa620f6e1d9145f044523a78e3fd462ae019e9894bd8e",
+    "scheduler/exports/olist_lakehouse_B.json": "9cc97ff28d74306b79f841bb38b5db09fde2467f40992393416b657c2b502658",
+    "scheduler/exports/olist_lakehouse_C.json": "5428becabc0f9bb63754e93ae47278e1a95be479fedabd47a25380bc7e60648f",
+    "ecommerce/deploy.py": "5535e6c81256aed8350b35c8ed2d40a7b88527f2386524b45f1dd60e70d7ae01",
+    "ecommerce/replay_latency.py": "0acf9ab3b9e4f31f28825d7060effb2b63746371183bc858835170b600cf7082",
+    "tests/test_contract.py": "3ae8e0212ba11f1427a93fbbae994ea54dc3c47d51ea6fa73dd19f95e214801a"
+  },
+  "tests_passed": 22
+}

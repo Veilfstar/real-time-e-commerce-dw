@@ -1,0 +1,18 @@
+{
+  "pipeline": "olist_flink.sync_dws_review_order_1d",
+  "execution_id": "3edaa48b6a503646d6404a10a649be18",
+  "status": "Successful",
+  "inputs": [
+    {
+      "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_review_order_1d",
+      "columns": []
+    }
+  ],
+  "outputs": [
+    {
+      "datasetFQN": "olist_doris.ecommerce_test.default.dws_review_order_1d",
+      "columns": [],
+      "partitions": []
+    }
+  ]
+}

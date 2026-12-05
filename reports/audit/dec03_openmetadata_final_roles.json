@@ -1,0 +1,40 @@
+{
+  "available_mib_before": 6821,
+  "available_mib_during_startup_min": 4143,
+  "run_id": "dec03final",
+  "test_case_id": "fcd06458-d767-48bd-adff-ba1460ed885a",
+  "checks": [
+    {
+      "actor": "reader",
+      "operation": "read_test_case",
+      "http": 200,
+      "matched": true
+    },
+    {
+      "actor": "reader",
+      "operation": "edit_description",
+      "http": 403,
+      "matched": true
+    },
+    {
+      "actor": "governance",
+      "operation": "read_test_case",
+      "http": 200,
+      "matched": true
+    },
+    {
+      "actor": "governance",
+      "operation": "edit_description",
+      "http": 200,
+      "matched": true
+    },
+    {
+      "actor": "admin",
+      "operation": "read_back_edit",
+      "http": 200,
+      "updated_by": "dec03final_governance",
+      "matched": true
+    }
+  ],
+  "status": "PASS"
+}

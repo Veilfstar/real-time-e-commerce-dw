@@ -1,0 +1,13 @@
+{
+  "actual": {
+    "orders_view": 99441,
+    "delivered_view": 96478,
+    "canceled_view": 625,
+    "item_centavos_view": "1359164370.00",
+    "freight_centavos_view": "225190954.00",
+    "delivered_item_centavos_view": "1322149811.00",
+    "external_orders": 99441,
+    "external_item_centavos": "1359164370.00"
+  },
+  "differences": {}
+}

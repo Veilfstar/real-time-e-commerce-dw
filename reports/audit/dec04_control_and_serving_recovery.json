@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "instance_id": 27,
+  "state": "SUCCESS",
+  "workflow": {
+    "workflow": "DR_control_registry_dec04_controls_data",
+    "code": 191408210050816,
+    "expected_workflow_state": "SUCCESS"
+  },
+  "tasks": {
+    "verify_recovered_serving": {
+      "id": 64,
+      "state": "SUCCESS"
+    },
+    "verify_recovered_registry": {
+      "id": 63,
+      "state": "SUCCESS"
+    },
+    "audit_historical_registry": {
+      "id": 62,
+      "state": "SUCCESS"
+    }
+  },
+  "recovered_doris_database": "reporting_dec03_semantic_restore",
+  "recovered_paimon_catalog": "paimon_dec03_semantic_restore",
+  "business_checks": [
+    "payments",
+    "payment_centavos",
+    "customers",
+    "lifetime_orders",
+    "logistics_total_seconds",
+    "logistics_samples",
+    "on_time_samples",
+    "on_time_orders",
+    "review_count",
+    "review_score_sum",
+    "review_bad_count",
+    "geography_ods",
+    "region_orders",
+    "region_item_centavos"
+  ],
+  "differences": {}
+}

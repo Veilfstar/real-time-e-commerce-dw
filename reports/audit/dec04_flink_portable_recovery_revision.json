@@ -1,0 +1,11 @@
+{
+  "git_revision": "c057912a06afa1a0bc603554eb1f049295da57c0",
+  "scope": "local_portable_flink_recovery_review",
+  "verified_sha256": {
+    "ecommerce/compatibility.py": "cc4a47810e7f485c218434fc19239b2e448a2b434fd558e99a6b9e53f4062670",
+    "ecommerce/flink.py": "3027dc948e3d4c409d1b77d0c86a98cc47072b047ff13f497d98dad21136af57",
+    "infra/compose.flink-recovery.yaml": "530ec4dffad8050bb943fa3ff58565c175bef794fc2d59d4e9a49b484547596f"
+  },
+  "clean_checkout": true,
+  "tests_passed": 22
+}

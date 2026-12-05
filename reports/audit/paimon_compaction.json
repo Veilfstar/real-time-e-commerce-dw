@@ -1,0 +1,75 @@
+{
+  "before": {
+    "asset": "dws.dws_trade_amount_1d",
+    "snapshots": [
+      [
+        4,
+        "APPEND",
+        "2026-11-30T13:25:50.638"
+      ],
+      [
+        3,
+        "APPEND",
+        "2026-11-30T13:25:20.664"
+      ],
+      [
+        2,
+        "COMPACT",
+        "2026-11-30T13:24:54.425"
+      ],
+      [
+        1,
+        "APPEND",
+        "2026-11-30T13:24:52.813"
+      ]
+    ],
+    "file_summary": [
+      [
+        2,
+        16095
+      ]
+    ]
+  },
+  "compaction": {
+    "rows": [
+      [
+        "JobID=bad2913bf3f3444c662fa5db5795eb46"
+      ]
+    ],
+    "columns": [
+      "result"
+    ],
+    "job_id": null
+  },
+  "after": {
+    "asset": "dws.dws_trade_amount_1d",
+    "snapshots": [
+      [
+        4,
+        "APPEND",
+        "2026-11-30T13:25:50.638"
+      ],
+      [
+        3,
+        "APPEND",
+        "2026-11-30T13:25:20.664"
+      ],
+      [
+        2,
+        "COMPACT",
+        "2026-11-30T13:24:54.425"
+      ],
+      [
+        1,
+        "APPEND",
+        "2026-11-30T13:24:52.813"
+      ]
+    ],
+    "file_summary": [
+      [
+        2,
+        16095
+      ]
+    ]
+  }
+}

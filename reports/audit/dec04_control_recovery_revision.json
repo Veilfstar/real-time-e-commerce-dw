@@ -1,0 +1,14 @@
+{
+  "git_revision": "d7ceb19ddf5656382fed4b869dbda6ae445c142f",
+  "scope": "local_control_and_serving_restore_review",
+  "verified_sha256": {
+    "ecommerce/backup.py": "2001d033dde3cd083b646d499a70c44ab7e795e08014933cd489cc510459f743",
+    "ecommerce/control.py": "e82f91d81ee9dda3800e6ae4e7a534b242cc220fe3b9ce55ebf8998675ea7eec",
+    "ecommerce/control_inventory.py": "f5f43fcd3ccc4bd6489321d3985c5c6455670681c023dd53dc4bffbfc9306fe0",
+    "ecommerce/acceptance.py": "b28fb64bceb7513dd5dc25e629901abad980fb6858f9e5af9f0dd44187e966c1",
+    "scheduler/control_restore.py": "6d515d7b395c7aec40a37b53e44e88766ee74cc432b015fbcfc99925cac65375",
+    "tests/test_contract.py": "c8e06f5057889aa335529e9b925eb88a4ad16274ccbac23c694af3b564f0a40e"
+  },
+  "clean_checkout": true,
+  "tests_passed": 23
+}

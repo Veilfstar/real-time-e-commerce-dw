@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "project_code": 191405637242624,
+  "batches": {
+    "B": {
+      "instance_id": 28,
+      "task_id": 65,
+      "status": "VALIDATED",
+      "snapshot": 1,
+      "target": "dws.dws_payment_type_1d",
+      "source": "dwd.dwd_trade_payment",
+      "tag": "backfill_d96e0b2d32e6d70cdb16",
+      "days": 31,
+      "groups": 124,
+      "rows": 6507,
+      "difference_keys": [],
+      "job_id": "d4083a5b59adc4a60af9f8040898ea65"
+    },
+    "C": {
+      "instance_id": 29,
+      "task_id": 66,
+      "status": "VALIDATED",
+      "snapshot": 1,
+      "target": "dws.dws_review_order_1d",
+      "source": "dwd.dwd_order_review",
+      "tag": "backfill_3753e55b98d6189d53fa",
+      "days": 31,
+      "groups": 31,
+      "rows": 5634,
+      "difference_keys": [],
+      "job_id": "01f76da2f4a3ef3ffbcd7ac24b700254"
+    }
+  }
+}

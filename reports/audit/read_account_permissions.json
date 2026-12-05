@@ -1,0 +1,12 @@
+{
+  "cdc_account": {
+    "select": "success",
+    "create": "denied",
+    "error_code": 1142
+  },
+  "doris_query_account": {
+    "select": "success",
+    "create": "denied",
+    "error_code": 1105
+  }
+}

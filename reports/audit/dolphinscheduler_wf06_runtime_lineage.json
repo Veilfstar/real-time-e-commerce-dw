@@ -1,0 +1,10 @@
+{
+  "instance_id": 21,
+  "workflow": "WF06_metadata_lineage_C-2-20261202165434796",
+  "state": "SUCCESS",
+  "tasks": {
+    "publish_flink_runs": "SUCCESS",
+    "publish_glossary": "SUCCESS",
+    "publish": "SUCCESS"
+  }
+}

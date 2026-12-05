@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "database": "reporting_dec03_semantic_restore",
+  "external_catalog": "paimon_dec03_semantic_restore",
+  "checks": [
+    {
+      "metrics": [
+        "order_count"
+      ],
+      "http": 200,
+      "expected_http": 200,
+      "values": [
+        {
+          "order_count": 99441
+        }
+      ],
+      "matched": true
+    },
+    {
+      "metrics": [
+        "buyer_count"
+      ],
+      "http": 200,
+      "expected_http": 200,
+      "values": [
+        {
+          "buyer_count": 93358
+        }
+      ],
+      "matched": true
+    },
+    {
+      "metrics": [
+        "reviewed_order_count"
+      ],
+      "http": 200,
+      "expected_http": 200,
+      "values": [
+        {
+          "reviewed_order_count": 98673
+        }
+      ],
+      "matched": true
+    },
+    {
+      "metrics": [
+        "order_count"
+      ],
+      "http": 401,
+      "expected_http": 401,
+      "values": "UNAUTHORIZED",
+      "matched": true
+    },
+    {
+      "metrics": [
+        "order_count",
+        "payment_amount"
+      ],
+      "http": 422,
+      "expected_http": 422,
+      "values": "INCOMPATIBLE_GRAIN",
+      "matched": true
+    }
+  ]
+}

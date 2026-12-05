@@ -1,0 +1,24 @@
+{
+  "snapshot_id": 4,
+  "snapshot_tag": "backfill_e886a7295823450e4d09",
+  "staging_asset": "staging.trade_amount_e886a7295823450e4d09",
+  "expected": [
+    [
+      7092,
+      "895507.22",
+      "867953.46",
+      "163220.81"
+    ]
+  ],
+  "actual": [
+    [
+      7092,
+      "895507.22",
+      "867953.46",
+      "163220.81"
+    ]
+  ],
+  "job_id": "d5d597aa3b70d534bcae8155201efab5",
+  "reconciled_days": 31,
+  "days_with_differences": []
+}

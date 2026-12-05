@@ -1,0 +1,156 @@
+{
+  "customers": {
+    "path": "crm/olist_customers_dataset.csv",
+    "batch": "A",
+    "asset": "ods_customer",
+    "key": [
+      "customer_id"
+    ],
+    "columns": [
+      "customer_id",
+      "customer_unique_id",
+      "customer_zip_code_prefix",
+      "customer_city",
+      "customer_state"
+    ],
+    "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2"
+  },
+  "reviews": {
+    "path": "crm/olist_order_reviews_dataset.csv",
+    "batch": "C",
+    "asset": "ods_review",
+    "key": [
+      "review_id",
+      "order_id"
+    ],
+    "columns": [
+      "review_id",
+      "order_id",
+      "review_score",
+      "review_comment_title",
+      "review_comment_message",
+      "review_creation_date",
+      "review_answer_timestamp"
+    ],
+    "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7"
+  },
+  "orders": {
+    "path": "erp/olist_orders_dataset.csv",
+    "batch": "A",
+    "asset": "ods_trade_order",
+    "key": [
+      "order_id"
+    ],
+    "columns": [
+      "order_id",
+      "customer_id",
+      "order_status",
+      "order_purchase_timestamp",
+      "order_approved_at",
+      "order_delivered_carrier_date",
+      "order_delivered_customer_date",
+      "order_estimated_delivery_date"
+    ],
+    "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf"
+  },
+  "order_items": {
+    "path": "erp/olist_order_items_dataset.csv",
+    "batch": "A",
+    "asset": "ods_trade_order_item",
+    "key": [
+      "order_id",
+      "order_item_id"
+    ],
+    "columns": [
+      "order_id",
+      "order_item_id",
+      "product_id",
+      "seller_id",
+      "shipping_limit_date",
+      "price",
+      "freight_value"
+    ],
+    "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279"
+  },
+  "order_payments": {
+    "path": "erp/olist_order_payments_dataset.csv",
+    "batch": "B",
+    "asset": "ods_trade_payment",
+    "key": [
+      "order_id",
+      "payment_sequential"
+    ],
+    "columns": [
+      "order_id",
+      "payment_sequential",
+      "payment_type",
+      "payment_installments",
+      "payment_value"
+    ],
+    "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0"
+  },
+  "products": {
+    "path": "erp/olist_products_dataset.csv",
+    "batch": "A",
+    "asset": "ods_product",
+    "key": [
+      "product_id"
+    ],
+    "columns": [
+      "product_id",
+      "product_category_name",
+      "product_name_lenght",
+      "product_description_lenght",
+      "product_photos_qty",
+      "product_weight_g",
+      "product_length_cm",
+      "product_height_cm",
+      "product_width_cm"
+    ],
+    "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+  },
+  "sellers": {
+    "path": "erp/olist_sellers_dataset.csv",
+    "batch": "A",
+    "asset": "ods_seller",
+    "key": [
+      "seller_id"
+    ],
+    "columns": [
+      "seller_id",
+      "seller_zip_code_prefix",
+      "seller_city",
+      "seller_state"
+    ],
+    "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+  },
+  "geolocation": {
+    "path": "erp/olist_geolocation_dataset.csv",
+    "batch": "C",
+    "asset": "ods_geolocation",
+    "key": [
+      "source_record_id"
+    ],
+    "columns": [
+      "geolocation_zip_code_prefix",
+      "geolocation_lat",
+      "geolocation_lng",
+      "geolocation_city",
+      "geolocation_state"
+    ],
+    "sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6"
+  },
+  "category_translation": {
+    "path": "erp/product_category_name_translation.csv",
+    "batch": "A",
+    "asset": "ods_category_translation",
+    "key": [
+      "product_category_name"
+    ],
+    "columns": [
+      "product_category_name",
+      "product_category_name_english"
+    ],
+    "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "namespace": "compat_dec04portable",
+  "jobs": {
+    "cdc": "3b5fec18ccd18be3c16265f81f9500dd",
+    "aggregate": "e5b4f992171290484a70f8df0621fdb1",
+    "doris": "febdc4cff5aaa5fe8b37ab2b2313f832",
+    "restore": "af44082f24fa2a21cdd8074aee5a2049"
+  },
+  "observations": [
+    {
+      "step": "insert",
+      "amount": "25.30",
+      "line_count": 1
+    },
+    {
+      "step": "update",
+      "amount": "31.90",
+      "line_count": 1
+    },
+    {
+      "step": "delete_after_restore",
+      "amount": null,
+      "line_count": 0
+    },
+    {
+      "step": "insert_after_restore",
+      "amount": "7.75",
+      "line_count": 1
+    }
+  ],
+  "cluster_workers": {
+    "source": [
+      "192.168.80.9:33251-2c1482"
+    ],
+    "recovery": [
+      "192.168.80.18:39611-b6eb85"
+    ]
+  },
+  "status": "PASS",
+  "savepoint_uri": "hdfs://namenode:8020/flink/savepoints/test/savepoint-3b5fec-9a6c52000c06",
+  "archive": {
+    "path": "local-state\\recovery-state\\dec04portable\\savepoint.tar",
+    "bytes": 10240,
+    "sha256": "ebf5cb81b602145481eefb647da40b4c2db75eb37ac33993758789fdd6d9147b",
+    "files": {
+      "_metadata": "ddc4f994fdd904d569489f65b3f33c2a99919186d7925cf89eb0a276bd95d82b"
+    },
+    "target_uri": "file:///recovery-state/dec04portable/savepoint-3b5fec-9a6c52000c06"
+  },
+  "target_state": {
+    "restored": {
+      "id": 5,
+      "restore_timestamp": 1796351321743,
+      "is_savepoint": true,
+      "external_path": "file:/recovery-state/dec04portable/savepoint-3b5fec-9a6c52000c06"
+    },
+    "completed": {
+      "className": "completed",
+      "id": 9,
+      "status": "COMPLETED",
+      "is_savepoint": false,
+      "savepointFormat": null,
+      "trigger_timestamp": 1796351434328,
+      "latest_ack_timestamp": 1796351434411,
+      "checkpointed_size": 2948,
+      "state_size": 2948,
+      "end_to_end_duration": 83,
+      "alignment_buffered": 0,
+      "processed_data": 0,
+      "persisted_data": 0,
+      "num_subtasks": 2,
+      "num_acknowledged_subtasks": 2,
+      "checkpoint_type": "CHECKPOINT",
+      "tasks": {},
+      "external_path": "file:/recovery-state/dec04portable/checkpoints/af44082f24fa2a21cdd8074aee5a2049/chk-9",
+      "discarded": false
+    }
+  }
+}

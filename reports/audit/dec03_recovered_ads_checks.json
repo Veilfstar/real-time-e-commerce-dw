@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "reporting_database": "reporting_dec03_core_restore",
+  "paimon_catalog": "paimon_dec03_core_restore",
+  "views": [
+    "ads_category_sales_rank",
+    "ads_customer_rfm",
+    "ads_customer_value",
+    "ads_logistics_analysis",
+    "ads_payment_analysis",
+    "ads_product_sales_rank",
+    "ads_replay_overview",
+    "ads_review_analysis",
+    "ads_seller_performance",
+    "ads_trade_daily_report",
+    "ads_trade_region"
+  ],
+  "trade_checks": {
+    "actual": {
+      "orders_view": 99441,
+      "delivered_view": 96478,
+      "canceled_view": 625,
+      "item_centavos_view": "1359164370.00",
+      "freight_centavos_view": "225190954.00",
+      "delivered_item_centavos_view": "1322149811.00",
+      "external_orders": 99441,
+      "external_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  },
+  "extension_checks": {
+    "actual": {
+      "payments": 103886,
+      "payment_centavos": "1600887212.00",
+      "customers": 93358,
+      "lifetime_orders": 96478,
+      "logistics_total_seconds": 77773790568,
+      "logistics_samples": 96446,
+      "on_time_samples": 96470,
+      "on_time_orders": 89936,
+      "review_count": 99224,
+      "review_score_sum": 405471,
+      "review_bad_count": 14575,
+      "geography_ods": 1000163,
+      "region_orders": 99441,
+      "region_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  }
+}

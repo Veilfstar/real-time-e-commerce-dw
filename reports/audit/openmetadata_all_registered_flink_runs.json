@@ -1,0 +1,1388 @@
+{
+  "cdc_customers": {
+    "pipeline": "olist_flink.cdc_customers",
+    "timestamp": 1796044149112,
+    "executionId": "f532824db8adf9b7298131331512b99a",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_customers",
+        "executionStatus": "Pending",
+        "taskId": "f532824db8adf9b7298131331512b99a"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.customers"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_customer"
+      }
+    ]
+  },
+  "cdc_reviews": {
+    "pipeline": "olist_flink.cdc_reviews",
+    "timestamp": 1796177500004,
+    "executionId": "92ca9111e042c71ea457cd1fbbeb1ab0",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_reviews",
+        "executionStatus": "Pending",
+        "taskId": "92ca9111e042c71ea457cd1fbbeb1ab0"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.reviews"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_review"
+      }
+    ]
+  },
+  "cdc_orders": {
+    "pipeline": "olist_flink.cdc_orders",
+    "timestamp": 1796044041819,
+    "executionId": "57c5aa7f0ba10a3ab5c63ec47c9f7ea8",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_orders",
+        "executionStatus": "Pending",
+        "taskId": "57c5aa7f0ba10a3ab5c63ec47c9f7ea8"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.orders"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_trade_order"
+      }
+    ]
+  },
+  "cdc_order_items": {
+    "pipeline": "olist_flink.cdc_order_items",
+    "timestamp": 1796044158985,
+    "executionId": "884d0db4070d0dcf49162610c9f321b6",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_order_items",
+        "executionStatus": "Pending",
+        "taskId": "884d0db4070d0dcf49162610c9f321b6"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.order_items"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_trade_order_item"
+      }
+    ]
+  },
+  "cdc_order_payments": {
+    "pipeline": "olist_flink.cdc_order_payments",
+    "timestamp": 1796177514504,
+    "executionId": "cd0ae6362f718ec6e8b05e411c22e527",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_order_payments",
+        "executionStatus": "Pending",
+        "taskId": "cd0ae6362f718ec6e8b05e411c22e527"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.order_payments"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_trade_payment"
+      }
+    ]
+  },
+  "cdc_products": {
+    "pipeline": "olist_flink.cdc_products",
+    "timestamp": 1796044166105,
+    "executionId": "3f4714eff82ca95706a937a383880da2",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_products",
+        "executionStatus": "Pending",
+        "taskId": "3f4714eff82ca95706a937a383880da2"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.products"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_product"
+      }
+    ]
+  },
+  "cdc_sellers": {
+    "pipeline": "olist_flink.cdc_sellers",
+    "timestamp": 1796044173064,
+    "executionId": "97506cdcef9908be8a47bc61a1af1ac5",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_sellers",
+        "executionStatus": "Pending",
+        "taskId": "97506cdcef9908be8a47bc61a1af1ac5"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.sellers"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_seller"
+      }
+    ]
+  },
+  "cdc_geolocation": {
+    "pipeline": "olist_flink.cdc_geolocation",
+    "timestamp": 1796177524460,
+    "executionId": "f39b760e6226e542e14dd4fd80c88aa5",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_geolocation",
+        "executionStatus": "Pending",
+        "taskId": "f39b760e6226e542e14dd4fd80c88aa5"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.geolocation"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_geolocation"
+      }
+    ]
+  },
+  "cdc_category_translation": {
+    "pipeline": "olist_flink.cdc_category_translation",
+    "timestamp": 1796044180812,
+    "executionId": "4e6d780ab12062f8de6e5367ea76e61c",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_category_translation",
+        "executionStatus": "Pending",
+        "taskId": "4e6d780ab12062f8de6e5367ea76e61c"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.category_translation"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_category_translation"
+      }
+    ]
+  },
+  "cdc_replay_event": {
+    "pipeline": "olist_flink.cdc_replay_event",
+    "timestamp": 1796044187916,
+    "executionId": "548c9d20341cf6aebaf6083af8822b3c",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "cdc_replay_event",
+        "executionStatus": "Pending",
+        "taskId": "548c9d20341cf6aebaf6083af8822b3c"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_mysql.ecommerce_test.default.replay_event"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.audit.replay_event"
+      }
+    ]
+  },
+  "dim_customer": {
+    "pipeline": "olist_flink.dim_customer",
+    "timestamp": 1796044224019,
+    "executionId": "3367070d68a1e772da2d76821a4ea5a6",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dim_customer",
+        "executionStatus": "Pending",
+        "taskId": "3367070d68a1e772da2d76821a4ea5a6"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_customer"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_customer"
+      }
+    ]
+  },
+  "dim_seller": {
+    "pipeline": "olist_flink.dim_seller",
+    "timestamp": 1796044235169,
+    "executionId": "3dbc0145e0ee849e30e83aceb26343d7",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dim_seller",
+        "executionStatus": "Pending",
+        "taskId": "3dbc0145e0ee849e30e83aceb26343d7"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_seller"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_seller"
+      }
+    ]
+  },
+  "dim_category": {
+    "pipeline": "olist_flink.dim_category",
+    "timestamp": 1796044927886,
+    "executionId": "2d89fede8c7d4b2df382ff401c0a9bcf",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dim_category",
+        "executionStatus": "Pending",
+        "taskId": "2d89fede8c7d4b2df382ff401c0a9bcf"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_category_translation"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_category"
+      }
+    ]
+  },
+  "dim_product": {
+    "pipeline": "olist_flink.dim_product",
+    "timestamp": 1796044970813,
+    "executionId": "d50e19450183c6ce71eafffa65f2b091",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dim_product",
+        "executionStatus": "Pending",
+        "taskId": "d50e19450183c6ce71eafffa65f2b091"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_product"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_category"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_product"
+      }
+    ]
+  },
+  "dim_date": {
+    "pipeline": "olist_flink.dim_date",
+    "timestamp": 1796044195272,
+    "executionId": "64ecae70c0f54fa4faa0e9be4fda75a2",
+    "executionStatus": "Successful",
+    "taskStatus": [
+      {
+        "name": "dim_date",
+        "executionStatus": "Successful",
+        "taskId": "64ecae70c0f54fa4faa0e9be4fda75a2"
+      }
+    ],
+    "parameters": {
+      "flink_state": "FINISHED",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "FINISHED",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_date"
+      }
+    ]
+  },
+  "dim_geography": {
+    "pipeline": "olist_flink.dim_geography",
+    "timestamp": 1796087633681,
+    "executionId": "8909beeab15fd230919282b9bdc0ecbe",
+    "executionStatus": "Successful",
+    "taskStatus": [
+      {
+        "name": "dim_geography",
+        "executionStatus": "Successful",
+        "taskId": "8909beeab15fd230919282b9bdc0ecbe"
+      }
+    ],
+    "parameters": {
+      "flink_state": "FINISHED",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "FINISHED",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_geolocation"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_geography"
+      }
+    ]
+  },
+  "dwd_trade_order": {
+    "pipeline": "olist_flink.dwd_trade_order",
+    "timestamp": 1796044980737,
+    "executionId": "350b7e53af7a1487d9b436231324751d",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dwd_trade_order",
+        "executionStatus": "Pending",
+        "taskId": "350b7e53af7a1487d9b436231324751d"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_trade_order"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_customer"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order"
+      }
+    ]
+  },
+  "dwd_trade_order_item": {
+    "pipeline": "olist_flink.dwd_trade_order_item",
+    "timestamp": 1796045022225,
+    "executionId": "40631e8753c55db57aeeb9de1b8813c9",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dwd_trade_order_item",
+        "executionStatus": "Pending",
+        "taskId": "40631e8753c55db57aeeb9de1b8813c9"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_trade_order_item"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_product"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dim.dim_seller"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order_item"
+      }
+    ]
+  },
+  "quarantine_order": {
+    "pipeline": "olist_flink.quarantine_order",
+    "timestamp": 1796044249002,
+    "executionId": "e4e0460b9ef6beb54d269a7410addf52",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "quarantine_order",
+        "executionStatus": "Pending",
+        "taskId": "e4e0460b9ef6beb54d269a7410addf52"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_trade_order"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.quality.quarantine_order"
+      }
+    ]
+  },
+  "quarantine_item": {
+    "pipeline": "olist_flink.quarantine_item",
+    "timestamp": 1796044256036,
+    "executionId": "04de4fab8da042d5cf8393eca0721826",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "quarantine_item",
+        "executionStatus": "Pending",
+        "taskId": "04de4fab8da042d5cf8393eca0721826"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_trade_order_item"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.quality.quarantine_item"
+      }
+    ]
+  },
+  "dwd_trade_payment": {
+    "pipeline": "olist_flink.dwd_trade_payment",
+    "timestamp": 1796177606019,
+    "executionId": "35ef4929d4dd85ac97e06bf9e2d77899",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dwd_trade_payment",
+        "executionStatus": "Pending",
+        "taskId": "35ef4929d4dd85ac97e06bf9e2d77899"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_trade_payment"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_payment"
+      }
+    ]
+  },
+  "dwd_trade_logistics": {
+    "pipeline": "olist_flink.dwd_trade_logistics",
+    "timestamp": 1796177534347,
+    "executionId": "8ec9e3ea67d0f1b33141e65d14bfd71e",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dwd_trade_logistics",
+        "executionStatus": "Pending",
+        "taskId": "8ec9e3ea67d0f1b33141e65d14bfd71e"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_logistics"
+      }
+    ]
+  },
+  "dwd_order_review": {
+    "pipeline": "olist_flink.dwd_order_review",
+    "timestamp": 1796177615990,
+    "executionId": "679d045467b8ea4f145f9a958b3d1201",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dwd_order_review",
+        "executionStatus": "Pending",
+        "taskId": "679d045467b8ea4f145f9a958b3d1201"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.ods.ods_review"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_order_review"
+      }
+    ]
+  },
+  "dws_trade_order_1d": {
+    "pipeline": "olist_flink.dws_trade_order_1d",
+    "timestamp": 1796045032458,
+    "executionId": "28b56480f922cc9e7ddddb935957fbb7",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_trade_order_1d",
+        "executionStatus": "Pending",
+        "taskId": "28b56480f922cc9e7ddddb935957fbb7"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_order_1d"
+      }
+    ]
+  },
+  "dws_trade_amount_1d": {
+    "pipeline": "olist_flink.dws_trade_amount_1d",
+    "timestamp": 1796045060353,
+    "executionId": "6fc7ffb586263901848f6fef0960d491",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_trade_amount_1d",
+        "executionStatus": "Pending",
+        "taskId": "6fc7ffb586263901848f6fef0960d491"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order_item"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_amount_1d"
+      }
+    ]
+  },
+  "dws_trade_product_1d": {
+    "pipeline": "olist_flink.dws_trade_product_1d",
+    "timestamp": 1796045069683,
+    "executionId": "20c905780222437265e7c171cffc896c",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_trade_product_1d",
+        "executionStatus": "Pending",
+        "taskId": "20c905780222437265e7c171cffc896c"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order_item"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_product_1d"
+      }
+    ]
+  },
+  "dws_trade_category_1d": {
+    "pipeline": "olist_flink.dws_trade_category_1d",
+    "timestamp": 1796045079365,
+    "executionId": "67ddc49d2028daa106287777c938eadf",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_trade_category_1d",
+        "executionStatus": "Pending",
+        "taskId": "67ddc49d2028daa106287777c938eadf"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order_item"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_category_1d"
+      }
+    ]
+  },
+  "dws_trade_seller_1d": {
+    "pipeline": "olist_flink.dws_trade_seller_1d",
+    "timestamp": 1796045088479,
+    "executionId": "5da0eb3a03d8fb80936fcaa0158d21c5",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_trade_seller_1d",
+        "executionStatus": "Pending",
+        "taskId": "5da0eb3a03d8fb80936fcaa0158d21c5"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order_item"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_seller_1d"
+      }
+    ]
+  },
+  "dws_replay_ingest_1min": {
+    "pipeline": "olist_flink.dws_replay_ingest_1min",
+    "timestamp": 1796044263718,
+    "executionId": "58d7fe52a7ba2aa70895f9098e534d5c",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_replay_ingest_1min",
+        "executionStatus": "Pending",
+        "taskId": "58d7fe52a7ba2aa70895f9098e534d5c"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.audit.replay_event"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_replay_ingest_1min"
+      }
+    ]
+  },
+  "dws_payment_type_1d": {
+    "pipeline": "olist_flink.dws_payment_type_1d",
+    "timestamp": 1796177695611,
+    "executionId": "d8aab92bc34a68fb614d86037637e53a",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_payment_type_1d",
+        "executionStatus": "Pending",
+        "taskId": "d8aab92bc34a68fb614d86037637e53a"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_payment"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_payment_type_1d"
+      }
+    ]
+  },
+  "dws_customer_trade_1d": {
+    "pipeline": "olist_flink.dws_customer_trade_1d",
+    "timestamp": 1796177544250,
+    "executionId": "5bcd0a52b26e4df7bc05f650b55f1f7b",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_customer_trade_1d",
+        "executionStatus": "Pending",
+        "taskId": "5bcd0a52b26e4df7bc05f650b55f1f7b"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order_item"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_customer_trade_1d"
+      }
+    ]
+  },
+  "dws_customer_lifetime": {
+    "pipeline": "olist_flink.dws_customer_lifetime",
+    "timestamp": 1796177555092,
+    "executionId": "4c1a3317d578c937a47b0f4cf75ec27b",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_customer_lifetime",
+        "executionStatus": "Pending",
+        "taskId": "4c1a3317d578c937a47b0f4cf75ec27b"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order_item"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_customer_lifetime"
+      }
+    ]
+  },
+  "dws_logistics_region_1d": {
+    "pipeline": "olist_flink.dws_logistics_region_1d",
+    "timestamp": 1796177625776,
+    "executionId": "2df4e4f3061301c6bfc05a4ef4741f9d",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_logistics_region_1d",
+        "executionStatus": "Pending",
+        "taskId": "2df4e4f3061301c6bfc05a4ef4741f9d"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_logistics"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_logistics_region_1d"
+      }
+    ]
+  },
+  "dws_review_order_1d": {
+    "pipeline": "olist_flink.dws_review_order_1d",
+    "timestamp": 1796177705371,
+    "executionId": "5a102f4dea5ac89af4e0df8be6273391",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_review_order_1d",
+        "executionStatus": "Pending",
+        "taskId": "5a102f4dea5ac89af4e0df8be6273391"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_order_review"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_review_order_1d"
+      }
+    ]
+  },
+  "dws_trade_region_1d": {
+    "pipeline": "olist_flink.dws_trade_region_1d",
+    "timestamp": 1796177564383,
+    "executionId": "230007c2da93df67266b379c84cd1012",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "dws_trade_region_1d",
+        "executionStatus": "Pending",
+        "taskId": "230007c2da93df67266b379c84cd1012"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order"
+      },
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dwd.dwd_trade_order_item"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_region_1d"
+      }
+    ]
+  },
+  "sync_dws_trade_order_1d": {
+    "pipeline": "olist_flink.sync_dws_trade_order_1d",
+    "timestamp": 1796045097664,
+    "executionId": "3838d6a2f3bec14086ff54c4c3e03f36",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_trade_order_1d",
+        "executionStatus": "Pending",
+        "taskId": "3838d6a2f3bec14086ff54c4c3e03f36"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_order_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_trade_order_1d"
+      }
+    ]
+  },
+  "sync_dws_trade_amount_1d": {
+    "pipeline": "olist_flink.sync_dws_trade_amount_1d",
+    "timestamp": 1796045126259,
+    "executionId": "99555deb468d83a9eac7db52d6d6e7ac",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_trade_amount_1d",
+        "executionStatus": "Pending",
+        "taskId": "99555deb468d83a9eac7db52d6d6e7ac"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_amount_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_trade_amount_1d"
+      }
+    ]
+  },
+  "sync_dws_trade_product_1d": {
+    "pipeline": "olist_flink.sync_dws_trade_product_1d",
+    "timestamp": 1796045135229,
+    "executionId": "2ea1e36da3d77551c5d6e1048a53cc8c",
+    "executionStatus": "Failed",
+    "taskStatus": [
+      {
+        "name": "sync_dws_trade_product_1d",
+        "executionStatus": "Failed",
+        "taskId": "2ea1e36da3d77551c5d6e1048a53cc8c"
+      }
+    ],
+    "parameters": {
+      "flink_state": "FAILED",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "FAILED",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_product_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_trade_product_1d"
+      }
+    ]
+  },
+  "sync_dws_trade_category_1d": {
+    "pipeline": "olist_flink.sync_dws_trade_category_1d",
+    "timestamp": 1796045144087,
+    "executionId": "ffc65bc1afa0c14103d985102746e569",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_trade_category_1d",
+        "executionStatus": "Pending",
+        "taskId": "ffc65bc1afa0c14103d985102746e569"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_category_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_trade_category_1d"
+      }
+    ]
+  },
+  "sync_dws_trade_seller_1d": {
+    "pipeline": "olist_flink.sync_dws_trade_seller_1d",
+    "timestamp": 1796045153289,
+    "executionId": "032cbd7069399f655da33bbc86d25b5e",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_trade_seller_1d",
+        "executionStatus": "Pending",
+        "taskId": "032cbd7069399f655da33bbc86d25b5e"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_seller_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_trade_seller_1d"
+      }
+    ]
+  },
+  "sync_dws_replay_ingest_1min": {
+    "pipeline": "olist_flink.sync_dws_replay_ingest_1min",
+    "timestamp": 1796044991553,
+    "executionId": "fa40a6c73706ce55efbae8e26f507f71",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_replay_ingest_1min",
+        "executionStatus": "Pending",
+        "taskId": "fa40a6c73706ce55efbae8e26f507f71"
+      }
+    ],
+    "parameters": {
+      "flink_state": "UNKNOWN",
+      "state_source": "REGISTRY_ONLY",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_replay_ingest_1min"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_replay_ingest_1min"
+      }
+    ]
+  },
+  "sync_dws_payment_type_1d": {
+    "pipeline": "olist_flink.sync_dws_payment_type_1d",
+    "timestamp": 1796177754336,
+    "executionId": "98dac8d73b1774a00f94e5e2f4925679",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_payment_type_1d",
+        "executionStatus": "Pending",
+        "taskId": "98dac8d73b1774a00f94e5e2f4925679"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_payment_type_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_payment_type_1d"
+      }
+    ]
+  },
+  "sync_dws_customer_trade_1d": {
+    "pipeline": "olist_flink.sync_dws_customer_trade_1d",
+    "timestamp": 1796177635745,
+    "executionId": "5dd95fd9cc00fcaf26149e23f40c3f52",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_customer_trade_1d",
+        "executionStatus": "Pending",
+        "taskId": "5dd95fd9cc00fcaf26149e23f40c3f52"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_customer_trade_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_customer_trade_1d"
+      }
+    ]
+  },
+  "sync_dws_customer_lifetime": {
+    "pipeline": "olist_flink.sync_dws_customer_lifetime",
+    "timestamp": 1796177645556,
+    "executionId": "11a5950ccd2b5a3d62616ddf593f0a14",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_customer_lifetime",
+        "executionStatus": "Pending",
+        "taskId": "11a5950ccd2b5a3d62616ddf593f0a14"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_customer_lifetime"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_customer_lifetime"
+      }
+    ]
+  },
+  "sync_dws_logistics_region_1d": {
+    "pipeline": "olist_flink.sync_dws_logistics_region_1d",
+    "timestamp": 1796177714629,
+    "executionId": "416c4e3ab2a402af3c88eceadda43538",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_logistics_region_1d",
+        "executionStatus": "Pending",
+        "taskId": "416c4e3ab2a402af3c88eceadda43538"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_logistics_region_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_logistics_region_1d"
+      }
+    ]
+  },
+  "sync_dws_review_order_1d": {
+    "pipeline": "olist_flink.sync_dws_review_order_1d",
+    "timestamp": 1796177764380,
+    "executionId": "ffacb0fe64e7300f49289ed0d2ba6b8a",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_review_order_1d",
+        "executionStatus": "Pending",
+        "taskId": "ffacb0fe64e7300f49289ed0d2ba6b8a"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_review_order_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_review_order_1d"
+      }
+    ]
+  },
+  "sync_dws_trade_region_1d": {
+    "pipeline": "olist_flink.sync_dws_trade_region_1d",
+    "timestamp": 1796177654939,
+    "executionId": "e72a378e5a60cfb1435c796cdeca7d66",
+    "executionStatus": "Pending",
+    "taskStatus": [
+      {
+        "name": "sync_dws_trade_region_1d",
+        "executionStatus": "Pending",
+        "taskId": "e72a378e5a60cfb1435c796cdeca7d66"
+      }
+    ],
+    "parameters": {
+      "flink_state": "RUNNING",
+      "state_source": "FLINK_REST",
+      "registry_state": "RUNNING",
+      "release_version": "local-test-extensions-v1"
+    },
+    "inputs": [
+      {
+        "datasetFQN": "olist_paimon.lakehouse_test.dws.dws_trade_region_1d"
+      }
+    ],
+    "outputs": [
+      {
+        "datasetFQN": "olist_doris.ecommerce_test.default.dws_trade_region_1d"
+      }
+    ]
+  }
+}

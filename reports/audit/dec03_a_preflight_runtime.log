@@ -1,0 +1,10 @@
+Verified source replay boundary of 99441 orders
+Saved and paused 18 B/C jobs for the A-batch rebuild
+Rebuild dec03_a_preflight: 8 jobs are ready; 7 input snapshots reconciled
+Rebuild dec03_a_preflight: 14 jobs are ready; 11 input snapshots reconciled
+Rebuild dec03_a_preflight: 17 jobs are ready; 13 input snapshots reconciled
+Rebuild dec03_a_preflight: 19 jobs are ready; 15 input snapshots reconciled
+Rebuild dec03_a_preflight: 24 jobs are ready; 19 input snapshots reconciled
+Rebuild dec03_a_preflight: 28 jobs are ready; 19 input snapshots reconciled
+Verified 18 B/C jobs after the maintenance window
+{"jobs": 28, "checks": 14, "tables": 6, "evidence": "reports\\audit\\dec03_a_preflight_full_rebuild.json"}

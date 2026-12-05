@@ -1,0 +1,127 @@
+{
+  "moved": 29,
+  "quarantine": "/quarantine/dec02-checkpoint-corruption",
+  "namespace_paths_healthy": [
+    "/warehouse",
+    "/flink/savepoints",
+    "/flink/checkpoints"
+  ],
+  "files": [
+    {
+      "source": "/flink/checkpoints/test/06e41935922a2c7fa054a72bab00e300/chk-1420/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/06e41935922a2c7fa054a72bab00e300/chk-1420/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/20733a39ac4b7dda7e825997098229de/chk-1440/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/20733a39ac4b7dda7e825997098229de/chk-1440/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/272050ae426cf4fe281e27114dc33ef6/chk-1423/3ddf5898-d100-4d25-b6ea-714080d75201",
+      "destination": "/quarantine/dec02-checkpoint-corruption/272050ae426cf4fe281e27114dc33ef6/chk-1423/3ddf5898-d100-4d25-b6ea-714080d75201"
+    },
+    {
+      "source": "/flink/checkpoints/test/272050ae426cf4fe281e27114dc33ef6/chk-1423/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/272050ae426cf4fe281e27114dc33ef6/chk-1423/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/2d0be05ff9d29170a114c4d35463eb83/chk-1419/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/2d0be05ff9d29170a114c4d35463eb83/chk-1419/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/2d0be05ff9d29170a114c4d35463eb83/chk-1419/efdc07e3-279f-44f4-ab2d-dfc3709e3697",
+      "destination": "/quarantine/dec02-checkpoint-corruption/2d0be05ff9d29170a114c4d35463eb83/chk-1419/efdc07e3-279f-44f4-ab2d-dfc3709e3697"
+    },
+    {
+      "source": "/flink/checkpoints/test/4b9e28c2a1836c0b4e320b39aec4ac54/chk-1410/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/4b9e28c2a1836c0b4e320b39aec4ac54/chk-1410/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/4d0eb36ccdc4d1e96179a9579876b16d/chk-1437/8df56b26-0c03-4dd0-8987-e8933c7e54a1",
+      "destination": "/quarantine/dec02-checkpoint-corruption/4d0eb36ccdc4d1e96179a9579876b16d/chk-1437/8df56b26-0c03-4dd0-8987-e8933c7e54a1"
+    },
+    {
+      "source": "/flink/checkpoints/test/4d0eb36ccdc4d1e96179a9579876b16d/chk-1437/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/4d0eb36ccdc4d1e96179a9579876b16d/chk-1437/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/4d0eb36ccdc4d1e96179a9579876b16d/chk-1437/a66281a7-3d0c-455c-b6b9-533bc2f3f312",
+      "destination": "/quarantine/dec02-checkpoint-corruption/4d0eb36ccdc4d1e96179a9579876b16d/chk-1437/a66281a7-3d0c-455c-b6b9-533bc2f3f312"
+    },
+    {
+      "source": "/flink/checkpoints/test/4d0eb36ccdc4d1e96179a9579876b16d/chk-1437/d861aa76-7aab-4b04-bbb8-fb8b0efcebc5",
+      "destination": "/quarantine/dec02-checkpoint-corruption/4d0eb36ccdc4d1e96179a9579876b16d/chk-1437/d861aa76-7aab-4b04-bbb8-fb8b0efcebc5"
+    },
+    {
+      "source": "/flink/checkpoints/test/4d33cca8e2513e58d352a39aa781aa8f/chk-1416/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/4d33cca8e2513e58d352a39aa781aa8f/chk-1416/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/8042149ae0970c6e741de749c81ed964/chk-1437/6d5adc43-013c-4253-8d5a-1724359ca23f",
+      "destination": "/quarantine/dec02-checkpoint-corruption/8042149ae0970c6e741de749c81ed964/chk-1437/6d5adc43-013c-4253-8d5a-1724359ca23f"
+    },
+    {
+      "source": "/flink/checkpoints/test/8042149ae0970c6e741de749c81ed964/chk-1437/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/8042149ae0970c6e741de749c81ed964/chk-1437/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/8042149ae0970c6e741de749c81ed964/chk-1437/c551dea3-5dd3-4102-a405-9ccefbdc15b0",
+      "destination": "/quarantine/dec02-checkpoint-corruption/8042149ae0970c6e741de749c81ed964/chk-1437/c551dea3-5dd3-4102-a405-9ccefbdc15b0"
+    },
+    {
+      "source": "/flink/checkpoints/test/8042149ae0970c6e741de749c81ed964/chk-1437/c98551bc-7161-4425-9ed2-df8677d7b8ba",
+      "destination": "/quarantine/dec02-checkpoint-corruption/8042149ae0970c6e741de749c81ed964/chk-1437/c98551bc-7161-4425-9ed2-df8677d7b8ba"
+    },
+    {
+      "source": "/flink/checkpoints/test/9630c9ddc62fc438e55bd11fd1364627/chk-1412/6d24ebda-08b5-4d22-956c-a584eb29bdfb",
+      "destination": "/quarantine/dec02-checkpoint-corruption/9630c9ddc62fc438e55bd11fd1364627/chk-1412/6d24ebda-08b5-4d22-956c-a584eb29bdfb"
+    },
+    {
+      "source": "/flink/checkpoints/test/9630c9ddc62fc438e55bd11fd1364627/chk-1412/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/9630c9ddc62fc438e55bd11fd1364627/chk-1412/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/9ffa56cd7a55b195a3ee50d18b54638c/chk-1435/5a4270b5-9a7e-4bce-b65f-56b6dc55b9d2",
+      "destination": "/quarantine/dec02-checkpoint-corruption/9ffa56cd7a55b195a3ee50d18b54638c/chk-1435/5a4270b5-9a7e-4bce-b65f-56b6dc55b9d2"
+    },
+    {
+      "source": "/flink/checkpoints/test/9ffa56cd7a55b195a3ee50d18b54638c/chk-1435/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/9ffa56cd7a55b195a3ee50d18b54638c/chk-1435/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/9ffa56cd7a55b195a3ee50d18b54638c/chk-1435/a2d137cf-f0a8-4b6e-899a-8a2058ad8edd",
+      "destination": "/quarantine/dec02-checkpoint-corruption/9ffa56cd7a55b195a3ee50d18b54638c/chk-1435/a2d137cf-f0a8-4b6e-899a-8a2058ad8edd"
+    },
+    {
+      "source": "/flink/checkpoints/test/9ffa56cd7a55b195a3ee50d18b54638c/chk-1435/e41d19f8-6987-4212-9bad-be49a22472d8",
+      "destination": "/quarantine/dec02-checkpoint-corruption/9ffa56cd7a55b195a3ee50d18b54638c/chk-1435/e41d19f8-6987-4212-9bad-be49a22472d8"
+    },
+    {
+      "source": "/flink/checkpoints/test/abd980aa5c66b3198fa559ab7eedc991/chk-1442/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/abd980aa5c66b3198fa559ab7eedc991/chk-1442/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/b56e8b2e44c9d54b529dec9d61dd1b10/chk-1440/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/b56e8b2e44c9d54b529dec9d61dd1b10/chk-1440/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/e7e5e5de42aa3718f40660556ad53b29/chk-1384/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/e7e5e5de42aa3718f40660556ad53b29/chk-1384/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/ece8a0218bf91ad429b49593d8c5774d/chk-1401/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/ece8a0218bf91ad429b49593d8c5774d/chk-1401/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/f2da2dd9aa4c5d450e139368572f68b6/chk-1441/72724251-c308-4cd2-9780-0ea93dfdd765",
+      "destination": "/quarantine/dec02-checkpoint-corruption/f2da2dd9aa4c5d450e139368572f68b6/chk-1441/72724251-c308-4cd2-9780-0ea93dfdd765"
+    },
+    {
+      "source": "/flink/checkpoints/test/f2da2dd9aa4c5d450e139368572f68b6/chk-1441/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/f2da2dd9aa4c5d450e139368572f68b6/chk-1441/_metadata"
+    },
+    {
+      "source": "/flink/checkpoints/test/fefcdaec63df1abd591cf9f37079efec/chk-1413/_metadata",
+      "destination": "/quarantine/dec02-checkpoint-corruption/fefcdaec63df1abd591cf9f37079efec/chk-1413/_metadata"
+    }
+  ]
+}

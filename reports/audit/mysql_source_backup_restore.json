@@ -1,0 +1,36 @@
+{
+  "source": "ecommerce_test",
+  "restore_database": "ecommerce_source_dec02_restore",
+  "bytes": 588917568,
+  "sha256": "f6b50b9ef0dda093df3cd5de7e14553274db08c34de1d9d132a7e008ef1eff31",
+  "source_fingerprint": {
+    "customers": "99441",
+    "reviews": "99224",
+    "orders": "99441",
+    "order_items": "112650",
+    "order_payments": "103886",
+    "products": "32951",
+    "sellers": "3095",
+    "geolocation": "1000163",
+    "category_translation": "71",
+    "item_centavos": "1359164370.00",
+    "freight_centavos": "225190954.00",
+    "payment_centavos": "1600887212.00",
+    "replay_events": "1550922"
+  },
+  "restored_fingerprint": {
+    "customers": "99441",
+    "reviews": "99224",
+    "orders": "99441",
+    "order_items": "112650",
+    "order_payments": "103886",
+    "products": "32951",
+    "sellers": "3095",
+    "geolocation": "1000163",
+    "category_translation": "71",
+    "item_centavos": "1359164370.00",
+    "freight_centavos": "225190954.00",
+    "payment_centavos": "1600887212.00",
+    "replay_events": "1550922"
+  }
+}

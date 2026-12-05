@@ -1,0 +1,12 @@
+{
+  "component": "Docker Desktop WSL",
+  "observed_during": "OpenMetadata isolated native permissions retry",
+  "available_memory_kib": 200144,
+  "memory_pressure_some_avg10": 71.86,
+  "memory_pressure_full_avg10": 66.18,
+  "io_pressure_some_avg10": 98.83,
+  "io_pressure_full_avg10": 80.76,
+  "docker_api_status": 500,
+  "flink_rest_observed": "TimeoutError",
+  "governance_http_observed": "TimeoutError"
+}

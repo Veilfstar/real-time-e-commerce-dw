@@ -1,0 +1,9 @@
+{
+  "job": "cdc_reviews",
+  "registry_unchanged": true,
+  "audit": {
+    "action": "stop-rejected",
+    "instance_id": 88,
+    "evidence": "Requested release differs from the registered instance"
+  }
+}

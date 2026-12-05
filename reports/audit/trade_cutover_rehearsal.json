@@ -1,0 +1,14 @@
+{
+  "staged_run": "dec01-wf09-july",
+  "source_snapshot": 4,
+  "generation": "staging.trade_generation_45705a0644d57c9b",
+  "scenario": "ecommerce_dec02_rebuilt_scenario",
+  "job_ids": [
+    "2c7bf72a90c9fb26cfb4d4d17741cea3",
+    "1c525cb21a162d6ef72ee8770dd12f5e"
+  ],
+  "validated_days": 616,
+  "backfill_days": 31,
+  "serving_view_switched": true,
+  "serving_view_rolled_back": true
+}

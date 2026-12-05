@@ -1,0 +1,23 @@
+{
+  "snapshot_id": 4,
+  "staging_asset": "staging.trade_amount_c5442db43f9b23a4efe8",
+  "expected": [
+    [
+      7092,
+      "895507.22",
+      "867953.46",
+      "163220.81"
+    ]
+  ],
+  "actual": [
+    [
+      7092,
+      "895507.22",
+      "867953.46",
+      "163220.81"
+    ]
+  ],
+  "job_id": "8fa8097d2dedfc957ee6729b6668998d",
+  "reconciled_days": 31,
+  "days_with_differences": []
+}

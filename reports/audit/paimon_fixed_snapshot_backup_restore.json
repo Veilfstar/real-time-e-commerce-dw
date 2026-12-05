@@ -1,0 +1,16 @@
+{
+  "source": "dwd.dwd_trade_order_item",
+  "source_snapshot": 4,
+  "export_job": "67d61510302319e97027402c361b0749",
+  "restore_path": "hdfs://namenode:8020/backfill/paimon_dec02_trade_archive_restore",
+  "archive_bytes": 5642240,
+  "archive_sha256": "9d80a50813637b2389c44983f6bdc4e93d44835bf58c6caf84c9d3dbb26db658",
+  "source_fingerprint": {
+    "rows": 112650,
+    "sha256": "ea0b1e30854bcda1c36cfe1f02431f7e0a5ab03c1daaa5a4c11ade23c283f329"
+  },
+  "restored_fingerprint": {
+    "rows": 112650,
+    "sha256": "ea0b1e30854bcda1c36cfe1f02431f7e0a5ab03c1daaa5a4c11ade23c283f329"
+  }
+}

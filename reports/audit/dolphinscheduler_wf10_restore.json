@@ -1,0 +1,26 @@
+{
+  "database": "ecommerce_control_dec01_wf10_restore",
+  "verified_sha256": "106f8ae07f3049af7d93d4399efd4b1f2b8c59419364ddbbcf82ca432bd1c2f9",
+  "tables": {
+    "active_job": {
+      "source": 47,
+      "restored": 47
+    },
+    "backfill_run": {
+      "source": 4,
+      "restored": 4
+    },
+    "job_instance": {
+      "source": 87,
+      "restored": 87
+    },
+    "operation_audit": {
+      "source": 109,
+      "restored": 109
+    },
+    "quality_result": {
+      "source": 12,
+      "restored": 12
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "reporting_database": "reporting_dec03_semantic_restore",
+  "paimon_catalog": "paimon_dec03_semantic_restore",
+  "views": [
+    "ads_category_sales_rank",
+    "ads_customer_rfm",
+    "ads_customer_value",
+    "ads_logistics_analysis",
+    "ads_payment_analysis",
+    "ads_product_sales_rank",
+    "ads_replay_overview",
+    "ads_review_analysis",
+    "ads_seller_performance",
+    "ads_trade_daily_report",
+    "ads_trade_region"
+  ],
+  "serving_aliases": [
+    "dws_customer_lifetime",
+    "dws_customer_trade_1d",
+    "dws_logistics_region_1d",
+    "dws_payment_type_1d",
+    "dws_replay_ingest_1min",
+    "dws_review_order_1d",
+    "dws_trade_amount_1d",
+    "dws_trade_category_1d",
+    "dws_trade_order_1d",
+    "dws_trade_product_1d",
+    "dws_trade_region_1d",
+    "dws_trade_seller_1d"
+  ],
+  "trade_checks": {
+    "actual": {
+      "orders_view": 99441,
+      "delivered_view": 96478,
+      "canceled_view": 625,
+      "item_centavos_view": "1359164370.00",
+      "freight_centavos_view": "225190954.00",
+      "delivered_item_centavos_view": "1322149811.00",
+      "external_orders": 99441,
+      "external_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  },
+  "extension_checks": {
+    "actual": {
+      "payments": 103886,
+      "payment_centavos": "1600887212.00",
+      "customers": 93358,
+      "lifetime_orders": 96478,
+      "logistics_total_seconds": 77773790568,
+      "logistics_samples": 96446,
+      "on_time_samples": 96470,
+      "on_time_orders": 89936,
+      "review_count": 99224,
+      "review_score_sum": 405471,
+      "review_bad_count": 14575,
+      "geography_ods": 1000163,
+      "region_orders": 99441,
+      "region_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  },
+  "semantic_metrics": {
+    "order_count": {
+      "actual": "99441",
+      "expected": "99441",
+      "matched": true
+    },
+    "delivered_order_count": {
+      "actual": "96478",
+      "expected": "96478",
+      "matched": true
+    },
+    "canceled_order_count": {
+      "actual": "625",
+      "expected": "625",
+      "matched": true
+    },
+    "cancel_rate": {
+      "actual": "0.006285133898492574",
+      "expected": "0.006285133898492574",
+      "matched": true
+    },
+    "item_amount": {
+      "actual": "13591643.70",
+      "expected": "13591643.70",
+      "matched": true
+    },
+    "delivered_item_amount": {
+      "actual": "13221498.11",
+      "expected": "13221498.11",
+      "matched": true
+    },
+    "freight_amount": {
+      "actual": "2251909.54",
+      "expected": "2251909.54",
+      "matched": true
+    },
+    "item_line_count": {
+      "actual": "112650",
+      "expected": "112650",
+      "matched": true
+    },
+    "delivered_avg_order_amount": {
+      "actual": "137.041585",
+      "expected": "137.041585",
+      "matched": true
+    },
+    "replay_ingest_count": {
+      "actual": "99441",
+      "expected": "99441",
+      "matched": true
+    },
+    "payment_amount": {
+      "actual": "16008872.12",
+      "expected": "16008872.12",
+      "matched": true
+    },
+    "payment_record_count": {
+      "actual": "103886",
+      "expected": "103886",
+      "matched": true
+    },
+    "buyer_count": {
+      "actual": "93358",
+      "expected": "93358",
+      "matched": true
+    },
+    "repeat_buyer_rate": {
+      "actual": "0.03000278497825575",
+      "expected": "0.03000278497825575",
+      "matched": true
+    },
+    "customer_avg_spend": {
+      "actual": "141.621479",
+      "expected": "141.621479",
+      "matched": true
+    },
+    "avg_delivery_duration": {
+      "actual": "806397.2644588682",
+      "expected": "806397.2644588682",
+      "matched": true
+    },
+    "on_time_rate": {
+      "actual": "0.9322690992018244",
+      "expected": "0.9322690992018244",
+      "matched": true
+    },
+    "avg_review_score": {
+      "actual": "4.08642062404257",
+      "expected": "4.08642062404257",
+      "matched": true
+    },
+    "bad_review_rate": {
+      "actual": "0.146889865355156",
+      "expected": "0.146889865355156",
+      "matched": true
+    },
+    "reviewed_order_count": {
+      "actual": "98673",
+      "expected": "98673",
+      "matched": true
+    }
+  }
+}

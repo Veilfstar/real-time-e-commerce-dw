@@ -1,0 +1,11 @@
+{
+  "tenant_id": 1,
+  "statement": "SHOW CATALOGS",
+  "rows": [
+    {
+      "catalog name": "default_catalog"
+    }
+  ],
+  "completed_at": "2026-12-01T06:43:54.876",
+  "job_id": null
+}

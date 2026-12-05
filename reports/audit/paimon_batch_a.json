@@ -1,0 +1,19 @@
+{
+  "ods_counts": {
+    "ods_customer": 99441,
+    "ods_trade_order": 99441,
+    "ods_trade_order_item": 112650,
+    "ods_product": 32951,
+    "ods_seller": 3095,
+    "ods_category_translation": 71
+  },
+  "snapshot_ids": {
+    "ods_customer": 3,
+    "ods_trade_order": 3,
+    "ods_trade_order_item": 3,
+    "ods_product": 3,
+    "ods_seller": 3,
+    "ods_category_translation": 3
+  },
+  "differences": {}
+}

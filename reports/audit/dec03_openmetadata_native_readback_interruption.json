@@ -1,0 +1,219 @@
+{
+  "project": "ecommerce-om-restore-dec03native",
+  "archive_sha256": "d1e618266ed092558c4a76f39fee22b1c44bd5b5171051317b13757c9cb4a4dc",
+  "status": "FAILED",
+  "postgresql": {
+    "tables": 68,
+    "pipelines": 1,
+    "relationships": 378,
+    "glossary_terms": 8,
+    "quality_cases": 20
+  },
+  "search_before": {
+    "tables": {
+      "expected": 68,
+      "indexed": 0,
+      "missing_ids": [
+        "0131b416-34ee-4c07-b4c8-833fd46c4cd8",
+        "0c7f9602-99eb-4c95-867a-1538e4496329",
+        "0c9f1639-0c28-451c-94d7-801d337c36f5",
+        "0cef79f1-e0c2-437f-88b8-aa88a277630b",
+        "0dcffbd6-44f4-4ce7-8fba-c3249b1a6d12",
+        "0ff1da5c-c34b-4eb8-ad62-db6d013e1afb",
+        "14e34b1e-0138-44f8-8890-8d9674c47146",
+        "1bf59b17-02bc-431b-9292-3924d4843410",
+        "1e9fcc77-96c0-4738-9ff3-52de07f228d3",
+        "24aed868-bf2a-4b96-977c-25566642fb5b",
+        "2837271e-799a-4414-b4ad-b84a67afe20d",
+        "287ef6de-2813-42a8-93d3-64b12e27af62",
+        "29af1c04-fd4f-4e3a-b5fd-d791ebc8dd63",
+        "2e3befd5-24fb-4d22-8c9a-6b3b0708d234",
+        "2e4e36a7-82f9-44b5-9c53-e5c0d531ebac",
+        "2eb669e2-5ebf-4be1-9e8d-385cc6d6918d",
+        "2eba7720-7174-4d1c-bb5f-d25a7bbf0e9f",
+        "2f26d67e-a1a8-4da4-ac10-77625c69a593",
+        "309840b3-bd2e-46af-9b16-e2a4ce6c6a3e",
+        "32d53510-bfaf-48dd-b9ae-e04587fd2b83",
+        "34749067-74d4-449a-89f3-007c8763ea42",
+        "36f9af52-b936-4810-b825-1635587bddd9",
+        "3a23e5ef-1036-460a-a2af-6e705b2bee0b",
+        "42c53847-c249-413e-98e6-c0fb20babb5c",
+        "45b91612-3214-49ed-84b6-18b93766c8ac",
+        "46412e36-6764-4304-81ff-6d9dc6ca17bc",
+        "50274746-1a92-414b-b3b7-a7b29741a252",
+        "57ee9cc9-2978-4e76-a5f0-3aef60994bd4",
+        "5bdfb73c-754c-4955-a767-77719bbf69c8",
+        "5c67fa30-4db2-4dde-80e7-8801a770b18d",
+        "668a2a9e-fa8e-43f9-bec1-2d94281ea1e6",
+        "66efd736-be7a-4e85-b2a9-24cfab905e49",
+        "6c67b742-3e0f-4ef8-ad96-dbb4f55a6f7e",
+        "6ed8ee8d-fb9b-41a6-a408-3fe7bf8d7c65",
+        "6f6c2804-0f55-4a18-a4cc-12c6d161eea2",
+        "7465cc4a-a0fc-46c0-a37a-3de13fae0c09",
+        "74982700-45eb-4722-b6c2-e8e93e57f7a3",
+        "7e33e646-67bc-4ef6-819e-0c16198fa547",
+        "7f78854f-5e70-401f-a5a0-a0732257d612",
+        "86bd575a-7bdb-4553-a51e-3e6b0e60ab07",
+        "8e406fcd-8435-4894-bde4-d09094cd9191",
+        "8e4591d0-b60a-494a-99d5-b211609481c0",
+        "8e9c3a6b-a223-4869-943a-597e835bb2b5",
+        "900d703c-e3af-4022-9d7d-1c48f0f7ca65",
+        "911bf7e0-a8bd-4e19-a8f0-5f3b72a3082b",
+        "952f945d-d42b-4e98-a77f-f3a50a1bf46c",
+        "a0cf0ecc-a932-4085-941d-5a31212c490c",
+        "ab24203f-5a43-4625-980f-738277ef905b",
+        "abb709f5-fd9d-4c5c-8924-47186a2f40ad",
+        "ae607a96-c80a-4d62-bf88-6278c1310e3b",
+        "afbe288a-5476-49fc-83a8-b671b0d57531",
+        "b5684103-6d1c-4dbd-8f1c-b977dff384b1",
+        "b6e8f688-574b-4d93-8364-300ec5eea59b",
+        "b74d0739-f773-4cc3-a52b-3beb30fe5468",
+        "bc20c612-2698-4771-84d9-22665cbf5ce8",
+        "cc6d6976-2300-4b23-8a1e-ed9aa3232f21",
+        "ced841dd-0b5d-41f8-af4d-1813fb1dce62",
+        "d1a281ec-d0a0-4794-9fd3-d115c37f4da2",
+        "d539d164-5e48-4ed4-98d4-ae46cf1b3e58",
+        "d58fa9f9-0ac6-41b9-84ed-9948c69e51ac",
+        "e5a20f67-1288-4482-8f5b-60ce7c63f280",
+        "e6a40323-27c7-4ad9-adf8-d9a533927aaf",
+        "e80e7124-a847-46b2-b2a2-d475c522a7fe",
+        "e9115fd8-de55-4694-bf99-1ecaa80aa7ad",
+        "f312cab1-3c52-420c-a16e-cf397ff77cf7",
+        "f3eccd75-df9e-46dc-bd1c-fedecab7d45c",
+        "f9d0f24d-aa50-48a2-9722-5e5df7c74af3",
+        "faf0dc07-1885-41d6-ac85-295ea7ec496a"
+      ]
+    },
+    "pipelines": {
+      "expected": 1,
+      "indexed": 0,
+      "missing_ids": [
+        "32b53947-77a5-461a-bca0-d7dc7c34f7e0"
+      ]
+    },
+    "glossary_terms": {
+      "expected": 8,
+      "indexed": 0,
+      "missing_ids": [
+        "482380d0-c830-4a30-8b3b-1143f04ddaca",
+        "5f129515-d952-4e01-9f79-f7f5bf2dbb46",
+        "6af7318d-3ab4-4217-973f-cc8201610cd5",
+        "6e98b96f-fb3a-4d90-be63-d0bf7ac4817f",
+        "743295e5-f076-4cab-b03f-4d6d23baa605",
+        "7c46b5f1-7522-4ee3-8783-a3687aeb0a5b",
+        "eb8ab4de-ee32-4a4b-a5d1-db4ad9e15cd6",
+        "f370de9f-7746-4dea-955c-53cc10d94ae4"
+      ]
+    },
+    "quality_cases": {
+      "expected": 20,
+      "indexed": 0,
+      "missing_ids": [
+        "22735ad2-fc24-4f34-85a8-f51a52bfbb64",
+        "26bedb26-e010-4c1f-99f8-0d4a796f3839",
+        "2ab8cb35-f4ed-401a-87ba-dbb7db4b8da4",
+        "35b0ed51-3d92-4f54-8808-63f1683a5807",
+        "3b6d703f-0934-4734-8c96-0145715e1eca",
+        "41f85e17-11bf-458c-aaaa-47a397b99ecf",
+        "4b5f9a17-ccba-479d-bfcc-9ea906a68d4c",
+        "4d172377-1dc0-42b2-8fb7-b2ba318270d5",
+        "5085fbf9-3948-4995-a532-0e06907c3030",
+        "7de7d491-993e-490e-b3f9-944858cd89e1",
+        "88e5174d-de54-4ed0-8481-c9670080ecbe",
+        "9fe80bf0-7d41-4e46-bb22-6b5013c1a3de",
+        "a382aa45-c147-4358-8fc8-4b36df4f820f",
+        "b6510a9d-afe7-4b40-8bc5-a5739786ac35",
+        "d11da756-91f3-4c32-a773-b2309473a6d4",
+        "d2dcb24a-5009-41dd-9738-df3066b1660a",
+        "e145c9e9-10e6-4fd2-8ae8-ce03577d2263",
+        "ecd6e229-5879-43da-9a93-944341e38dd8",
+        "fa746af1-ca1e-4090-ae03-9cc52725fc57",
+        "fcd06458-d767-48bd-adff-ba1460ed885a"
+      ]
+    }
+  },
+  "phase": "reindex",
+  "reindex_http": [
+    200
+  ],
+  "search_after": {
+    "tables": {
+      "expected": 68,
+      "indexed": 44,
+      "missing_ids": [
+        "911bf7e0-a8bd-4e19-a8f0-5f3b72a3082b",
+        "952f945d-d42b-4e98-a77f-f3a50a1bf46c",
+        "a0cf0ecc-a932-4085-941d-5a31212c490c",
+        "ab24203f-5a43-4625-980f-738277ef905b",
+        "abb709f5-fd9d-4c5c-8924-47186a2f40ad",
+        "ae607a96-c80a-4d62-bf88-6278c1310e3b",
+        "afbe288a-5476-49fc-83a8-b671b0d57531",
+        "b5684103-6d1c-4dbd-8f1c-b977dff384b1",
+        "b6e8f688-574b-4d93-8364-300ec5eea59b",
+        "b74d0739-f773-4cc3-a52b-3beb30fe5468",
+        "bc20c612-2698-4771-84d9-22665cbf5ce8",
+        "cc6d6976-2300-4b23-8a1e-ed9aa3232f21",
+        "ced841dd-0b5d-41f8-af4d-1813fb1dce62",
+        "d1a281ec-d0a0-4794-9fd3-d115c37f4da2",
+        "d539d164-5e48-4ed4-98d4-ae46cf1b3e58",
+        "d58fa9f9-0ac6-41b9-84ed-9948c69e51ac",
+        "e5a20f67-1288-4482-8f5b-60ce7c63f280",
+        "e6a40323-27c7-4ad9-adf8-d9a533927aaf",
+        "e80e7124-a847-46b2-b2a2-d475c522a7fe",
+        "e9115fd8-de55-4694-bf99-1ecaa80aa7ad",
+        "f312cab1-3c52-420c-a16e-cf397ff77cf7",
+        "f3eccd75-df9e-46dc-bd1c-fedecab7d45c",
+        "f9d0f24d-aa50-48a2-9722-5e5df7c74af3",
+        "faf0dc07-1885-41d6-ac85-295ea7ec496a"
+      ]
+    },
+    "pipelines": {
+      "expected": 1,
+      "indexed": 0,
+      "missing_ids": [
+        "32b53947-77a5-461a-bca0-d7dc7c34f7e0"
+      ]
+    },
+    "glossary_terms": {
+      "expected": 8,
+      "indexed": 0,
+      "missing_ids": [
+        "482380d0-c830-4a30-8b3b-1143f04ddaca",
+        "5f129515-d952-4e01-9f79-f7f5bf2dbb46",
+        "6af7318d-3ab4-4217-973f-cc8201610cd5",
+        "6e98b96f-fb3a-4d90-be63-d0bf7ac4817f",
+        "743295e5-f076-4cab-b03f-4d6d23baa605",
+        "7c46b5f1-7522-4ee3-8783-a3687aeb0a5b",
+        "eb8ab4de-ee32-4a4b-a5d1-db4ad9e15cd6",
+        "f370de9f-7746-4dea-955c-53cc10d94ae4"
+      ]
+    },
+    "quality_cases": {
+      "expected": 20,
+      "indexed": 0,
+      "missing_ids": [
+        "22735ad2-fc24-4f34-85a8-f51a52bfbb64",
+        "26bedb26-e010-4c1f-99f8-0d4a796f3839",
+        "2ab8cb35-f4ed-401a-87ba-dbb7db4b8da4",
+        "35b0ed51-3d92-4f54-8808-63f1683a5807",
+        "3b6d703f-0934-4734-8c96-0145715e1eca",
+        "41f85e17-11bf-458c-aaaa-47a397b99ecf",
+        "4b5f9a17-ccba-479d-bfcc-9ea906a68d4c",
+        "4d172377-1dc0-42b2-8fb7-b2ba318270d5",
+        "5085fbf9-3948-4995-a532-0e06907c3030",
+        "7de7d491-993e-490e-b3f9-944858cd89e1",
+        "88e5174d-de54-4ed0-8481-c9670080ecbe",
+        "9fe80bf0-7d41-4e46-bb22-6b5013c1a3de",
+        "a382aa45-c147-4358-8fc8-4b36df4f820f",
+        "b6510a9d-afe7-4b40-8bc5-a5739786ac35",
+        "d11da756-91f3-4c32-a773-b2309473a6d4",
+        "d2dcb24a-5009-41dd-9738-df3066b1660a",
+        "e145c9e9-10e6-4fd2-8ae8-ce03577d2263",
+        "ecd6e229-5879-43da-9a93-944341e38dd8",
+        "fa746af1-ca1e-4090-ae03-9cc52725fc57",
+        "fcd06458-d767-48bd-adff-ba1460ed885a"
+      ]
+    }
+  },
+  "error_type": "CalledProcessError"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "batches": {
+    "B": {
+      "target": "dws.dws_payment_type_1d",
+      "snapshot": 4,
+      "full_groups": 2276,
+      "full_days": 633,
+      "reconciled_interval_groups": 124
+    },
+    "C": {
+      "target": "dws.dws_review_order_1d",
+      "snapshot": 4,
+      "full_groups": 636,
+      "full_days": 636,
+      "reconciled_interval_groups": 31
+    },
+    "A": {
+      "target": "dws.dws_trade_amount_1d",
+      "snapshot": 4,
+      "full_groups": 616,
+      "full_days": 616,
+      "reconciled_interval_groups": 31
+    }
+  }
+}

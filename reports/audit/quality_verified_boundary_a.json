@@ -1,0 +1,106 @@
+[
+  {
+    "rule_id": "Q02",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q03",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q01",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q04",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q05",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q06",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q07",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q08",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q09",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q10",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q11",
+    "version": 1,
+    "asset": "ods.ods_product",
+    "checked": 32951,
+    "failed": 610,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q16",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 775,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q12",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 8,
+    "failed": 0,
+    "status": "PASS"
+  }
+]

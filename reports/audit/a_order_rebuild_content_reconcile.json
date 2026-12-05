@@ -1,0 +1,16 @@
+{
+  "source_snapshots": {
+    "staging.rebuild_4057736515_ods_trade_order": 3,
+    "staging.rebuild_4057736515_dim_customer": 4
+  },
+  "target_snapshot": 12,
+  "expected": {
+    "rows": 99441,
+    "sha256": "e78a74c3ce2ba60b6917bfa73821f6b8bd8d55b076a2995644d15a9f4c2ba0b1"
+  },
+  "actual": {
+    "rows": 99441,
+    "sha256": "e78a74c3ce2ba60b6917bfa73821f6b8bd8d55b076a2995644d15a9f4c2ba0b1"
+  },
+  "full_content_match": true
+}

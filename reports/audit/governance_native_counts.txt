@@ -1,0 +1,6 @@
+/opt/dolphinscheduler/logs/20261201/191185589509856/1/10/16.log:	  "published_rules": 20
+/opt/dolphinscheduler/logs/20261201/191185589509856/1/10/17.log:	  "critical_failures": []
+/opt/dolphinscheduler/logs/20261201/191186002045664/1/11/18.log:	  "tables": 35,
+/opt/dolphinscheduler/logs/20261201/191186002045664/1/11/18.log:	  "serving_assets": 23,
+/opt/dolphinscheduler/logs/20261201/191186002045664/1/11/18.log:	  "edges": 67
+/opt/dolphinscheduler/logs/20261201/191186002045664/1/11/19.log:	  "terms": 8

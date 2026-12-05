@@ -1,0 +1,5 @@
+**
+!requirements.txt
+!infra/
+!infra/dolphinscheduler/
+!infra/dolphinscheduler/Dockerfile

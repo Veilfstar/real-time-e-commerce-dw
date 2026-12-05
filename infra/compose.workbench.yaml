@@ -1,0 +1,73 @@
+name: ecommerce-lakehouse
+services:
+  dinky:
+    profiles: [development]
+    image: dinkydocker/dinky-standalone-server:1.1.0-flink1.18@sha256:eff05ab1011d220c75a4fc3c513e0095eeae1c6339dfe9d1dfc6c8079d6f43ca
+    ports:
+      - "127.0.0.1:18888:8888"
+    volumes:
+      - ../local-state/flink-libs:/opt/dinky/customJar:ro
+  dolphinscheduler:
+    profiles: [scheduler]
+    init: true
+    build:
+      context: ..
+      dockerfile: infra/dolphinscheduler/Dockerfile
+    command: ["/bin/bash", "/opt/ecommerce-scheduler/start.sh"]
+    environment:
+      API_PYTHON_GATEWAY_ENABLED: "true"
+      TINI_KILL_PROCESS_GROUP: "1"
+      JAVA_OPTS: ${DS_JAVA_OPTS:--Xms256m -Xmx768m -XX:ActiveProcessorCount=2}
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/var/lib/ecommerce-scheduler/dolphinscheduler;MODE=MySQL;DATABASE_TO_LOWER=true
+      SPRING_SQL_INIT_MODE: never
+      ECOMMERCE_ROOT: /opt/ecommerce
+      ECOMMERCE_PYTHON: /opt/ecommerce-python/bin/python
+      ECOMMERCE_ENV_FILE: /opt/ecommerce-env/platform.env
+      ECOMMERCE_BACKUP_DIR: /var/backups/ecommerce
+      RELEASE_MANIFEST_DIR: /opt/ecommerce-env/releases
+      ECOMMERCE_BACKUP_TENANT: ${DS_TENANT:-tenant_pydolphin}
+    ports:
+      - "127.0.0.1:12345:12345"
+      - "127.0.0.1:25333:25333"
+    volumes:
+      - ../ecommerce:/opt/ecommerce/ecommerce:ro
+      - ../scheduler:/opt/ecommerce/scheduler:ro
+      - ../source:/opt/ecommerce/source:ro
+      - ../tests/baseline:/opt/ecommerce/tests/baseline:ro
+      - ../versions.lock.yaml:/opt/ecommerce/versions.lock.yaml:ro
+      - ../local-state/scheduler-env:/opt/ecommerce-env:ro
+      - ./dolphinscheduler/start.sh:/opt/ecommerce-scheduler/start.sh:ro
+      - scheduler-state:/var/lib/ecommerce-scheduler
+      - scheduler-logs:/opt/dolphinscheduler/logs
+      - scheduler-backups:/var/backups/ecommerce
+  superset:
+    profiles: [bi]
+    build:
+      context: ./superset
+    command:
+      - /bin/sh
+      - -ec
+      - >
+        superset db upgrade;
+        if ! superset fab list-users | grep -Fq "$$SUPERSET_USER"; then
+          superset fab create-admin --username "$$SUPERSET_USER" --firstname Olist --lastname Admin --email olist-local@example.invalid --password "$$SUPERSET_PASSWORD";
+        fi;
+        superset init;
+        exec gunicorn --workers 2 --bind 0.0.0.0:8088 'superset.app:create_app()'
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-}
+      SUPERSET_USER: ${SUPERSET_USER:-olist_admin}
+      SUPERSET_PASSWORD: ${SUPERSET_PASSWORD:-}
+    ports:
+      - "127.0.0.1:18088:8088"
+    volumes:
+      - superset-data:/app/superset_home
+volumes:
+  superset-data:
+  scheduler-backups:
+  scheduler-state:
+  scheduler-logs:
+networks:
+  default:
+    name: ecommerce-lakehouse-net
+    external: true

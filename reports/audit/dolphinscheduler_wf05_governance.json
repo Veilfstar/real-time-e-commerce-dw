@@ -1,0 +1,22 @@
+{
+  "workflow_instance": 10,
+  "name": "WF05_quality_daily_C-1-20261201222438281",
+  "state": "SUCCESS",
+  "tasks": [
+    {
+      "name": "quality_gate",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191185589509856/1/10/17.log"
+    },
+    {
+      "name": "publish",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191185589509856/1/10/16.log"
+    },
+    {
+      "name": "scan",
+      "state": "SUCCESS",
+      "log_path": "/opt/dolphinscheduler/logs/20261201/191185589509856/1/10/15.log"
+    }
+  ]
+}

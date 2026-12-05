@@ -1,0 +1,9 @@
+{
+  "intent": "local_release_review",
+  "approval": "pending",
+  "git_revision": "1fdcdcda52b9e1b6f7ddff7268785c4b4b44f9a6",
+  "checkout": "local-state/v21-release-review-dec03",
+  "staged_project_files": 97,
+  "contract_checksums_verified": 52,
+  "clean_checkout": true
+}

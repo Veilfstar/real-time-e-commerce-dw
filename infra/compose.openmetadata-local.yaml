@@ -1,0 +1,36 @@
+services:
+  postgresql:
+    container_name: ecommerce-openmetadata-db
+    restart: "no"
+    ports: !reset []
+    mem_limit: 384m
+    cpus: 0.75
+  elasticsearch:
+    container_name: ecommerce-openmetadata-search
+    ports: !reset []
+    environment:
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m -XX:ActiveProcessorCount=2"
+    mem_limit: 1280m
+    cpus: 1.25
+  execute-migrate-all:
+    container_name: ecommerce-openmetadata-migrate
+    environment:
+      OPENMETADATA_HEAP_OPTS: "-Xms256m -Xmx768m"
+    mem_limit: 1280m
+    cpus: 1.25
+  openmetadata-server:
+    container_name: ecommerce-openmetadata-server
+    restart: "no"
+    networks:
+      - app_net
+      - ecommerce
+    environment:
+      OPENMETADATA_HEAP_OPTS: "-Xms256m -Xmx768m"
+    mem_limit: 1536m
+    cpus: 1.5
+    ports: !override
+      - "127.0.0.1:18585:8585"
+networks:
+  ecommerce:
+    name: ecommerce-lakehouse-net
+    external: true

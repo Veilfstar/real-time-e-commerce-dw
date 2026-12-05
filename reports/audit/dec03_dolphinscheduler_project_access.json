@@ -1,0 +1,75 @@
+{
+  "run_id": "dec03rbac",
+  "tenant": "default",
+  "projects": {
+    "dev": 191339487951616,
+    "release": 191339487963904
+  },
+  "checks": [
+    {
+      "role": "developer",
+      "project": "dev",
+      "operation": "read",
+      "http": 200,
+      "native_code": 0,
+      "matched": true
+    },
+    {
+      "role": "developer",
+      "project": "release",
+      "operation": "read",
+      "http": 200,
+      "native_code": 30002,
+      "matched": true
+    },
+    {
+      "role": "developer",
+      "project": "release",
+      "operation": "write",
+      "http": 200,
+      "native_code": 30003,
+      "matched": true
+    },
+    {
+      "role": "release_operator",
+      "project": "release",
+      "operation": "read",
+      "http": 200,
+      "native_code": 0,
+      "matched": true
+    },
+    {
+      "role": "release_operator",
+      "project": "dev",
+      "operation": "read",
+      "http": 200,
+      "native_code": 30002,
+      "matched": true
+    },
+    {
+      "role": "release_operator",
+      "project": "release",
+      "operation": "write",
+      "http": 200,
+      "native_code": 0,
+      "matched": true
+    },
+    {
+      "role": "governance_operator",
+      "project": "release",
+      "operation": "read",
+      "http": 200,
+      "native_code": 0,
+      "matched": true
+    },
+    {
+      "role": "governance_operator",
+      "project": "release",
+      "operation": "write",
+      "http": 200,
+      "native_code": 30003,
+      "matched": true
+    }
+  ],
+  "status": "PASS"
+}

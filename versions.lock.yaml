@@ -1,0 +1,104 @@
+images:
+  mysql:
+    image: mysql:8.0.44
+    digest: sha256:9c3380eac945af0736031b200027f581925927c81e010056214a4bd6b6693714
+    evidence: reports/audit/mysql_batch_a.json
+  flink:
+    image: flink:1.18.1-scala_2.12-java11
+    digest: sha256:f0e9ffd07f3d43291dfaf7e0609eb2871462193275d452affbe5fac091017ae3
+    validation: sql_gateway_compile_and_cdc_snapshot_verified
+    evidence: reports/audit/flink_sql_compile.json
+  hive:
+    image: apache/hive:3.1.3
+    digest: sha256:d102ba29ad07e93c303894896203a80b903c0001d80221f1cb9fea92dcac06e4
+    validation: hms_catalog_verified
+  hadoop:
+    image: apache/hadoop:3.3.6
+    digest: sha256:62a22627f35a1bbf29c721192c02fe311c93749cc43d51df01792b2ac40ff144
+    validation: hdfs_started
+  hive_database:
+    image: postgres:16-alpine
+    digest: sha256:44c4ee9810eff91f7eab4d822642e01115b1a9eccce4bcbdde7604752d68eac6
+    validation: started
+  doris:
+    image: apache/doris:all-in-one-4.1.3
+    digest: sha256:82a5cabc7900ebcd3d080412d636c0cebd6602799fffe2605c652b2ea7d42609
+    validation: batch_a_internal_and_external_reconciliation_verified
+    evidence: reports/audit/doris_batch_a.json
+  dolphinscheduler:
+    image: apache/dolphinscheduler-standalone-server:3.2.2
+    digest: sha256:e6c558bf48bb27ca23d4cabd88e687651915c527d6ebcc3d9aea7e60949d968a
+    validation: native_workflows_scheduled_retried_and_persisted_through_restart
+    evidence: reports/audit/dolphinscheduler_durable_instances.json
+  dinky:
+    image: dinkydocker/dinky-standalone-server:1.1.0-flink1.18
+    digest: sha256:eff05ab1011d220c75a4fc3c513e0095eeae1c6339dfe9d1dfc6c8079d6f43ca
+    validation: native_local_flink_sql_debug_verified
+    evidence: reports/audit/dinky_studio_debug.json
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    digest: sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    evidence: reports/audit/monitoring_alert_delivery.json
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    digest: sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba
+    evidence: reports/audit/monitoring_alert_delivery.json
+  alert_receiver:
+    image: python:3.12.12-alpine
+    digest: sha256:2d91681153dd4b8cdb52d4fd34a17b9edbafa4dd3086143cfd4b6c3a84c1acb0
+    evidence: reports/audit/monitoring_alert_delivery.json
+  grafana:
+    image: grafana/grafana:12.3.0
+    digest: sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8
+  superset:
+    image: apache/superset:4.1.2
+    validation: five_charts_queried
+    evidence: reports/audit/superset_queries.json
+  openmetadata:
+    release: 1.12.6-release
+    upstream_compose: https://github.com/open-metadata/OpenMetadata/releases/download/1.12.6-release/docker-compose-postgres.yml
+    compose_sha256: 6a1c1c9646bca4ed8e8d17ae818be1182903819647633ad4e51a9d5e12cc21ef
+    validation: native_catalog_lineage_and_glossary_published
+    evidence: reports/audit/openmetadata_catalog.json
+jars:
+  paimon-flink-1.18-1.2.0.jar:
+    group: org/apache/paimon
+    artifact: paimon-flink-1.18
+    version: 1.2.0
+    sha256: 197b6d6335361725dc4469e1ae5c9ed43799e3815d8daab58ad8f67063f23afb
+  flink-sql-connector-mysql-cdc-3.2.1.jar:
+    group: org/apache/flink
+    artifact: flink-sql-connector-mysql-cdc
+    version: 3.2.1
+    sha256: 7cd1c46d722c02fdfa5ee421f67ec9492b2275a2c512e4c9999053bdd41025b1
+  flink-doris-connector-1.18-25.1.0.jar:
+    group: org/apache/doris
+    artifact: flink-doris-connector-1.18
+    version: 25.1.0
+    sha256: 8467b549ee15236d46b37f6623ca334b25016aee0731a59274f9e5740babbc8e
+  flink-sql-connector-hive-3.1.3_2.12-1.18.1.jar:
+    group: org/apache/flink
+    artifact: flink-sql-connector-hive-3.1.3_2.12
+    version: 1.18.1
+    sha256: 0d518987c7fdb12f526b43500c75692927b89c439761f0e2c1ce7b45f68811e2
+  hadoop-client-api-3.3.6.jar:
+    group: org/apache/hadoop
+    artifact: hadoop-client-api
+    version: 3.3.6
+    sha256: f3d2347a6e1c6885d5bcfd4f60c3ac3810ec11068fc161e04329baabf412d963
+  hadoop-client-runtime-3.3.6.jar:
+    group: org/apache/hadoop
+    artifact: hadoop-client-runtime
+    version: 3.3.6
+    sha256: 15f01bc804294df06d2effc87de363a83cf589f50558bdbf48f72541ad8de854
+  postgresql-42.7.8.jar:
+    group: org/postgresql
+    artifact: postgresql
+    version: 42.7.8
+    sha256: 2a32a9dcbc42d67a50ad3a0de5efd102c8d2be46720045f2cbd6689f160ab7c7
+    local_path: local-state/hive-libs/postgresql.jar
+  mysql-connector-j-8.0.33.jar:
+    group: com/mysql
+    artifact: mysql-connector-j
+    version: 8.0.33
+    sha256: e2a3b2fc726a1ac64e998585db86b30fa8bf3f706195b78bb77c5f99bf877bd9

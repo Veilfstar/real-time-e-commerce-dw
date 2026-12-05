@@ -1,0 +1,284 @@
+[
+  {
+    "rule_id": "Q02",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q03",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q01",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q04",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q05",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q06",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q07",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q08",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q09",
+    "version": 1,
+    "asset": "ods.ods_trade_order_item",
+    "checked": 112650,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q10",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 0,
+    "status": "PASS"
+  },
+  {
+    "rule_id": "Q11",
+    "version": 1,
+    "asset": "ods.ods_product",
+    "checked": 32951,
+    "failed": 610,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q16",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 99441,
+    "failed": 775,
+    "status": "WARN"
+  },
+  {
+    "rule_id": "Q12",
+    "version": 1,
+    "asset": "ods.ods_trade_order",
+    "checked": 8,
+    "failed": 0,
+    "status": "PASS",
+    "evidence": {
+      "ods_counts": {
+        "ods_customer": 99441,
+        "ods_trade_order": 99441,
+        "ods_trade_order_item": 112650,
+        "ods_product": 32951,
+        "ods_seller": 3095,
+        "ods_category_translation": 71
+      },
+      "snapshot_ids": {
+        "ods_customer": 3,
+        "ods_trade_order": 3,
+        "ods_trade_order_item": 3,
+        "ods_product": 3,
+        "ods_seller": 3,
+        "ods_category_translation": 3
+      },
+      "metrics": {
+        "item_centavos": 1359164370,
+        "freight_centavos": 225190954
+      },
+      "differences": {}
+    }
+  },
+  {
+    "rule_id": "Q13",
+    "version": 1,
+    "asset": "dws.dws_trade_amount_1d",
+    "checked": 1253,
+    "failed": 0,
+    "status": "PASS",
+    "evidence": {
+      "snapshots": {
+        "dwd.dwd_trade_order": 4,
+        "dwd.dwd_trade_order_item": 4,
+        "dws.dws_trade_order_1d": 4,
+        "dws.dws_trade_amount_1d": 4
+      },
+      "tables": {
+        "dws.dws_trade_order_1d": {
+          "checked_days": 634,
+          "different_days": []
+        },
+        "dws.dws_trade_amount_1d": {
+          "checked_days": 616,
+          "different_days": []
+        }
+      },
+      "original_ods_totals_matched": {
+        "order_count": true,
+        "item_line_count": true,
+        "item_centavos": true
+      }
+    }
+  },
+  {
+    "rule_id": "Q14",
+    "version": 1,
+    "asset": "dws.dws_trade_amount_1d",
+    "checked": 1250,
+    "failed": 0,
+    "status": "PASS",
+    "evidence": {
+      "snapshots": {
+        "dwd.dwd_trade_order": 4,
+        "dwd.dwd_trade_order_item": 4,
+        "dws.dws_trade_order_1d": 4,
+        "dws.dws_trade_amount_1d": 4
+      },
+      "tables": {
+        "dws.dws_trade_order_1d": {
+          "checked_days": 634,
+          "different_days": []
+        },
+        "dws.dws_trade_amount_1d": {
+          "checked_days": 616,
+          "different_days": []
+        }
+      }
+    }
+  },
+  {
+    "rule_id": "Q15",
+    "version": 1,
+    "asset": "audit.replay_event",
+    "checked": 28,
+    "failed": 28,
+    "status": "WARN",
+    "evidence": {
+      "limit_seconds": 180,
+      "jobs": {
+        "cdc_category_translation": {
+          "state": "MISSING"
+        },
+        "cdc_customers": {
+          "state": "MISSING"
+        },
+        "cdc_order_items": {
+          "state": "MISSING"
+        },
+        "cdc_orders": {
+          "state": "MISSING"
+        },
+        "cdc_products": {
+          "state": "MISSING"
+        },
+        "cdc_replay_event": {
+          "state": "MISSING"
+        },
+        "cdc_sellers": {
+          "state": "MISSING"
+        },
+        "dim_category": {
+          "state": "MISSING"
+        },
+        "dim_customer": {
+          "state": "MISSING"
+        },
+        "dim_product": {
+          "state": "MISSING"
+        },
+        "dim_seller": {
+          "state": "MISSING"
+        },
+        "dwd_trade_order": {
+          "state": "MISSING"
+        },
+        "dwd_trade_order_item": {
+          "state": "MISSING"
+        },
+        "dws_replay_ingest_1min": {
+          "state": "MISSING"
+        },
+        "dws_trade_amount_1d": {
+          "state": "MISSING"
+        },
+        "dws_trade_category_1d": {
+          "state": "MISSING"
+        },
+        "dws_trade_order_1d": {
+          "state": "MISSING"
+        },
+        "dws_trade_product_1d": {
+          "state": "MISSING"
+        },
+        "dws_trade_seller_1d": {
+          "state": "MISSING"
+        },
+        "quarantine_item": {
+          "state": "MISSING"
+        },
+        "quarantine_order": {
+          "state": "MISSING"
+        },
+        "sync_dws_replay_ingest_1min": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_amount_1d": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_category_1d": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_order_1d": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_product_1d": {
+          "state": "MISSING"
+        },
+        "sync_dws_trade_seller_1d": {
+          "state": "MISSING"
+        }
+      },
+      "replay_visibility": "HEARTBEAT_UNAVAILABLE",
+      "replay_snapshot": 9,
+      "source_latest_utc": "2026-11-30 13:01:27.019682",
+      "lake_latest_utc": "2026-11-30 13:01:27.019000"
+    }
+  }
+]

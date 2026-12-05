@@ -1,0 +1,18 @@
+Saved and paused 18 B/C jobs for the A-batch rebuild
+Rebuild dec03_a_rocks128: 8 jobs are ready; 7 input snapshots reconciled
+Rebuild dec03_a_rocks128: 14 jobs are ready; 11 input snapshots reconciled
+Verified 18 B/C jobs after the maintenance window
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "[workspace]\ecommerce\a_rebuild.py", line 431, in <module>
+    evidence = rehearse(args.run_id, args.startup_timeout_seconds, args.settle_timeout_seconds)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[workspace]\ecommerce\a_rebuild.py", line 359, in rehearse
+    input_snapshots.update(wait_input_boundaries(
+                           ^^^^^^^^^^^^^^^^^^^^^^
+  File "[workspace]\ecommerce\a_rebuild.py", line 214, in wait_input_boundaries
+    check_protected({job_id for key, job_id in stage.items() if key not in deploy.FINITE_JOBS}, states)
+  File "[workspace]\ecommerce\a_rebuild.py", line 96, in check_protected
+    raise RuntimeError("An existing stream changed state during rehearsal: " + ", ".join(unhealthy))
+RuntimeError: An existing stream changed state during rehearsal: e6ec371b6e428261fbb22a364c68ae21

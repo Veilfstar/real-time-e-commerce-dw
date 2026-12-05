@@ -1,0 +1,39 @@
+{
+  "method": "Scrape connectivity fault injected only in this project Prometheus configuration",
+  "started_at": "2026-12-02T04:44:13.2177771+00:00",
+  "firing": {
+    "received_at": "2026-12-02T12:46:45.120098+08:00",
+    "status": "firing",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "LakehouseTargetUnavailable",
+          "instance": "doris:8040",
+          "job": "doris",
+          "severity": "critical"
+        },
+        "status": "firing",
+        "starts_at": "2026-12-02T04:46:30.118Z",
+        "ends_at": "0001-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "resolved": {
+    "received_at": "2026-12-02T12:47:15.118379+08:00",
+    "status": "resolved",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "LakehouseTargetUnavailable",
+          "instance": "doris:8040",
+          "job": "doris",
+          "severity": "critical"
+        },
+        "status": "resolved",
+        "starts_at": "2026-12-02T04:46:30.118Z",
+        "ends_at": "2026-12-02T04:47:00.118Z"
+      }
+    ]
+  },
+  "configured_targets_recovered": true
+}

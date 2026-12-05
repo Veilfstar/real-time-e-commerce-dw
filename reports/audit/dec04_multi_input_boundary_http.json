@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "requests": [
+    {
+      "label": "secondary_required",
+      "http": 409,
+      "detail": "Supply one positive snapshot ID for every modeled input"
+    },
+    {
+      "label": "unavailable_secondary",
+      "http": 409,
+      "detail": "Requested input snapshot is unavailable: dwd.dwd_trade_order_item"
+    },
+    {
+      "label": "secondary_changes_cannot_reuse_run",
+      "http": 409,
+      "detail": "Backfill ID already refers to different source snapshots"
+    },
+    {
+      "label": "existing_run_can_replay",
+      "http": 200,
+      "detail": null
+    }
+  ],
+  "partially_created_tags": 0,
+  "record_created": false,
+  "source_snapshots": {
+    "dwd.dwd_trade_order": 1,
+    "dwd.dwd_trade_order_item": 1
+  },
+  "original_error": "Paimon snapshot pushdown rejects an ID above the latest snapshot"
+}

@@ -1,0 +1,28 @@
+{
+  "namespace": "compat_dec01c",
+  "jobs": {
+    "cdc": "c16c467283c5810cc55043d4b32ae34c",
+    "aggregate": "eb176d29324df3607080369890cadf30",
+    "doris": "7d787b6dde7233f3fd6a83dc2c03635d",
+    "restore": "76eb7b1afa43e4a278dc70a5d16f7e71"
+  },
+  "observations": [
+    {
+      "step": "insert",
+      "amount": "25.30",
+      "line_count": 1
+    },
+    {
+      "step": "update",
+      "amount": "31.90",
+      "line_count": 1
+    },
+    {
+      "step": "delete_after_restore",
+      "amount": null,
+      "line_count": 0
+    }
+  ],
+  "status": "PASS",
+  "savepoint_uri": "hdfs://namenode:8020/flink/savepoints/test/savepoint-c16c46-d01e3221b547"
+}

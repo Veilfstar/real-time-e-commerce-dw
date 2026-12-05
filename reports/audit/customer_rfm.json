@@ -1,0 +1,10 @@
+{
+  "as_of_date": "2018-10-18",
+  "version": "fixed-2018-v1",
+  "segments": {
+    "standard": 65595,
+    "inactive": 27476,
+    "champion": 103,
+    "repeat_recent": 184
+  }
+}

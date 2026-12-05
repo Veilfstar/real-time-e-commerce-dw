@@ -1,0 +1,40 @@
+{
+  "job_id": "85ca13bb9d49d3e0ddd1cbb4be0782a3",
+  "parallelism": 2,
+  "sink_materialization": "NONE",
+  "protected_bc_jobs": 18,
+  "expected_rows": 99441,
+  "rows": 99441,
+  "starting_snapshots": {
+    "ods.ods_trade_order": 3,
+    "dim.dim_customer": 4
+  },
+  "samples": [
+    {
+      "elapsed_seconds": 30.05,
+      "rows": 14336
+    },
+    {
+      "elapsed_seconds": 62.42,
+      "rows": 34816
+    },
+    {
+      "elapsed_seconds": 96.05,
+      "rows": 55296
+    },
+    {
+      "elapsed_seconds": 128.77,
+      "rows": 69632
+    },
+    {
+      "elapsed_seconds": 161.86,
+      "rows": 86016
+    },
+    {
+      "elapsed_seconds": 178.25,
+      "rows": 99441
+    }
+  ],
+  "checkpoint": "hdfs://namenode:8020/flink/checkpoints/test/85ca13bb9d49d3e0ddd1cbb4be0782a3/chk-6",
+  "status": "PASS"
+}

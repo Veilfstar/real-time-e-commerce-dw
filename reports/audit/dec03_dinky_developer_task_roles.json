@@ -1,0 +1,41 @@
+{
+  "tenant": 130,
+  "user": "dec03developer_c15711",
+  "checks": [
+    {
+      "operation": "developer_task_catalogue",
+      "http": 200,
+      "native_code": 0,
+      "message": "Successfully",
+      "matched": true
+    },
+    {
+      "operation": "developer_save_isolated_task",
+      "http": 200,
+      "native_code": 0,
+      "message": "Save Successfully",
+      "matched": true
+    },
+    {
+      "operation": "developer_debug",
+      "http": 200,
+      "native_code": 0,
+      "matched": true
+    },
+    {
+      "operation": "developer_user_admin_denial",
+      "http": 200,
+      "native_code": 5,
+      "matched": true
+    },
+    {
+      "operation": "unassigned_tenant_task_denial",
+      "http": 200,
+      "native_code": null,
+      "response_type": "text/plain",
+      "response_bytes": 0,
+      "matched": true
+    }
+  ],
+  "status": "PASS"
+}

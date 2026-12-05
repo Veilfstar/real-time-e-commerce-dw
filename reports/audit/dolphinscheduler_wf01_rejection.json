@@ -1,0 +1,11 @@
+{
+  "name": "WF01_release-2-20261202091319338",
+  "workflow_instance": 14,
+  "state": "FAILURE",
+  "tasks": [
+    {
+      "name": "verify_approval",
+      "state": "FAILURE"
+    }
+  ]
+}

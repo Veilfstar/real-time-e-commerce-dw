@@ -1,0 +1,28 @@
+{
+  "workflow": "drill_quality_notification_5f4ca164b1",
+  "quality_run": "dec02-full-quality-c",
+  "definition_code": 191269517733632,
+  "instance_id": 22,
+  "state": "FAILURE",
+  "failed_task_id": 54,
+  "warning_group_id": 3,
+  "blocked_task": "blocked_downstream",
+  "delivery": {
+    "received_at": "2026-12-02T13:10:41.358323+00:00",
+    "source": "dolphinscheduler",
+    "records": [
+      {
+        "projectCode": 191178018015104,
+        "projectName": "olist_lakehouse",
+        "processId": 22,
+        "processName": "drill_quality_notification_5f4ca164b1-1-20261202211034819",
+        "processDefinitionCode": 191269517733632,
+        "taskName": "quality_gate",
+        "taskState": "FAILURE"
+      }
+    ]
+  },
+  "critical_failures": [
+    "Q27"
+  ]
+}
