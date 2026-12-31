@@ -1,0 +1,25 @@
+{
+  "job_id": "35a9abe7a51593cad2e2c207f1c5e032",
+  "error_type": "java.lang.OutOfMemoryError",
+  "error_time": 1798356467147,
+  "attempt_zero_workers": [
+    "ecommerce-lakehouse-taskmanager-extra-1",
+    "ecommerce-lakehouse-taskmanager-extra-1",
+    "ecommerce-lakehouse-taskmanager-extra-1",
+    "ecommerce-lakehouse-taskmanager-extra-1",
+    "ecommerce-lakehouse-taskmanager-extra-1",
+    "ecommerce-lakehouse-taskmanager-extra-1"
+  ],
+  "counts": {
+    "restored": 2,
+    "total": 509,
+    "in_progress": 0,
+    "completed": 508,
+    "failed": 1
+  },
+  "last_failed": {
+    "id": 3975,
+    "failure_message": "Checkpoint Coordinator is suspending.",
+    "failure_timestamp": 1798356467154
+  }
+}

@@ -10,15 +10,48 @@ from urllib.parse import urlsplit
 from . import control, deploy
 
 
+class DamagedCheckpoint(RuntimeError):
+    def __init__(self, keys):
+        self.keys = keys
+        super().__init__("Damaged checkpoint storage for " + ", ".join(sorted(keys)))
+
+
+def damaged_owners(root):
+    """Allow unrelated jobs only when every corrupt block has an identified owner."""
+    path = urlsplit(root).path
+    try:
+        output = hdfs("fsck", path)
+    except subprocess.CalledProcessError as error:
+        if error.returncode != 1 or not error.output:
+            raise
+        output = error.output
+        if "Status: CORRUPT" not in output:
+            raise
+    if "Status: HEALTHY" in output:
+        return set()
+    total = re.search(r"(?im)^\s*Corrupt blocks:\s*(\d+)", output)
+    missing = re.search(r"(?im)^\s*Missing blocks:\s*(\d+)", output)
+    hits = re.findall("^" + re.escape(path) + r"/([a-f0-9]{32})/[^:\n]+: CORRUPT blockpool \S+ block (blk_\d+)",
+                      output, re.M)
+    if ("Status: CORRUPT" not in output or not missing or int(missing[1]) or not hits or not total
+            or len({block for _, block in hits}) != int(total[1])):
+        raise RuntimeError("Cannot isolate all unhealthy checkpoint files")
+    return {owner for owner, _ in hits}
+
+
 def hdfs(*args):
     return subprocess.check_output(["docker", "--context", "default", "exec", "ecommerce-lakehouse-namenode-1",
                                     "hdfs", *args], text=True, stderr=subprocess.PIPE)
 
 
-def collect(batch, after, release, use_savepoints=False):
+def collect(batch, after, release, use_savepoints=False, *, selected=None):
     if batch <= after or not os.environ["DORIS_DATABASE"].endswith("_test"):
         raise ValueError("Checkpoint discovery requires the local test extension graph")
     keys = sorted(set(deploy.jobs(batch)) - set(deploy.jobs(after)) - deploy.FINITE_JOBS)
+    if selected is not None:
+        if not selected or not set(selected).issubset(keys):
+            raise ValueError("Select registered extension streams")
+        keys = sorted(selected)
     root = os.environ["CHECKPOINT_URI"].rstrip("/")
     with control.connect() as connection, connection.cursor() as cursor:
         records = {key: control.active(cursor, key) for key in keys}
@@ -42,8 +75,10 @@ def collect(batch, after, release, use_savepoints=False):
                     raise RuntimeError("No healthy registered Savepoint for " + key)
                 result[key] = value
             return result
-    if "Status: HEALTHY" not in hdfs("fsck", urlsplit(root).path):
-        raise RuntimeError("Checkpoint storage is unhealthy. Use verified registered Savepoints if available.")
+    damaged = damaged_owners(root)
+    affected = {key for key in keys if records[key]["flink_job_id"] in damaged}
+    if affected:
+        raise DamagedCheckpoint(affected)
     listing = hdfs("dfs", "-ls", root + "/*/chk-*/_metadata")
     pattern = re.compile(re.escape(root) + r"/([a-f0-9]{32})/chk-([0-9]+)/_metadata$")
     candidates = {}

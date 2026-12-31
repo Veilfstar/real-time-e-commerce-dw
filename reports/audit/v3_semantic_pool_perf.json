@@ -1,0 +1,124 @@
+{
+  "query": {
+    "metrics": [
+      "delivered_avg_order_amount"
+    ],
+    "dimensions": [
+      "biz_date"
+    ],
+    "time_range": {
+      "start": "2018-07-01",
+      "end_exclusive": "2018-08-01"
+    }
+  },
+  "trials": [
+    {
+      "pool_size": 0,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 32.371,
+      "p95_ms": 55.599
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 0,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 12.463,
+      "p95_ms": 33.503
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 0,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 12.226,
+      "p95_ms": 30.545
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 35.12,
+      "p95_ms": 60.516
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 31.363,
+      "p95_ms": 73.812
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 0,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 6.66,
+      "p95_ms": 8.866
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 39.427,
+      "p95_ms": 72.494
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 7,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 32.005,
+      "p95_ms": 44.435
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 7,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 25.868,
+      "p95_ms": 37.938
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 31.45,
+      "p95_ms": 51.696
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 35.473,
+      "p95_ms": 42.757
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 7,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "p50_ms": 32.107,
+      "p95_ms": 57.433
+    }
+  ]
+}

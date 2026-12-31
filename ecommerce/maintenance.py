@@ -46,6 +46,18 @@ def retention_evidence(ref, before_snapshot, bounds, consumers, tags):
             "status": "BLOCKED" if blockers else "REVIEW_REQUIRED"}
 
 
+def compact_table(session, flink, ref):
+    result = flink.sql(session, f"CALL sys.compact({literal(ref)})", timeout=300)
+    job_id = result["job_id"]
+    if not job_id and result["rows"]:
+        job_match = re.fullmatch(r"JobID=([0-9a-f]{32})", str(result["rows"][0][0]))
+        if job_match:
+            job_id = job_match[1]
+    if not job_id:
+        raise RuntimeError("Compaction did not yield a verifiable Flink Job ID")
+    return job_id, flink.wait_finished(job_id)
+
+
 def run(ref, compact=False, review_before=None, orphan_before=None):
     if ref not in MODELS:
         raise ValueError("Unknown modeled asset")
@@ -71,15 +83,7 @@ def run(ref, compact=False, review_before=None, orphan_before=None):
                 return before
             if not before["snapshots"]:
                 raise RuntimeError("Compaction requires a committed snapshot")
-            result = flink.sql(session, f"CALL sys.compact({literal(ref)})", timeout=300)
-            job_id = result["job_id"]
-            if not job_id and result["rows"]:
-                job_match = re.fullmatch(r"JobID=([0-9a-f]{32})", str(result["rows"][0][0]))
-                if job_match:
-                    job_id = job_match[1]
-            if not job_id:
-                raise RuntimeError("Compaction did not yield a verifiable Flink Job ID")
-            status = flink.wait_finished(job_id)
+            job_id, status = compact_table(session, flink, ref)
             return {"before": before, "compaction_job_id": job_id, "status": status,
                     "after": inspect(session, flink, ref)}
 

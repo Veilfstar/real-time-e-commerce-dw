@@ -68,8 +68,23 @@ def key_columns(fields, key, enforce=False):
     return ", ".join(body)
 
 
+TRADE_STREAMS = {
+    "ods." + TABLES["orders"]["asset"], "ods." + TABLES["order_items"]["asset"],
+    "dwd.dwd_trade_order", "dwd.dwd_trade_order_item", "dws.dws_trade_order_1d", "dws.dws_trade_amount_1d",
+}
+
+
+def fast_trade(ref):
+    return (ref in TRADE_STREAMS and os.getenv("FLINK_TRADE_FAST_VISIBILITY") == "1"
+            and os.getenv("MYSQL_DATABASE", "").endswith("_test")
+            and os.getenv("DORIS_DATABASE", "").endswith("_test")
+            and os.getenv("PAIMON_WAREHOUSE", "").rstrip("/").endswith("/test"))
+
+
 def paimon(ref, fields, key, changelog, extra_options=None):
     opts = {"bucket": "2", "changelog-producer": changelog, "snapshot.time-retained": "7 d"}
+    if fast_trade(ref):
+        opts["continuous.discovery-interval"] = "1 s"
     if extra_options:
         opts.update(extra_options)
     return f"CREATE TABLE IF NOT EXISTS {ref} ({key_columns(fields, key)}) WITH ({options(opts)})"
@@ -87,18 +102,24 @@ def init(batch, table_options=None):
     return statements
 
 
-def streaming():
-    settings = {"execution.runtime-mode": "streaming", "execution.checkpointing.interval": "30 s",
+def streaming(ref=None):
+    interval = os.getenv("FLINK_CHECKPOINT_INTERVAL_SECONDS", "30")
+    if not re.fullmatch(r"[0-9]{2,3}", interval) or not 15 <= int(interval) <= 120:
+        raise ValueError("FLINK_CHECKPOINT_INTERVAL_SECONDS must be an integer from 15 to 120")
+    settings = {"execution.runtime-mode": "streaming", "execution.checkpointing.interval": f"{int(interval)} s",
                 "execution.checkpointing.min-pause": "10 s", "execution.checkpointing.timeout": "10 min",
                 "execution.checkpointing.externalized-checkpoint-retention": "RETAIN_ON_CANCELLATION",
                 "state.checkpoints.dir": os.environ["CHECKPOINT_URI"],
                 "table.local-time-zone": "UTC", "parallelism.default": "1",
                 "restart-strategy.type": "fixed-delay",
                 "restart-strategy.fixed-delay.attempts": "3", "restart-strategy.fixed-delay.delay": "5 s"}
+    if fast_trade(ref):
+        settings["execution.checkpointing.interval"] = "5 s"
+        settings["execution.checkpointing.min-pause"] = "2 s"
     return [f"SET {literal(key)} = {literal(value)}" for key, value in settings.items()]
 
 
-def cdc(source, server_id_base=None, database=None):
+def cdc(source, server_id_base=None, database=None, *, offset=None):
     if source == "replay_event":
         ref, fields, key = "audit.replay_event", REPLAY_COLUMNS, ("event_id",)
     else:
@@ -111,12 +132,17 @@ def cdc(source, server_id_base=None, database=None):
             "password": os.environ["CDC_PASSWORD"], "database-name": database or os.environ["MYSQL_DATABASE"],
             "table-name": source, "server-id": f"{server_id}-{server_id+15}",
             "server-time-zone": "UTC", "scan.startup.mode": "initial"}
+    if os.environ.get("MYSQL_DATABASE", "").endswith("_test"):
+        opts.update({"jdbc.properties.sslMode": "REQUIRED", "debezium.database.ssl.mode": "required"})
+    if offset:
+        opts.update({"scan.startup.mode": "specific-offset", "scan.startup.specific-offset.file": offset["file"],
+                     "scan.startup.specific-offset.pos": str(offset["pos"])})
     input_fields = dict(fields)
     if source == "replay_event":
         input_fields["replay_time"] = "TIMESTAMP_LTZ(3)"
     projection = ", ".join("CAST(replay_time AS TIMESTAMP(3))" if field == "replay_time" else f"`{field}`"
                            for field in fields)
-    return catalog() + streaming() + [
+    return catalog() + streaming(ref) + [
         f"CREATE TEMPORARY TABLE cdc_input ({key_columns(input_fields, key)}) WITH ({options(opts)})",
         f"INSERT INTO {ref} SELECT {projection} FROM cdc_input",
     ]
@@ -124,7 +150,7 @@ def cdc(source, server_id_base=None, database=None):
 
 def calculate(ref):
     model = MODELS[ref]
-    prefix = catalog() + (streaming() if model.streaming else ["SET 'execution.runtime-mode' = 'batch'"])
+    prefix = catalog() + (streaming(ref) if model.streaming else ["SET 'execution.runtime-mode' = 'batch'"])
     if model.streaming:
         prefix.append("SET 'table.exec.sink.upsert-materialize' = 'NONE'")
     if ref == "dim.dim_date":
@@ -188,7 +214,7 @@ def sync_target(model, source, database, table, label_prefix=None):
     if os.getenv("DORIS_BE_ENDPOINT"):
         opts.update({"benodes": os.environ["DORIS_BE_ENDPOINT"], "auto-redirect": "false"})
     keys = key_columns(model.columns, model.key)
-    return catalog() + streaming() + [
+    return catalog() + streaming(source) + [
         f"CREATE TEMPORARY TABLE doris_output ({keys}) WITH ({options(opts)})",
         f"INSERT INTO doris_output SELECT {', '.join(model.columns)} FROM {source}",
     ]

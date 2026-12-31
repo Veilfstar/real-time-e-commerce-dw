@@ -1,0 +1,11 @@
+{
+  "source": "/flink/checkpoints/test/8f5ac7f60165291f065748cf7e3a7498/chk-4772",
+  "destination": "/quarantine/dec30-payment-8f5ac7f60165291f065748cf7e3a7498-chk-4772",
+  "files": [
+    "/flink/checkpoints/test/8f5ac7f60165291f065748cf7e3a7498/chk-4772/_metadata",
+    "/flink/checkpoints/test/8f5ac7f60165291f065748cf7e3a7498/chk-4772/34b299b2-991f-4b94-8a0d-a075d806b9f1"
+  ],
+  "checkpoints": "HEALTHY",
+  "corrupt_files": 63,
+  "outside_quarantine": []
+}

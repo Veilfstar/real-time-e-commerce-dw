@@ -1,0 +1,30 @@
+{
+  "files": 32,
+  "affected_jobs": 18,
+  "active_owner_overlap": 0,
+  "registered_savepoints": 18,
+  "moves": {
+    "/flink/checkpoints/test/0c066838f8aea0b2432bf3362ffcc921/chk-4889": "/quarantine/dec05-test-checkpoints/chk-4889",
+    "/flink/checkpoints/test/1a34b9338c72cc1845b816b0d4ffa16c/chk-4940": "/quarantine/dec05-test-checkpoints/chk-4940",
+    "/flink/checkpoints/test/1ee427849e42da87a0e94d4b16076e22/chk-4979": "/quarantine/dec05-test-checkpoints/chk-4979",
+    "/flink/checkpoints/test/3433bf69647df411f095224855938c04/chk-4972": "/quarantine/dec05-test-checkpoints/chk-4972",
+    "/flink/checkpoints/test/4116b21e1ea711800b360878335bd8f2/chk-4969": "/quarantine/dec05-test-checkpoints/chk-4969",
+    "/flink/checkpoints/test/49754365ee37c9281e2205cd4fc58a1b/chk-4995": "/quarantine/dec05-test-checkpoints/chk-4995",
+    "/flink/checkpoints/test/63df18dd377ed7e6784de661153e4a97/chk-5012": "/quarantine/dec05-test-checkpoints/chk-5012",
+    "/flink/checkpoints/test/64065eec33904a787b5f01c8c896ede8/chk-4934": "/quarantine/dec05-test-checkpoints/chk-4934",
+    "/flink/checkpoints/test/6d460bbd78c65b76227bcc0ea93f0710/chk-4946": "/quarantine/dec05-test-checkpoints/chk-4946",
+    "/flink/checkpoints/test/9f946039582f5d6da858cd8ca65e1723/chk-4955": "/quarantine/dec05-test-checkpoints/chk-4955",
+    "/flink/checkpoints/test/a3bc9b47c7796736aaae2380fa2f93bc/chk-4906": "/quarantine/dec05-test-checkpoints/chk-4906",
+    "/flink/checkpoints/test/a63d61440b606aeddd613389d4dcb11c/chk-4904": "/quarantine/dec05-test-checkpoints/chk-4904",
+    "/flink/checkpoints/test/aec1221e3fa8d3957937d29dd4809b3d/chk-4915": "/quarantine/dec05-test-checkpoints/chk-4915",
+    "/flink/checkpoints/test/c40a7fdb10b7be39e2da21b3020ccc85/chk-5035": "/quarantine/dec05-test-checkpoints/chk-5035",
+    "/flink/checkpoints/test/c6bd1f951a0fe4824352913e0b891d93/chk-5019": "/quarantine/dec05-test-checkpoints/chk-5019",
+    "/flink/checkpoints/test/d03b1b84cab6559373bc0c5e1957bed2/chk-4928": "/quarantine/dec05-test-checkpoints/chk-4928",
+    "/flink/checkpoints/test/fc99fe045301e5f338b497c5562f01d0/chk-4977": "/quarantine/dec05-test-checkpoints/chk-4977",
+    "/flink/checkpoints/test/fd1595de3bf388d14b3878fb5c3c256d/chk-4980": "/quarantine/dec05-test-checkpoints/chk-4980"
+  },
+  "checkpoints": "HEALTHY",
+  "filesystem": "CORRUPT",
+  "corrupt_files_in_quarantine": 61,
+  "corrupt_files_outside_quarantine": 0
+}

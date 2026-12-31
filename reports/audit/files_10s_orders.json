@@ -1,0 +1,41 @@
+{
+  "run_id": "visibility_10s_orders",
+  "minimum": 3,
+  "small_bytes": 1048576,
+  "apply": false,
+  "tables": {
+    "staging.latency_9b564f7a897b_ods_trade_order": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 2,
+          "bytes": 56895,
+          "small": 2
+        }
+      ],
+      "selected": false
+    },
+    "staging.latency_9b564f7a897b_dwd_trade_order": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 2,
+          "bytes": 71029,
+          "small": 2
+        }
+      ],
+      "selected": false
+    },
+    "staging.latency_9b564f7a897b_dws_trade_order_1d": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 4,
+          "bytes": 11600,
+          "small": 4
+        }
+      ],
+      "selected": true
+    }
+  }
+}

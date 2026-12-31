@@ -1,0 +1,91 @@
+{
+  "run_id": "visibility_5s_orders",
+  "minimum": 3,
+  "small_bytes": 1048576,
+  "apply": true,
+  "tables": {
+    "staging.latency_9e72df548d53_ods_trade_order": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 3,
+          "bytes": 60104,
+          "small": 3
+        }
+      ],
+      "selected": true,
+      "original": {
+        "snapshot": 25,
+        "content": {
+          "rows": 600,
+          "sha256": "1be6ff67a07f26020f997e673984a53159de557764e7db326652ad523a71ad36"
+        }
+      },
+      "job_id": "ddf2a49b2647d1d85ed3d9a46f8dd315",
+      "status": "FINISHED",
+      "final": {
+        "snapshot": 26,
+        "content": {
+          "rows": 600,
+          "sha256": "1be6ff67a07f26020f997e673984a53159de557764e7db326652ad523a71ad36"
+        }
+      },
+      "after": [
+        {
+          "bucket": 0,
+          "files": 1,
+          "bytes": 53364,
+          "small": 1
+        }
+      ],
+      "files_removed_from_snapshot": 2
+    },
+    "staging.latency_9e72df548d53_dwd_trade_order": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 1,
+          "bytes": 66691,
+          "small": 1
+        }
+      ],
+      "selected": false
+    },
+    "staging.latency_9e72df548d53_dws_trade_order_1d": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 5,
+          "bytes": 13443,
+          "small": 5
+        }
+      ],
+      "selected": true,
+      "original": {
+        "snapshot": 39,
+        "content": {
+          "rows": 600,
+          "sha256": "0d173ab94eb391c8c679430bd639145fb46d73769b7a271d6688dd3066c45bf4"
+        }
+      },
+      "job_id": "8f7dcc0f75f9bcca481e404a16a84cc6",
+      "status": "FINISHED",
+      "final": {
+        "snapshot": 40,
+        "content": {
+          "rows": 600,
+          "sha256": "0d173ab94eb391c8c679430bd639145fb46d73769b7a271d6688dd3066c45bf4"
+        }
+      },
+      "after": [
+        {
+          "bucket": 0,
+          "files": 1,
+          "bytes": 5317,
+          "small": 1
+        }
+      ],
+      "files_removed_from_snapshot": 4
+    }
+  }
+}

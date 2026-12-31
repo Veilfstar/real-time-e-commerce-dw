@@ -93,8 +93,50 @@ def capacity(flink, graph):
     total = overview["slots-total"]
     return {"jobs": len(graph), "streaming_jobs": streams, "minimum_steady_slots": streams,
             "minimum_startup_slots": peak, "registered_slots": total, "available_slots": overview["slots-available"],
-            "taskmanagers": overview["taskmanagers"], "startup_slot_shortfall": max(0, peak - total),
-            "basis": "one slot per job, excluding other workloads, memory and throughput"}
+            "taskmanagers": overview["taskmanagers"], "registered_slot_shortfall": max(0, peak - total),
+            "startup_slot_shortfall": max(0, peak - overview["slots-available"]),
+            "basis": "cold start, one slot per job, excluding memory and throughput"}
+
+
+def failover_capacity(slots, workers):
+    """Model the graph alone and the live workload separately, without double counting."""
+    sizes = [worker["slotsNumber"] for worker in workers]
+    free = [worker["freeSlots"] for worker in workers]
+    if (not sizes or len(set(worker["id"] for worker in workers)) != len(workers)
+            or len(sizes) != slots["taskmanagers"] or sum(sizes) != slots["registered_slots"]
+            or sum(free) != slots["available_slots"]
+            or any(size <= 0 or not 0 <= idle <= size for size, idle in zip(sizes, free))):
+        raise RuntimeError("Inconsistent worker inventory. Retry after registrations and allocations settle.")
+    occupied = sum(sizes) - sum(free)
+    remaining = sum(sizes) - max(sizes)
+    return {"worker_slots": sorted(sizes, reverse=True), "occupied_slots": occupied,
+            "remaining_after_largest_loss": remaining,
+            "live_shortfall": max(0, occupied - remaining),
+            "graph_shortfall": max(0, slots["minimum_steady_slots"] - remaining)}
+
+
+def check_available(connection, flink, graph, release, slots):
+    """Credit only registered writers of this release that are still running."""
+    if not slots["startup_slot_shortfall"]:
+        return
+    running = {row["jid"]: row["name"] for row in flink.overview() if row["state"] == "RUNNING"}
+    reuse = set()
+    with connection.cursor() as cursor:
+        for key in graph:
+            old = control.active(cursor, key)
+            if not old or old["release_version"] != release:
+                continue
+            if key in FINITE_JOBS and old["status"] == "FINISHED":
+                reuse.add(key)
+            elif running.get(old["flink_job_id"]) == f"ecommerce:{key}:{old['submission_token']}":
+                reuse.add(key)
+    peak = streams = 0
+    for stage in topology(graph):
+        new = set(stage) - reuse
+        peak = max(peak, streams + len(new))
+        streams += len(new - FINITE_JOBS)
+    if peak > slots["available_slots"]:
+        raise RuntimeError(f"Need {peak} free slots, only {slots['available_slots']} available. No jobs were submitted.")
 
 
 def start(batch, release, request, timeout, prerequisites=None, restore=False, recover_checkpoints=False,
@@ -127,6 +169,7 @@ def start(batch, release, request, timeout, prerequisites=None, restore=False, r
         raise RuntimeError(f"Flink graph requires at least {slots['minimum_steady_slots']} stream slots. "
                            f"The cluster has {slots['registered_slots']} registered slots. No jobs were submitted.")
     with control.connect() as connection:
+        check_available(connection, flink, graph, release, slots)
         for stage in topology(graph):
             for key in stage:
                 streaming = key not in FINITE_JOBS
@@ -147,12 +190,16 @@ if __name__ == "__main__":
     parser.add_argument("--release", default="test")
     parser.add_argument("--request", default="bootstrap")
     parser.add_argument("--timeout", type=int, default=900)
+    parser.add_argument("--require-n-minus-one", action="store_true",
+                        help="Fail capacity check if losing the largest worker breaks live or steady slot demand")
     parser.add_argument("--after", choices=("A", "B"), help="Use previously materialized data in a _test namespace")
     recovery = parser.add_mutually_exclusive_group()
     recovery.add_argument("--restore-existing", action="store_true")
     recovery.add_argument("--recover-failed-checkpoints", action="store_true")
     recovery.add_argument("--recover-archived-checkpoints", type=Path, metavar="MANIFEST")
     args = parser.parse_args()
+    if args.require_n_minus_one and args.phase != "capacity":
+        parser.error("--require-n-minus-one is only supported by the capacity check")
     if args.phase == "doris-init":
         doris(args.batch)
     elif args.phase == "graph":
@@ -160,9 +207,13 @@ if __name__ == "__main__":
     elif args.phase == "capacity":
         if args.after and args.after >= args.batch:
             parser.error("--after must identify an earlier batch")
-        result = capacity(Flink(), extension_graph(jobs(args.batch), args.after))
+        client = Flink()
+        result = capacity(client, extension_graph(jobs(args.batch), args.after))
+        workers = flink_request(client.jobs, "/taskmanagers")["taskmanagers"]
+        loss = result["single_worker_loss"] = failover_capacity(result, workers)
         print(json.dumps(result, indent=2))
-        if result["startup_slot_shortfall"]:
+        if result["startup_slot_shortfall"] or (args.require_n_minus_one and
+                                                 (loss["graph_shortfall"] or loss["live_shortfall"])):
             raise SystemExit(20)
     else:
         manifest = args.recover_archived_checkpoints

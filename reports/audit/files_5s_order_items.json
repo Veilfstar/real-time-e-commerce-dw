@@ -1,0 +1,41 @@
+{
+  "run_id": "visibility_5s_order_items",
+  "minimum": 3,
+  "small_bytes": 1048576,
+  "apply": false,
+  "tables": {
+    "staging.latency_04a81685c72f_ods_trade_order_item": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 2,
+          "bytes": 52524,
+          "small": 2
+        }
+      ],
+      "selected": false
+    },
+    "staging.latency_04a81685c72f_dwd_trade_order_item": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 3,
+          "bytes": 57773,
+          "small": 3
+        }
+      ],
+      "selected": true
+    },
+    "staging.latency_04a81685c72f_dws_trade_amount_1d": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 2,
+          "bytes": 11649,
+          "small": 2
+        }
+      ],
+      "selected": false
+    }
+  }
+}

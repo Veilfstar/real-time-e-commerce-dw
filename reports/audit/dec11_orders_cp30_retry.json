@@ -1,0 +1,5358 @@
+{
+  "run_id": "dec11_orders_cp30_retry",
+  "namespace": "latency_7cd9d160dabb_scenario",
+  "status": "COMPLETE",
+  "requested_interval_seconds": 0.1,
+  "source_transaction_rows": 10,
+  "workload": "orders",
+  "scope": "original Olist orders, one record per distinct sale date, MySQL CDC through dws_trade_order_1d",
+  "clock": "host monotonic, MySQL COMMIT response to first matching Doris SELECT; polling every 2 seconds",
+  "cdf": "nearest rank",
+  "source_sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+  "jobs": {
+    "cdc_orders": "732264fb78760eae87d45cf42e358db2",
+    "dws_trade_order_1d": "8e412a45c1bee30bf2e19f4c3f67eb6f",
+    "dwd_trade_order": "70795c21740cc5dbea4608d46c39ed5d",
+    "sync_dws_trade_order_1d": "4df026503d186f1b2e50e0ee73f4fdbd"
+  },
+  "code_sha256": {
+    "warehouse.py": "ad336c882b6cb8ac1b264ab578cdfdee89f10e20756f9919a23cde3a0c00b0b7",
+    "model.py": "ee8e77e68ad46139ea970d94dbabaf0fb5f6c63a3feac74055a21f3fb3eb5442",
+    "replay_latency.py": "0acf9ab3b9e4f31f28825d7060effb2b63746371183bc858835170b600cf7082"
+  },
+  "checkpoint_interval_seconds": 30,
+  "source_transaction_orders": 10,
+  "other_registered_streams_running_before": 0,
+  "taskmanagers_before": [
+    {
+      "id": "192.168.80.9:46849-b81abe",
+      "path": "pekko.tcp://flink@192.168.80.9:46849/user/rpc/taskmanager_0",
+      "dataPort": 35139,
+      "jmxPort": -1,
+      "timeSinceLastHeartbeat": 1796997296081,
+      "slotsNumber": 40,
+      "freeSlots": 40,
+      "totalResource": {
+        "cpuCores": 40.0,
+        "taskHeapMemory": 1459,
+        "taskOffHeapMemory": 0,
+        "managedMemory": 1372,
+        "networkMemory": 343,
+        "extendedResources": {}
+      },
+      "freeResource": {
+        "cpuCores": 40.0,
+        "taskHeapMemory": 1459,
+        "taskOffHeapMemory": 0,
+        "managedMemory": 1372,
+        "networkMemory": 343,
+        "extendedResources": {}
+      },
+      "hardware": {
+        "cpuCores": 14,
+        "physicalMemory": 16501121024,
+        "freeMemory": 1665138688,
+        "managedMemory": 1438814063
+      },
+      "memoryConfiguration": {
+        "frameworkHeap": 134217728,
+        "taskHeap": 1530082070,
+        "frameworkOffHeap": 134217728,
+        "taskOffHeap": 0,
+        "networkMemory": 359703515,
+        "managedMemory": 1438814063,
+        "jvmMetaspace": 268435456,
+        "jvmOverhead": 429496736,
+        "totalFlinkMemory": 3597035104,
+        "totalProcessMemory": 4294967296
+      }
+    }
+  ],
+  "dependency_seeds": {
+    "dim.dim_customer": {
+      "job_id": "0536ea8fc6e2d1905e87c312e6c3943b",
+      "rows": 150
+    }
+  },
+  "seed_job_id": "0536ea8fc6e2d1905e87c312e6c3943b",
+  "taskmanager_metrics": [
+    {
+      "elapsed_seconds": 0.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "134651552",
+          "Status.JVM.CPU.Load": "0.07422888440472757",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431438388",
+          "Status.JVM.Memory.Heap.Used": "144510960"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 10.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "190307512",
+          "Status.JVM.CPU.Load": "0.0194846642254846",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431735057",
+          "Status.JVM.Memory.Heap.Used": "203807744"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 20.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "191403032",
+          "Status.JVM.CPU.Load": "0.005481428056256762",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431893331",
+          "Status.JVM.Memory.Heap.Used": "211147776"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 30.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "191403032",
+          "Status.JVM.CPU.Load": "0.005481428056256762",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431893331",
+          "Status.JVM.Memory.Heap.Used": "211147776"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 40.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "193741312",
+          "Status.JVM.CPU.Load": "0.00900735294117647",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431695937",
+          "Status.JVM.Memory.Heap.Used": "175117616"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 50.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "193741312",
+          "Status.JVM.CPU.Load": "0.00900735294117647",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431695937",
+          "Status.JVM.Memory.Heap.Used": "175117616"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 60.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "196985952",
+          "Status.JVM.CPU.Load": "0.008961228968544257",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431777910",
+          "Status.JVM.Memory.Heap.Used": "230692144"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 70.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "196985952",
+          "Status.JVM.CPU.Load": "0.008961228968544257",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431777910",
+          "Status.JVM.Memory.Heap.Used": "230692144"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 80.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "198455848",
+          "Status.JVM.CPU.Load": "0.0034261554162414347",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431783284",
+          "Status.JVM.Memory.Heap.Used": "244323632"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 90.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "200282504",
+          "Status.JVM.CPU.Load": "0.01196643560744254",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431797766",
+          "Status.JVM.Memory.Heap.Used": "196760448"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 100.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "200953008",
+          "Status.JVM.CPU.Load": "0.004864590140129238",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431803606",
+          "Status.JVM.Memory.Heap.Used": "207246208"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 110.0,
+      "metrics": {
+        "192.168.80.9:46849-b81abe": {
+          "Status.JVM.Memory.NonHeap.Used": "200953008",
+          "Status.JVM.CPU.Load": "0.004864590140129238",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431803606",
+          "Status.JVM.Memory.Heap.Used": "207246208"
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "event_id": "6484124a9172f032af176f049befa72f36d5d222a42f9a4017f415dd3c9f16ce",
+      "order_id": "bfbd0f9bdef84302105ad712db648a6c",
+      "source_key": [
+        "bfbd0f9bdef84302105ad712db648a6c"
+      ],
+      "source_record": 30711,
+      "biz_date": "2016-09-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.059976+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "cffc7da1f870fabc7d7e2ebb95a6aa49c3a0877b2b9ed5d0987e9761f8f68c5d",
+      "order_id": "1b2d622f7ebb8e65f7de3e389f052540",
+      "source_key": [
+        "1b2d622f7ebb8e65f7de3e389f052540"
+      ],
+      "source_record": 5236,
+      "biz_date": "2016-10-06",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.062103+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "9d9b7da3d962ae5531353b4c96b35bb57b244a7b5779896f0576bf2f65763572",
+      "order_id": "a08d1f4b300c3d7ec52f5f9a74234eca",
+      "source_key": [
+        "a08d1f4b300c3d7ec52f5f9a74234eca"
+      ],
+      "source_record": 4804,
+      "biz_date": "2016-10-10",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.063465+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "612e67d65ee06fd4c72e2e877abfadf20f7506e8b99604609bdb730cea8e4128",
+      "order_id": "d809ddde66fee6223df16b11231491f9",
+      "source_key": [
+        "d809ddde66fee6223df16b11231491f9"
+      ],
+      "source_record": 12270,
+      "biz_date": "2017-01-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.064571+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "2a021233bfa84a970b2b16bfd1ff851694c7c77656d515820da76ae3a2eec8c9",
+      "order_id": "743cc56ca44d32e3e125c74c98044997",
+      "source_key": [
+        "743cc56ca44d32e3e125c74c98044997"
+      ],
+      "source_record": 8980,
+      "biz_date": "2017-01-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.065520+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "5c2b7e0eb6635aab92ec6f80596aa80679f3cd71f2ccd442e8b84151f1d383b9",
+      "order_id": "33ef079ec39c1b46e6e552e038e67c5b",
+      "source_key": [
+        "33ef079ec39c1b46e6e552e038e67c5b"
+      ],
+      "source_record": 1615,
+      "biz_date": "2017-01-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.066725+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "a503bbec002247b6290ba3d272a9de4378817c536f12e14a73999f51f0d5146a",
+      "order_id": "4ceb9336411700f9568db2ef11bda594",
+      "source_key": [
+        "4ceb9336411700f9568db2ef11bda594"
+      ],
+      "source_record": 1200,
+      "biz_date": "2017-01-19",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.068685+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "2c0b40f3b33978534cd4c4906f5d8ca4684fbb17c772fc43ce555142d1545f1b",
+      "order_id": "76c6e866289321a7c93b82b54852dc33",
+      "source_key": [
+        "76c6e866289321a7c93b82b54852dc33"
+      ],
+      "source_record": 9,
+      "biz_date": "2017-01-23",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.070393+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "9e6260e29fb269f5b2d4e69d16ec16881c8fc5775d974017ba6e15e7a9cbb15d",
+      "order_id": "3440f090efa1949bc4e9ebd0b89b2b6c",
+      "source_key": [
+        "3440f090efa1949bc4e9ebd0b89b2b6c"
+      ],
+      "source_record": 458,
+      "biz_date": "2017-01-27",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.071969+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "b61dbee95f7d6775f7c7bfa90f3627bfc19be32cdea67a8e55f797c84f37e611",
+      "order_id": "a10231eb95955f12c2bbc1e34e25c950",
+      "source_key": [
+        "a10231eb95955f12c2bbc1e34e25c950"
+      ],
+      "source_record": 1052,
+      "biz_date": "2017-01-31",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:42.081048+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 119.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:42.073259+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "70f7917e074de7ef9b9dd6214a364eb860efc91865732e3f869f5d490ac186ea",
+      "order_id": "215235517f0e156724a0ac20bc1076a5",
+      "source_key": [
+        "215235517f0e156724a0ac20bc1076a5"
+      ],
+      "source_record": 1410,
+      "biz_date": "2017-02-04",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.059269+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "14a4b7a40f63b4559d07c2c2372357c284346d5b64089f440ec0b2dc1c2b7e14",
+      "order_id": "51fc12a7908ea200b269a6ecfb3e7740",
+      "source_key": [
+        "51fc12a7908ea200b269a6ecfb3e7740"
+      ],
+      "source_record": 259,
+      "biz_date": "2017-02-08",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.060548+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "42be57fe60efdd760440e19c10a0a99c1005bf73522b0e73ffeaa618a8134e15",
+      "order_id": "bb4f0c21ae6014e40ef007ff6fbcbeb9",
+      "source_key": [
+        "bb4f0c21ae6014e40ef007ff6fbcbeb9"
+      ],
+      "source_record": 252,
+      "biz_date": "2017-02-12",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.061747+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "96eb45a8e81d3bf6e4f74739faccbd17fb7275dc373f832844ac48a0bdabaf34",
+      "order_id": "f112b9fc8967a675670bedf5a2bc6b2b",
+      "source_key": [
+        "f112b9fc8967a675670bedf5a2bc6b2b"
+      ],
+      "source_record": 463,
+      "biz_date": "2017-02-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.062997+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "2f77c4e6e63528d10cc3954cdcbf85d0250ad71e75544e6e94eaf4b9dba61b3a",
+      "order_id": "0e5120f3452260c976eae23edd2d5a0a",
+      "source_key": [
+        "0e5120f3452260c976eae23edd2d5a0a"
+      ],
+      "source_record": 2654,
+      "biz_date": "2017-02-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.064191+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "2ce6b27dc039f216d9ae09e4978f9d9ecf17a8c6f4083d5b76541464b3a88906",
+      "order_id": "d2741de337666d1bb01913f415e6643f",
+      "source_key": [
+        "d2741de337666d1bb01913f415e6643f"
+      ],
+      "source_record": 643,
+      "biz_date": "2017-02-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.065296+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "3e48ae6f0cedf9476f2322b8430ce54ea0af962e98a4724c4ffa4b4c9f148b16",
+      "order_id": "103355b1bc5b63508c20e2b7eeb58961",
+      "source_key": [
+        "103355b1bc5b63508c20e2b7eeb58961"
+      ],
+      "source_record": 808,
+      "biz_date": "2017-03-01",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.066505+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "914d573ea6c8196d8df318b40029677f0359db2c61da9048bdc4c27172f95969",
+      "order_id": "c788aeedf593229d4ee84e790c2e5483",
+      "source_key": [
+        "c788aeedf593229d4ee84e790c2e5483"
+      ],
+      "source_record": 786,
+      "biz_date": "2017-03-05",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.067693+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "602a9bd4f01cd085b8edd5eee3b53eafa147a4b934e23a6bf92bf38b3971d1d7",
+      "order_id": "a840a7a89e3d9137358eb7b9408681fe",
+      "source_key": [
+        "a840a7a89e3d9137358eb7b9408681fe"
+      ],
+      "source_record": 201,
+      "biz_date": "2017-03-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.068911+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "a533e94e7cd699b28234dfb283df32a4a8cd4938d86d975c1e98630ceb948e8e",
+      "order_id": "a685d016c8a26f71a0bb67821070e398",
+      "source_key": [
+        "a685d016c8a26f71a0bb67821070e398"
+      ],
+      "source_record": 59,
+      "biz_date": "2017-03-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:43.078977+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 118.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:43.069921+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "4dafb34e2de629f2edc1234fafcc5ef9a7e2721e2effe1f4cde00aa9841d6ab1",
+      "order_id": "2b8c8846f8e82bd4956159a513ca01ad",
+      "source_key": [
+        "2b8c8846f8e82bd4956159a513ca01ad"
+      ],
+      "source_record": 4106,
+      "biz_date": "2017-03-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.062671+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "3714c2bad48451941ff7780a8a41447002ff40c85d96ee43f746cb2cb4dd6f8c",
+      "order_id": "6a1dff28da32815c94da401e19d2a7f8",
+      "source_key": [
+        "6a1dff28da32815c94da401e19d2a7f8"
+      ],
+      "source_record": 1037,
+      "biz_date": "2017-03-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.063676+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "b6febcb8eeb98ba83a2f5ae1a9045ac79cffb3c8aa9bb4c88e020f9809ac0dea",
+      "order_id": "bd5c9d506fee7419ee3c669d0123a067",
+      "source_key": [
+        "bd5c9d506fee7419ee3c669d0123a067"
+      ],
+      "source_record": 774,
+      "biz_date": "2017-03-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.064844+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7dd55607dddbb3b945e993f49a5b670855f80ec7d80e7a2f48f5ad3a9def2127",
+      "order_id": "0d13e311818a800d01cd46fb35dd3c27",
+      "source_key": [
+        "0d13e311818a800d01cd46fb35dd3c27"
+      ],
+      "source_record": 757,
+      "biz_date": "2017-03-29",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.065607+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "560e1c021d1aeee395b692cdbcf671822175aee0873b9760eed03d7f979e319a",
+      "order_id": "2cee7217cf66ac4e8027f60d3b105524",
+      "source_key": [
+        "2cee7217cf66ac4e8027f60d3b105524"
+      ],
+      "source_record": 3809,
+      "biz_date": "2017-04-02",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.066643+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "b731b94368aa7cc5b287225c3461f0f0e86e860d4a22e50a60b41b2c847da542",
+      "order_id": "dfa7d326a489fe0c01a652351a552b43",
+      "source_key": [
+        "dfa7d326a489fe0c01a652351a552b43"
+      ],
+      "source_record": 1488,
+      "biz_date": "2017-04-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.067411+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "ce610ac09832d1b1d35fa9bd1a074c252e2d9fd42f0b937706c8cad3b61d1d4e",
+      "order_id": "4519d054994236d26b04aba27498afb9",
+      "source_key": [
+        "4519d054994236d26b04aba27498afb9"
+      ],
+      "source_record": 1349,
+      "biz_date": "2017-04-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.068089+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "8ea247c6be37dd98f9efe4b434e0ec5cd3a9d1c51c18bf881f6db67f125ae930",
+      "order_id": "9a886ac42ca6eb5571fbdd1bdd8be02e",
+      "source_key": [
+        "9a886ac42ca6eb5571fbdd1bdd8be02e"
+      ],
+      "source_record": 640,
+      "biz_date": "2017-04-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.068662+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "12273e061d1586fe4f13f9c04839ec5f2f5691e18b819ea094f41db4bde1d1b0",
+      "order_id": "727412faf7aef5ef3c7e0f03350d80c7",
+      "source_key": [
+        "727412faf7aef5ef3c7e0f03350d80c7"
+      ],
+      "source_record": 344,
+      "biz_date": "2017-04-19",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.069308+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "70d147ed5ade42a74b1c8ea433a73f5a99b957b97ccda1a609e061a1f3187c13",
+      "order_id": "158745a153fbab78119f6c57c38c5306",
+      "source_key": [
+        "158745a153fbab78119f6c57c38c5306"
+      ],
+      "source_record": 4905,
+      "biz_date": "2017-04-23",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:44.111424+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 117.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:44.070517+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "540303d90dda1729928f012f24144b3e693e86d7b07755ce387c903605cb2d0c",
+      "order_id": "d1f54c6a2a7015c5687439d6d4e971ba",
+      "source_key": [
+        "d1f54c6a2a7015c5687439d6d4e971ba"
+      ],
+      "source_record": 206,
+      "biz_date": "2017-04-27",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.061909+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "814f4a4e3f0c257df4e36904d150e473fe98cbc1e4195510ca80334fcf613c18",
+      "order_id": "639b603f09b7050c96e56cd03703437b",
+      "source_key": [
+        "639b603f09b7050c96e56cd03703437b"
+      ],
+      "source_record": 1240,
+      "biz_date": "2017-05-01",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.063040+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "87a463d140da485051bb097cbd7158230e3361aa96c95f4965c05e8b34b4d30c",
+      "order_id": "6c12feac9a308e1382d9b19cca7f20b2",
+      "source_key": [
+        "6c12feac9a308e1382d9b19cca7f20b2"
+      ],
+      "source_record": 845,
+      "biz_date": "2017-05-05",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.064006+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "1fcfd1715d40b8e4d3068304efa7f86584d1339c9934e5d5269c30a1eea61894",
+      "order_id": "10c320f977c6a18f91b2d14be13128c6",
+      "source_key": [
+        "10c320f977c6a18f91b2d14be13128c6"
+      ],
+      "source_record": 83,
+      "biz_date": "2017-05-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.065052+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "d920d3107b72a1be8cc69bb882f62540420d94844d47c84de3da234582258229",
+      "order_id": "651bd7286b2e17e1e3ea7b644870e429",
+      "source_key": [
+        "651bd7286b2e17e1e3ea7b644870e429"
+      ],
+      "source_record": 1263,
+      "biz_date": "2017-05-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.066346+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "87809a92d8335e21b16bee82df313c72336662de2c937da95aa618ae85ab82ee",
+      "order_id": "e346cd9299371b18c0b28e8e29a5e376",
+      "source_key": [
+        "e346cd9299371b18c0b28e8e29a5e376"
+      ],
+      "source_record": 102,
+      "biz_date": "2017-05-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.067692+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "620ec1a0f2609b485503e6c62182db744e6d7597a9b1f13ac3a0cf0848d13956",
+      "order_id": "6e09e14cbfbf46215f17805edfb79aae",
+      "source_key": [
+        "6e09e14cbfbf46215f17805edfb79aae"
+      ],
+      "source_record": 473,
+      "biz_date": "2017-05-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.069425+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "48e5ff5cc16ee6b41eadb1aa23763b89549385e89d40572bf0d6ce27883ad2eb",
+      "order_id": "7d219bd2feeb13ad311a00db33c06a3c",
+      "source_key": [
+        "7d219bd2feeb13ad311a00db33c06a3c"
+      ],
+      "source_record": 747,
+      "biz_date": "2017-05-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.070348+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "ee7f94b6464dd4c4da9938fc57b6b0a5718a6a4d1dc20641f44054ce5c1c54cd",
+      "order_id": "a5c81bfe0a74d9a415cff0ed027f468d",
+      "source_key": [
+        "a5c81bfe0a74d9a415cff0ed027f468d"
+      ],
+      "source_record": 2624,
+      "biz_date": "2017-05-30",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137289+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.071223+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "56c2844b2706dce1882688defd327fd69ae3ab11a78b9f5557de4e0e87456df0",
+      "order_id": "8553cd91f67faa93fd2aa45148bcc3c8",
+      "source_key": [
+        "8553cd91f67faa93fd2aa45148bcc3c8"
+      ],
+      "source_record": 2486,
+      "biz_date": "2017-06-03",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:45.081642+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 116.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:45.072060+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "5537b2cfb33b0e028a49d2d5cc8315fe1879ee5bfbb82429c68d2606a0154313",
+      "order_id": "85df002ba0e8668b282706e73132a0e5",
+      "source_key": [
+        "85df002ba0e8668b282706e73132a0e5"
+      ],
+      "source_record": 1305,
+      "biz_date": "2017-06-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.071007+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "1c2cac2fe943712b72ce8e9912618cafb3ff0d0a2835ebd45d8fc347f67106d4",
+      "order_id": "8bb0e358b3866146681505153a180c4f",
+      "source_key": [
+        "8bb0e358b3866146681505153a180c4f"
+      ],
+      "source_record": 1154,
+      "biz_date": "2017-06-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.073644+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "c5ee7a19abe31e344cb66d96d2ed6f479f8621aea2e46c828e5584f0109dbc7c",
+      "order_id": "06ad94997dd34a7c2186b82d8e9be6a5",
+      "source_key": [
+        "06ad94997dd34a7c2186b82d8e9be6a5"
+      ],
+      "source_record": 922,
+      "biz_date": "2017-06-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.075503+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "c5d2b15bf21a2cf3023306b863518c24cb595e2ed51e8e00858b5fc57ac987f3",
+      "order_id": "e6c3435aca88a50c893f06b6b13e9242",
+      "source_key": [
+        "e6c3435aca88a50c893f06b6b13e9242"
+      ],
+      "source_record": 657,
+      "biz_date": "2017-06-19",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.077080+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "04aa433af22eb0dc9ed046597c9560126b0120a7fd012ba0bd27dff824fbfcfc",
+      "order_id": "50c71607b83f5edc9a65e7c7d9910b1a",
+      "source_key": [
+        "50c71607b83f5edc9a65e7c7d9910b1a"
+      ],
+      "source_record": 500,
+      "biz_date": "2017-06-23",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.078760+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "a5ca8b66b2bf0fe31ce075b61b58825487384320db246f50b2199fe20186bc55",
+      "order_id": "1c35ac660d7ef6691b25d20df3d6eccb",
+      "source_key": [
+        "1c35ac660d7ef6691b25d20df3d6eccb"
+      ],
+      "source_record": 118,
+      "biz_date": "2017-06-27",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.080287+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "33be4973531e1e639a3c83c615454307c1c796290977d98dd80b3fdfe33df9a5",
+      "order_id": "e1da8361c76cab67aa3588a1fbf1af54",
+      "source_key": [
+        "e1da8361c76cab67aa3588a1fbf1af54"
+      ],
+      "source_record": 109,
+      "biz_date": "2017-07-01",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.081486+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "822d91bccb7ae94e8ec78ddd957a64121168b23d6aba76e21592ebffda6b3c6e",
+      "order_id": "37104fd8b73d0691fda9491fe8906808",
+      "source_key": [
+        "37104fd8b73d0691fda9491fe8906808"
+      ],
+      "source_record": 190,
+      "biz_date": "2017-07-05",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.082724+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "759b7e967c1e12b26acd0332d1267029031b2a6668f4ea23d95245aeee6aee1f",
+      "order_id": "a4591c265e18cb1dcee52889e2d8acc3",
+      "source_key": [
+        "a4591c265e18cb1dcee52889e2d8acc3"
+      ],
+      "source_record": 6,
+      "biz_date": "2017-07-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.084540+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "f953af91927aa71bc0da80df895005a216ec9e67100655cd56dd913e9317f14c",
+      "order_id": "34513ce0c4fab462a55830c0989c7edb",
+      "source_key": [
+        "34513ce0c4fab462a55830c0989c7edb"
+      ],
+      "source_record": 12,
+      "biz_date": "2017-07-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:46.094835+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 115.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:46.085955+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "e7dde66bd5ee9433e1755eb71ea0594aa3c4279b5da3b538e1096f54d56d5895",
+      "order_id": "a64331bb3f2dc9398fc61964bbf99296",
+      "source_key": [
+        "a64331bb3f2dc9398fc61964bbf99296"
+      ],
+      "source_record": 1468,
+      "biz_date": "2017-07-18",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.065073+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "d40b167ae052afbd911e58af8bc570add67bd502515dd773d2d56b3c04c3722d",
+      "order_id": "af66c46c49bdb3bf2f862efb1eb67d81",
+      "source_key": [
+        "af66c46c49bdb3bf2f862efb1eb67d81"
+      ],
+      "source_record": 157,
+      "biz_date": "2017-07-22",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.066156+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "fffdd3a4b22678be14e94255e9be3dd2f631bddb0a47d9536c3d0db74cdef5ec",
+      "order_id": "746347ecc5cc9cb88a346545608fb635",
+      "source_key": [
+        "746347ecc5cc9cb88a346545608fb635"
+      ],
+      "source_record": 817,
+      "biz_date": "2017-07-26",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.067194+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "af0f612f71b402a0b419ad28f5916bf496b00a0bbdd61d8c6a497894be7ee145",
+      "order_id": "b8801cccd8068de30112e4f49903d74a",
+      "source_key": [
+        "b8801cccd8068de30112e4f49903d74a"
+      ],
+      "source_record": 80,
+      "biz_date": "2017-07-30",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.068262+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "74065625c07591e29d3e0f7d5a9a2163dc3df996a455a6245f0b7848b6d4c1a0",
+      "order_id": "d445a6e277eaa62900bc18d453d96d76",
+      "source_key": [
+        "d445a6e277eaa62900bc18d453d96d76"
+      ],
+      "source_record": 772,
+      "biz_date": "2017-08-03",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.069353+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "5c0ee2006f78c1067bbd93c10d5fdc4615afbc32201d12868d30995524845a7f",
+      "order_id": "6933367fed43572e9c92d801392b1e65",
+      "source_key": [
+        "6933367fed43572e9c92d801392b1e65"
+      ],
+      "source_record": 2729,
+      "biz_date": "2017-08-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.070898+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "dbd6c44867f693b71941c06122b0a90bce7d79b2a8c851658498f9e01ab56f88",
+      "order_id": "714e2644ab665027234ed7a6b3e82274",
+      "source_key": [
+        "714e2644ab665027234ed7a6b3e82274"
+      ],
+      "source_record": 904,
+      "biz_date": "2017-08-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.072334+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "b4631917cacc784650836d7aa406fbe5087181b58256ecb5b940a1fe35ab412d",
+      "order_id": "114e12eca60507f3e3153182f258684d",
+      "source_key": [
+        "114e12eca60507f3e3153182f258684d"
+      ],
+      "source_record": 929,
+      "biz_date": "2017-08-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.073622+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "c6be0cea25100b72ed4c64cb855145e54b15951a23d1a37b57500f2b39ffa5da",
+      "order_id": "65bbd0719855fe808bb19f62dfa9f42c",
+      "source_key": [
+        "65bbd0719855fe808bb19f62dfa9f42c"
+      ],
+      "source_record": 2183,
+      "biz_date": "2017-08-19",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.074700+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "8f6a59d6094b2ca44fd4481439fb348a20ae41ba704ef51eeb51576889782800",
+      "order_id": "09d3f9f1be63c067456cc619076685a1",
+      "source_key": [
+        "09d3f9f1be63c067456cc619076685a1"
+      ],
+      "source_record": 320,
+      "biz_date": "2017-08-23",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:47.085292+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 114.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:47.075883+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "6b79d5aa4413684f066220fb7c88c3955e9457217321861018f5b317c546b3b2",
+      "order_id": "511da260161b881c22b3608bed0044e5",
+      "source_key": [
+        "511da260161b881c22b3608bed0044e5"
+      ],
+      "source_record": 1121,
+      "biz_date": "2017-08-27",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.069535+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "8877b199073efde305b9444fd3d650ee26bd1bc597b1c0cc69fbac08d528d1f7",
+      "order_id": "e425680f760cbc130be3e53a9773c584",
+      "source_key": [
+        "e425680f760cbc130be3e53a9773c584"
+      ],
+      "source_record": 55,
+      "biz_date": "2017-08-31",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.070872+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7a2216eab1b39fc2d10d765d26ca3833f4446aa662e59ba3aaa894c1f530c099",
+      "order_id": "eb79e3366c1e8ef5a331f96b5c73995f",
+      "source_key": [
+        "eb79e3366c1e8ef5a331f96b5c73995f"
+      ],
+      "source_record": 985,
+      "biz_date": "2017-09-04",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.071804+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "b4fdd09f6167f85a1ae61d9c7f8c055f330ee644285989a81fd0db804903fb9d",
+      "order_id": "250fc7597b92f3bb967c2c0a6bd70e1b",
+      "source_key": [
+        "250fc7597b92f3bb967c2c0a6bd70e1b"
+      ],
+      "source_record": 1024,
+      "biz_date": "2017-09-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.072598+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "bbc49896f5436b1d77402ecf66382bdfacc34b663439809c4f05baa666b891f4",
+      "order_id": "a6aeb116d2cb5013eb8a94585b71ffef",
+      "source_key": [
+        "a6aeb116d2cb5013eb8a94585b71ffef"
+      ],
+      "source_record": 71,
+      "biz_date": "2017-09-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.073449+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "f7473431b501f04b3a339885bf8be48b88ec0ff2072342df9f55e661b100fd3a",
+      "order_id": "555e4d40fb6beea866d46eb6a5a01b41",
+      "source_key": [
+        "555e4d40fb6beea866d46eb6a5a01b41"
+      ],
+      "source_record": 680,
+      "biz_date": "2017-09-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.074394+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7edb215ecf907b7b4096350cb42112b1de35bf3c4f40f43d6dc8af12b608f0da",
+      "order_id": "f9c8a2771f663e15460ae6ba93205354",
+      "source_key": [
+        "f9c8a2771f663e15460ae6ba93205354"
+      ],
+      "source_record": 603,
+      "biz_date": "2017-09-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.075339+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "49270f35c1fd8e0bbdca4a280a818db001c09b1c00bbd8e706feb762856d881e",
+      "order_id": "0f93b20928bc59f8571a39b03ed0c1bb",
+      "source_key": [
+        "0f93b20928bc59f8571a39b03ed0c1bb"
+      ],
+      "source_record": 984,
+      "biz_date": "2017-09-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.076221+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "15ccf9f606201eac96ace65251188fd46c848f2f2f8a3afb2c2c4ff7c2824828",
+      "order_id": "4b3a605942f29d490cb74bd6ace6b9f0",
+      "source_key": [
+        "4b3a605942f29d490cb74bd6ace6b9f0"
+      ],
+      "source_record": 117,
+      "biz_date": "2017-09-29",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.077127+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "27ed8d116a2bd2f34da72c40178e00b2fb133b5bea2dd482252a48783c7f35ee",
+      "order_id": "c768b1d3a1541f992ff2a94488a364d7",
+      "source_key": [
+        "c768b1d3a1541f992ff2a94488a364d7"
+      ],
+      "source_record": 2188,
+      "biz_date": "2017-10-03",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:48.085110+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 113.062,
+      "mysql_audit_write_utc": "2026-12-11T13:56:48.078123+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "32a1752ed331b08960ecc09a88a125a236167f5a575ec8a590d73c2c72987cee",
+      "order_id": "911ac4b6a3d83be295853192aa63fbaa",
+      "source_key": [
+        "911ac4b6a3d83be295853192aa63fbaa"
+      ],
+      "source_record": 1020,
+      "biz_date": "2017-10-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.074427+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "2fb366bac5c03ea4d358ec859f82168d2a3447fadcb341f8207e1755ed4ca078",
+      "order_id": "b7e4aca3e798d20643faacb681272a9c",
+      "source_key": [
+        "b7e4aca3e798d20643faacb681272a9c"
+      ],
+      "source_record": 354,
+      "biz_date": "2017-10-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.077647+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "f829bd6a3045489feee95f8e1671cc179421ba64eb76fe35bebce2282c7c7d6b",
+      "order_id": "a14f7f38d99c7aba5db1566db11660a2",
+      "source_key": [
+        "a14f7f38d99c7aba5db1566db11660a2"
+      ],
+      "source_record": 1011,
+      "biz_date": "2017-10-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.082674+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "61f7a5608b53035e0f0aae41a98dff0475806f03947c8d375c585cc993d58010",
+      "order_id": "01855f880aae9a984c7c33b26fcf2e02",
+      "source_key": [
+        "01855f880aae9a984c7c33b26fcf2e02"
+      ],
+      "source_record": 131,
+      "biz_date": "2017-10-19",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.084429+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "c6259edf44e2f8c993a63359193c4829f8d97ab0f52b9bc37efaa156280ce3f4",
+      "order_id": "a7737f6d9208dd56ea498a322ed3c37f",
+      "source_key": [
+        "a7737f6d9208dd56ea498a322ed3c37f"
+      ],
+      "source_record": 1106,
+      "biz_date": "2017-10-23",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.086600+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "454f681f6de1995ec3ec4ba4be4cfacdcc61eb47efdcffe50361b6940491c007",
+      "order_id": "9f2da077d2d1eb6e8abcacef8776e941",
+      "source_key": [
+        "9f2da077d2d1eb6e8abcacef8776e941"
+      ],
+      "source_record": 611,
+      "biz_date": "2017-10-28",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.089433+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "9fc0084cbd28f32e751bb6ae6f08f225aa59f900baff9d3c39fd91398ba75bc9",
+      "order_id": "05d27719c66597da0628a53f6009ed67",
+      "source_key": [
+        "05d27719c66597da0628a53f6009ed67"
+      ],
+      "source_record": 1485,
+      "biz_date": "2017-11-01",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.091304+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7aed5a3568fbb83088b9e45ce86365c6c15d922f4c876a3a361fe932462d6482",
+      "order_id": "47f1d4cd72cfee577340ecb01a3e8028",
+      "source_key": [
+        "47f1d4cd72cfee577340ecb01a3e8028"
+      ],
+      "source_record": 2879,
+      "biz_date": "2017-11-05",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.095609+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "757ba8973bfcbd650a0853596aaf2e0ba09ac386da742f86ccdcb20b656f63d4",
+      "order_id": "59d34e1064930d037d30041b73683aa7",
+      "source_key": [
+        "59d34e1064930d037d30041b73683aa7"
+      ],
+      "source_record": 369,
+      "biz_date": "2017-11-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.097134+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "aba0c483ada1cce91aec428f14195ed85180b9303cf308a07da1901d67dcf6ce",
+      "order_id": "9f882c1f904b7dd156572ada58d7a7ae",
+      "source_key": [
+        "9f882c1f904b7dd156572ada58d7a7ae"
+      ],
+      "source_record": 289,
+      "biz_date": "2017-11-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:49.132355+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 112.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:49.098259+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "819666b6c146675eebb579e618eb856a82e3b2066887d8157caf74cb8c8276c4",
+      "order_id": "86b37610c0e86e94afe3d5ba4b73fa14",
+      "source_key": [
+        "86b37610c0e86e94afe3d5ba4b73fa14"
+      ],
+      "source_record": 151,
+      "biz_date": "2017-11-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.071039+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "1773b22ed907e7629e7f216b259fecd2c4c6aca32df1149610e4782504e02c70",
+      "order_id": "85ce859fd6dc634de8d2f1e290444043",
+      "source_key": [
+        "85ce859fd6dc634de8d2f1e290444043"
+      ],
+      "source_record": 19,
+      "biz_date": "2017-11-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.072502+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7163944e7a6906b5e920df4052b5b4cae4670c1c9a040ae2617cf37efab2a897",
+      "order_id": "3f596c69e8e78788530d898331118c7c",
+      "source_key": [
+        "3f596c69e8e78788530d898331118c7c"
+      ],
+      "source_record": 356,
+      "biz_date": "2017-11-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.073732+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "dd0dc03be4543996d648d4c11baaa302f7d28d3ced875dd5d0936326f08d53c3",
+      "order_id": "17c2ee64306efa76f1389315a974eeba",
+      "source_key": [
+        "17c2ee64306efa76f1389315a974eeba"
+      ],
+      "source_record": 241,
+      "biz_date": "2017-11-29",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.075136+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "222812de6dc75cb448f26691fe7e6a2d1ff904cb3964ff39a83af0f10a143871",
+      "order_id": "e5d48f5d3719ee190629a850e362dc57",
+      "source_key": [
+        "e5d48f5d3719ee190629a850e362dc57"
+      ],
+      "source_record": 496,
+      "biz_date": "2017-12-03",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.076571+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "099369b5b0b1afebc8202a03fc49318628e6d3fd46ce043c4c318cb6ce8ddb19",
+      "order_id": "bd3e89bd89fac4760b244047d795e2fe",
+      "source_key": [
+        "bd3e89bd89fac4760b244047d795e2fe"
+      ],
+      "source_record": 309,
+      "biz_date": "2017-12-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.078000+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "e7f82ba824817980a5d9e079f925142e8bacbe3ed7097caa2659f3903e2abb13",
+      "order_id": "6efcd938092fe73904610b4bd39b2e7f",
+      "source_key": [
+        "6efcd938092fe73904610b4bd39b2e7f"
+      ],
+      "source_record": 230,
+      "biz_date": "2017-12-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.079197+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "c63fff16256901dd89e97c93620b23cd74ca421319adb0376bdf3907463a7c52",
+      "order_id": "641fb0752bf5b5940c376b3a8bb9dc52",
+      "source_key": [
+        "641fb0752bf5b5940c376b3a8bb9dc52"
+      ],
+      "source_record": 54,
+      "biz_date": "2017-12-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.080611+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "8430ed617ca27cab847482d61d8349b75a43f79190809630d2650a0a032b7b57",
+      "order_id": "8447ff843b2616c50c0ced28ab1dae03",
+      "source_key": [
+        "8447ff843b2616c50c0ced28ab1dae03"
+      ],
+      "source_record": 94,
+      "biz_date": "2017-12-20",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.084039+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7c29f944a5a9e165506bdcdaeb30e3df9da5c437df6c7e42d077d3f649a7fc5a",
+      "order_id": "7835af1856de332f2f3c9204b740a3a2",
+      "source_key": [
+        "7835af1856de332f2f3c9204b740a3a2"
+      ],
+      "source_record": 239,
+      "biz_date": "2017-12-24",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:50.102614+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 111.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:50.086003+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "4a5e9a5656548c14118c848c4bc9b507c0682399ac1e10a82864d557f80284e4",
+      "order_id": "919a615149354b4e074eff65adaeae81",
+      "source_key": [
+        "919a615149354b4e074eff65adaeae81"
+      ],
+      "source_record": 761,
+      "biz_date": "2017-12-28",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.095576+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "c7743d8b4352ae7ad19719c37faa7de0e8d6391078562355c1e0b0e6ac98efef",
+      "order_id": "62fe29a53926ef67e73c4b5f3e1ba6f3",
+      "source_key": [
+        "62fe29a53926ef67e73c4b5f3e1ba6f3"
+      ],
+      "source_record": 518,
+      "biz_date": "2018-01-01",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.099382+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "f8c77b3425e4d77ebb12dd5a5c0bc78c990a677faf55e50981f8ee995e81764c",
+      "order_id": "3d087f98b006ae162b5e3b56e7bfdb4a",
+      "source_key": [
+        "3d087f98b006ae162b5e3b56e7bfdb4a"
+      ],
+      "source_record": 335,
+      "biz_date": "2018-01-05",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.107062+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "59a0d1f16635ca7d1a6b106909c2010b91af3d4d7bfc3fc36af75ebb333007ad",
+      "order_id": "e6190dea235662449d160357e46eaec8",
+      "source_key": [
+        "e6190dea235662449d160357e46eaec8"
+      ],
+      "source_record": 135,
+      "biz_date": "2018-01-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.111874+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "b4e554424679f7ac47040c398192c32f35648d6d73d17402d2072af21d333b99",
+      "order_id": "565923f847aad52e7638eb189cce3b51",
+      "source_key": [
+        "565923f847aad52e7638eb189cce3b51"
+      ],
+      "source_record": 176,
+      "biz_date": "2018-01-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.116260+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "6e26a10ab8e89c02b787134b409e4bc87f2e60f6f13a498f1b845eef546e59a9",
+      "order_id": "a57a5bbb57b15b49050bc6a58a2f240e",
+      "source_key": [
+        "a57a5bbb57b15b49050bc6a58a2f240e"
+      ],
+      "source_record": 477,
+      "biz_date": "2018-01-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.124496+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "4a092993bc7dbcdcfcb0a664cd0ecb5f754960476b4d8d1af247437d4249f5f5",
+      "order_id": "1a08b06cb8b9b557453b70b83fdc69cb",
+      "source_key": [
+        "1a08b06cb8b9b557453b70b83fdc69cb"
+      ],
+      "source_record": 631,
+      "biz_date": "2018-01-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.135405+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "5a1e9cf7c346e5669af4a36d4db030d73725745e00795e44c6a4c0dcb4a56946",
+      "order_id": "def622b4b003c4749c889dd9a0b43eca",
+      "source_key": [
+        "def622b4b003c4749c889dd9a0b43eca"
+      ],
+      "source_record": 244,
+      "biz_date": "2018-01-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.140352+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "28da41b42e610af2900c45c40f89a0c52ff9746d094389de32226bd8f7898059",
+      "order_id": "7842147864c0425541edd55923f3c0f1",
+      "source_key": [
+        "7842147864c0425541edd55923f3c0f1"
+      ],
+      "source_record": 377,
+      "biz_date": "2018-01-29",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.141887+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "8170fa0ad12d2f5243428faabe57d7058b50dea7790045375958e624460a69fa",
+      "order_id": "b2bd1f09c1b8a4a36940f6f6e49d5dec",
+      "source_key": [
+        "b2bd1f09c1b8a4a36940f6f6e49d5dec"
+      ],
+      "source_record": 164,
+      "biz_date": "2018-02-02",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:51.182142+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.953,
+      "mysql_audit_write_utc": "2026-12-11T13:56:51.146613+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "a61adf85f9792d05d8b9f00f19681c287a2218061cff25fe7646a331960a2745",
+      "order_id": "9370fc845feb5045400765a17c075cae",
+      "source_key": [
+        "9370fc845feb5045400765a17c075cae"
+      ],
+      "source_record": 884,
+      "biz_date": "2018-02-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.070490+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "b5d2f340efb3407f9c38a8a9939e91baf2a9ce84c82b41390ffd011e559996d2",
+      "order_id": "6bb1e842418aac0c9c820afd3bb63a2d",
+      "source_key": [
+        "6bb1e842418aac0c9c820afd3bb63a2d"
+      ],
+      "source_record": 274,
+      "biz_date": "2018-02-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.072548+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "fd781434f95aaddc94ee564d432e1ea27316145fcc6169c2e32a1226307b7678",
+      "order_id": "6abaad69b8b349c3a529b4b91ce18e46",
+      "source_key": [
+        "6abaad69b8b349c3a529b4b91ce18e46"
+      ],
+      "source_record": 73,
+      "biz_date": "2018-02-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.074764+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "ad3705781c79574807df37aea1d83d3fd2349f8318cdbd64894ecdc3bf49a66e",
+      "order_id": "ccbabeb0b02433bd0fcbac46e70339f2",
+      "source_key": [
+        "ccbabeb0b02433bd0fcbac46e70339f2"
+      ],
+      "source_record": 64,
+      "biz_date": "2018-02-19",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.076511+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "448c18a05feb815e7cfa29f753df7d588f60c26f0dbb5708e00209d8c79577c1",
+      "order_id": "446e20f85f1b9cf552376d6f31c983b2",
+      "source_key": [
+        "446e20f85f1b9cf552376d6f31c983b2"
+      ],
+      "source_record": 677,
+      "biz_date": "2018-02-23",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.082948+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "fc00cd22d1e279e4b231ce5e6a6cf01c93f86cd76e893e1bc489c9b30112f696",
+      "order_id": "cadbb3657dac2dbbd5b84b12e7b78aad",
+      "source_key": [
+        "cadbb3657dac2dbbd5b84b12e7b78aad"
+      ],
+      "source_record": 88,
+      "biz_date": "2018-02-27",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.093509+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "0618e5c251299ade9f3369784d1cfa1ba87086e8ec86d859d1a71bba20fbd936",
+      "order_id": "7958d9e7f3083099780539e0054d0c54",
+      "source_key": [
+        "7958d9e7f3083099780539e0054d0c54"
+      ],
+      "source_record": 623,
+      "biz_date": "2018-03-03",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.095217+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "69536bb1ac549d5b74a777bd9af0e6db1861e4ec1f4722af059eea4514d17510",
+      "order_id": "3923e3ade70348985bd2ca389905cf19",
+      "source_key": [
+        "3923e3ade70348985bd2ca389905cf19"
+      ],
+      "source_record": 123,
+      "biz_date": "2018-03-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.098733+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "a8065aa4f8b6ae615ad5e444b23ff10f5bbff7afcab247af4f8828fb2547bc06",
+      "order_id": "a1ba9164e568e28f6977c343fb78e9b1",
+      "source_key": [
+        "a1ba9164e568e28f6977c343fb78e9b1"
+      ],
+      "source_record": 948,
+      "biz_date": "2018-03-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.102093+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "722ab27587e8a8dfc4662b255625e24d3d43e3454f8e06409de7e4e48b0a3577",
+      "order_id": "f848643eec1d69395095eb3840d2051e",
+      "source_key": [
+        "f848643eec1d69395095eb3840d2051e"
+      ],
+      "source_record": 22,
+      "biz_date": "2018-03-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:52.132289+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 109.0,
+      "mysql_audit_write_utc": "2026-12-11T13:56:52.104952+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "d3b8c19d403ea11182ccb2e0d5961171ae80585da7140ec8050d52b94775193f",
+      "order_id": "884b1394fc8888e6a877df86eb19e74c",
+      "source_key": [
+        "884b1394fc8888e6a877df86eb19e74c"
+      ],
+      "source_record": 405,
+      "biz_date": "2018-03-19",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.070293+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "4a00923395d17e2fa515fe7b2ef037f766ee9c0fd19b84920aac150bc00e3cd7",
+      "order_id": "011b142c9e082a5c1d10e0a88cd9c8e8",
+      "source_key": [
+        "011b142c9e082a5c1d10e0a88cd9c8e8"
+      ],
+      "source_record": 545,
+      "biz_date": "2018-03-23",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.071549+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "21ca42a40dd64d3fd6a01cf8a7f8ad2f367bc3a4e893225cf17c1cdd6f2ec6a7",
+      "order_id": "04040ee654b248cdc512a68ecc83e4cc",
+      "source_key": [
+        "04040ee654b248cdc512a68ecc83e4cc"
+      ],
+      "source_record": 302,
+      "biz_date": "2018-03-27",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.072767+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7132c3df8b4141cf4e6549d80af53c96a08921b91d4d9c6a15209298565c2e3a",
+      "order_id": "ac64f79a33bfa575fc5a17e7926df3d5",
+      "source_key": [
+        "ac64f79a33bfa575fc5a17e7926df3d5"
+      ],
+      "source_record": 343,
+      "biz_date": "2018-04-01",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.074058+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "4cbc01f64a4b53ffddd9bdc2d3fa45eb0ade619b78ac69f0e524f0753dd8017d",
+      "order_id": "f9ca536e1ef897f153c183d72ba141bb",
+      "source_key": [
+        "f9ca536e1ef897f153c183d72ba141bb"
+      ],
+      "source_record": 819,
+      "biz_date": "2018-04-05",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.075209+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "ca7efc8e85e2922c3be62b40f45e8ed4e52f0d30f1aa15d28d918f2b161041e8",
+      "order_id": "694630e7a7713c116a9b7f0ba3377382",
+      "source_key": [
+        "694630e7a7713c116a9b7f0ba3377382"
+      ],
+      "source_record": 204,
+      "biz_date": "2018-04-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.079591+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "4ff1d898448b2feb4396543c02c21e9de3174778a8416688d938abab6c16785e",
+      "order_id": "fa516182d28f96f5f5c651026b0749ee",
+      "source_key": [
+        "fa516182d28f96f5f5c651026b0749ee"
+      ],
+      "source_record": 72,
+      "biz_date": "2018-04-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.083255+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "6da2f9d46e13f0cfa7df73a457dd504d0e31fa08a451add317ad6f94e59d41c0",
+      "order_id": "edc531c3153d23614049077e7e1e6405",
+      "source_key": [
+        "edc531c3153d23614049077e7e1e6405"
+      ],
+      "source_record": 228,
+      "biz_date": "2018-04-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.086258+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "a9a9aaea8e65a2b2d67549ac2c755bc1687746460416e66f577bc7245d830303",
+      "order_id": "2f8b697ad1c74526e18a07acd7d7169b",
+      "source_key": [
+        "2f8b697ad1c74526e18a07acd7d7169b"
+      ],
+      "source_record": 1346,
+      "biz_date": "2018-04-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.088360+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "01041f68ca1fe0652a8a1521c0cab782de215c54461955986824a4a6f36b66ac",
+      "order_id": "5164933efe0cd14f31424b9badf81f19",
+      "source_key": [
+        "5164933efe0cd14f31424b9badf81f19"
+      ],
+      "source_record": 127,
+      "biz_date": "2018-04-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:53.100771+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 108.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:53.090224+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "816e1f65ea56a8f4131de54ecfd9d9daeb24fb2f22bba541dc555350e2e3f3d9",
+      "order_id": "28b2d19e3d604381f30089a68a4e0831",
+      "source_key": [
+        "28b2d19e3d604381f30089a68a4e0831"
+      ],
+      "source_record": 966,
+      "biz_date": "2018-04-29",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.071394+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "dfb8d66f39bdaa4a40eb2e37ec091e3e82b97118dff442ff60dd289bacf41422",
+      "order_id": "ad2b0f4fd912cd3c834e5976c46b75b7",
+      "source_key": [
+        "ad2b0f4fd912cd3c834e5976c46b75b7"
+      ],
+      "source_record": 516,
+      "biz_date": "2018-05-03",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.073334+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "09e7ce1ee9435da86ab9938868ce46d9527877e971ef0be467b023c1e3b70fb0",
+      "order_id": "3f3913e8c7fd221ac82a34ffa20b93ee",
+      "source_key": [
+        "3f3913e8c7fd221ac82a34ffa20b93ee"
+      ],
+      "source_record": 277,
+      "biz_date": "2018-05-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.074791+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7ba0d2178485afe3faf0ff7b06936155a9d8f7c29186066b64fb9bc2d152ec69",
+      "order_id": "9defaf92cff22420e4e8ef7784815a55",
+      "source_key": [
+        "9defaf92cff22420e4e8ef7784815a55"
+      ],
+      "source_record": 89,
+      "biz_date": "2018-05-11",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.076171+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "9f69e53caf8a982cb4470fefbd601aa14e603553baf700516f10bd7afaa77d91",
+      "order_id": "3f849648ffbabb0562c7668f212e3e88",
+      "source_key": [
+        "3f849648ffbabb0562c7668f212e3e88"
+      ],
+      "source_record": 197,
+      "biz_date": "2018-05-15",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.077862+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "41bfc4975702b354a57d20de9a9544113c99ab4d89d376669c1c1e56ce686bc6",
+      "order_id": "ec3d63b91b19bedcbe453ea0df14dd50",
+      "source_key": [
+        "ec3d63b91b19bedcbe453ea0df14dd50"
+      ],
+      "source_record": 471,
+      "biz_date": "2018-05-20",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.079295+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "b8e973a4d08f97cda7dad7163afef4bfd32c9cdc0b5ea5e690d440011d7051bd",
+      "order_id": "15fb9c745e91eff5482a9af2a5fad0e6",
+      "source_key": [
+        "15fb9c745e91eff5482a9af2a5fad0e6"
+      ],
+      "source_record": 373,
+      "biz_date": "2018-05-24",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.080480+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "65dd78227ffd7689be2d0106841d65e4cdd674c23add291ece7ba3e31fcd035d",
+      "order_id": "492bed007520827cbed51959e4ce4385",
+      "source_key": [
+        "492bed007520827cbed51959e4ce4385"
+      ],
+      "source_record": 800,
+      "biz_date": "2018-05-28",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.081977+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "3801669faaf21817d3724ef7a4c671f6dd86a829eaaa6eb57b289302c9a2f310",
+      "order_id": "434d158e96bdd6972ad6e6d73ddcfd22",
+      "source_key": [
+        "434d158e96bdd6972ad6e6d73ddcfd22"
+      ],
+      "source_record": 39,
+      "biz_date": "2018-06-01",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.083510+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "3faef8f458790d7807ca2ef03c02166f8df1b7543400c61aa6f9d6f6ab6050ef",
+      "order_id": "23f553848a03aaab35bb3f9f87725125",
+      "source_key": [
+        "23f553848a03aaab35bb3f9f87725125"
+      ],
+      "source_record": 100,
+      "biz_date": "2018-06-05",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:54.092886+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 107.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:54.084822+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "5a2c37dc1aa5fdf8e9bc8babe827662b0544f88347f0a83c3e9f9b43f758fe33",
+      "order_id": "955ea2e3177592d909296220d7fcdebd",
+      "source_key": [
+        "955ea2e3177592d909296220d7fcdebd"
+      ],
+      "source_record": 281,
+      "biz_date": "2018-06-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.075079+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "a2e424816c18a56c393b2f6d774eb287fd58496bf7639b97afb33b82d29a73a3",
+      "order_id": "b52cc4919de82b4d696a4380d10804a3",
+      "source_key": [
+        "b52cc4919de82b4d696a4380d10804a3"
+      ],
+      "source_record": 69,
+      "biz_date": "2018-06-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.076630+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "640478b7824696a69ff74e6a9ec56301cb1236a1cfc702795f5a87da7c97ad9c",
+      "order_id": "f27ea04b349ddb1a82dbc871adcefe37",
+      "source_key": [
+        "f27ea04b349ddb1a82dbc871adcefe37"
+      ],
+      "source_record": 1491,
+      "biz_date": "2018-06-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.077992+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "db71d86ce15e22d4c7b817e1b6ee1cef281f80008006c395d499a001e443bc81",
+      "order_id": "477ee3f21cb7374ecfa12433c30f53f5",
+      "source_key": [
+        "477ee3f21cb7374ecfa12433c30f53f5"
+      ],
+      "source_record": 709,
+      "biz_date": "2018-06-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.079444+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "f3637baaf8988f2b014a04374a82a8ac4e5b99f7f041210ee346cec272b4cc67",
+      "order_id": "5561adcb0fd46da4cad3048fa4e7fc00",
+      "source_key": [
+        "5561adcb0fd46da4cad3048fa4e7fc00"
+      ],
+      "source_record": 173,
+      "biz_date": "2018-06-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.080727+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "eff0e3ba0278f91c1a80812b6c8c7e2b69762845f87d17ee237b7a8756944ef0",
+      "order_id": "70c63ecc0f8619ac9ebb83fd52466e64",
+      "source_key": [
+        "70c63ecc0f8619ac9ebb83fd52466e64"
+      ],
+      "source_record": 1290,
+      "biz_date": "2018-06-29",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.082034+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "e0656c92ce7bb63b154e4cb501924ae584a609b030476be8b157353239472283",
+      "order_id": "aa466a92af916f9f68e56fce7d3a21b1",
+      "source_key": [
+        "aa466a92af916f9f68e56fce7d3a21b1"
+      ],
+      "source_record": 316,
+      "biz_date": "2018-07-03",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.086719+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "db65f280e151d124ea62b584b3301d1aee1f6a9484b9f7ad79c747cce5ff7098",
+      "order_id": "b8f4980c2ec178504101b730e4e49918",
+      "source_key": [
+        "b8f4980c2ec178504101b730e4e49918"
+      ],
+      "source_record": 2548,
+      "biz_date": "2018-07-07",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.089312+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "be8553a1950b7a64bec9237b00792857762de82afbec0c81418e269edf4b26de",
+      "order_id": "86e574a0701d15590bf31783bc7de5dc",
+      "source_key": [
+        "86e574a0701d15590bf31783bc7de5dc"
+      ],
+      "source_record": 265,
+      "biz_date": "2018-07-12",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.092953+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "5a20e3c6f8129a02fdfd544e9dbcf5dbbe7566835927443214917762032be8a3",
+      "order_id": "a236ae70310b60403c3adac81f96d5e6",
+      "source_key": [
+        "a236ae70310b60403c3adac81f96d5e6"
+      ],
+      "source_record": 776,
+      "biz_date": "2018-07-16",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:55.116071+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 106.031,
+      "mysql_audit_write_utc": "2026-12-11T13:56:55.095187+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "7fa11d90313013e750e042465b6d14c856e0df56caf740b3db53dd82646ea5c9",
+      "order_id": "267e5fff0e80197e6553c5596ed81dbd",
+      "source_key": [
+        "267e5fff0e80197e6553c5596ed81dbd"
+      ],
+      "source_record": 478,
+      "biz_date": "2018-07-20",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.072525+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "591ef4c0de05fae56e5b5e89b3bc6567c5e0883cd197528dc8dceb5b868a78df",
+      "order_id": "53cdb2fc8bc7dce0b6741e2150273451",
+      "source_key": [
+        "53cdb2fc8bc7dce0b6741e2150273451"
+      ],
+      "source_record": 2,
+      "biz_date": "2018-07-24",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.074306+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "3b7c444e76c0a988f4099d56ce360cced174d743c0b640e4679b56dfe33a0ae5",
+      "order_id": "bd4bd0194d6d29f83b8557d4b89b572a",
+      "source_key": [
+        "bd4bd0194d6d29f83b8557d4b89b572a"
+      ],
+      "source_record": 77,
+      "biz_date": "2018-07-28",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.075825+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "eb0851760bcdef261ec88dd5f822f3979952d765b0bf5e418c3a78f122d69985",
+      "order_id": "287c56aa824d8d1ea40246ad12013f62",
+      "source_key": [
+        "287c56aa824d8d1ea40246ad12013f62"
+      ],
+      "source_record": 203,
+      "biz_date": "2018-08-01",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.077021+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "cedef5adede513bf133dffbfb259ebce622125f78bad0db4f73a0f2c457a1ce5",
+      "order_id": "f346ad4ee8f630e5e4ddaf862a34e6dd",
+      "source_key": [
+        "f346ad4ee8f630e5e4ddaf862a34e6dd"
+      ],
+      "source_record": 62,
+      "biz_date": "2018-08-05",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.078145+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "e03c52453d71549ef7196ea42d12d0713ed245e72219dabf186253d6377b2c0d",
+      "order_id": "f3e7c359154d965827355f39d6b1fdac",
+      "source_key": [
+        "f3e7c359154d965827355f39d6b1fdac"
+      ],
+      "source_record": 25,
+      "biz_date": "2018-08-09",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.079314+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "67cd628c44d3df460d47d4c533e20a3abd4e6d98a32351550671b806a98fb6a6",
+      "order_id": "96baca12064c33aaee05b2a4be3f3f2c",
+      "source_key": [
+        "96baca12064c33aaee05b2a4be3f3f2c"
+      ],
+      "source_record": 1071,
+      "biz_date": "2018-08-13",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.080386+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "8a0cab96af5a0121abbfd133a7f3f7b895bce5b187c91184950af417a40aaa05",
+      "order_id": "91d7491c6b0eada151a7e307697841bc",
+      "source_key": [
+        "91d7491c6b0eada151a7e307697841bc"
+      ],
+      "source_record": 944,
+      "biz_date": "2018-08-17",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.081447+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "211e69e8ec3fc6d8ca674b70733689b00763b440802803ca57ee5102efd4e1bb",
+      "order_id": "7d2286ec219f58023352077d938dee48",
+      "source_key": [
+        "7d2286ec219f58023352077d938dee48"
+      ],
+      "source_record": 322,
+      "biz_date": "2018-08-21",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.082528+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    },
+    {
+      "event_id": "614ebe22063f3f53806c6c8c0500f18ea24cd703929aebe6f0033eb22b2df88a",
+      "order_id": "14986dd5b5dc6b4203bda6666311e4d0",
+      "source_key": [
+        "14986dd5b5dc6b4203bda6666311e4d0"
+      ],
+      "source_record": 848,
+      "biz_date": "2018-08-25",
+      "expected_counts": [
+        1,
+        1,
+        0
+      ],
+      "commit_ack_utc": "2026-12-11T13:56:56.092475+00:00",
+      "doris_visible_utc": "2026-12-11T13:58:41.137831+00:00",
+      "latency_seconds": 105.046,
+      "mysql_audit_write_utc": "2026-12-11T13:56:56.083506+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671"
+        }
+      }
+    }
+  ],
+  "requested": 150,
+  "committed": 150,
+  "visible": 150,
+  "timeout_seconds_after_last_scheduled_send": 360,
+  "target_p95_seconds": 120,
+  "latency_p50_seconds": 112.0,
+  "latency_p95_seconds": 119.062,
+  "doris_query_p50_ms": 15.0,
+  "doris_query_p95_ms": 47.0,
+  "source_commit_rate_per_second": 9.989,
+  "observed_throughput_per_second": 1.26,
+  "target_met": true,
+  "flink": {
+    "cdc_orders": {
+      "state": "RUNNING",
+      "job_id": "732264fb78760eae87d45cf42e358db2",
+      "completed_during_measurement": 4,
+      "failed_during_measurement": 0,
+      "latest_checkpoint": {
+        "id": 6,
+        "end_to_end_duration": 28,
+        "checkpointed_size": 4363,
+        "state_size": 4363,
+        "external_path": "hdfs://namenode:8020/backfill/latency_7cd9d160dabb_scenario/checkpoints/732264fb78760eae87d45cf42e358db2/chk-6"
+      },
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 24150,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 150,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 156862,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "c27dcf7b54ef6bfd6cff02ca8870b681",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 24344,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 150,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 169691,
+            "accumulated-busy-time": 0.0
+          }
+        }
+      ]
+    },
+    "dws_trade_order_1d": {
+      "state": "RUNNING",
+      "job_id": "8e412a45c1bee30bf2e19f4c3f67eb6f",
+      "completed_during_measurement": 4,
+      "failed_during_measurement": 0,
+      "latest_checkpoint": {
+        "id": 5,
+        "end_to_end_duration": 19,
+        "checkpointed_size": 16741,
+        "state_size": 16741,
+        "external_path": "hdfs://namenode:8020/backfill/latency_7cd9d160dabb_scenario/checkpoints/8e412a45c1bee30bf2e19f4c3f67eb6f/chk-5"
+      },
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 6150,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 150,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 149954,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "90bea66de1c231edf33913ecd54406c1",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 6344,
+            "read-bytes-complete": true,
+            "write-bytes": 7350,
+            "write-bytes-complete": true,
+            "read-records": 150,
+            "read-records-complete": true,
+            "write-records": 150,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 170978,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "19843528532cdce10b652a1bfda378b5",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 7544,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 150,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 150578,
+            "accumulated-busy-time": 0.0
+          }
+        }
+      ]
+    },
+    "dwd_trade_order": {
+      "state": "RUNNING",
+      "job_id": "70795c21740cc5dbea4608d46c39ed5d",
+      "completed_during_measurement": 4,
+      "failed_during_measurement": 0,
+      "latest_checkpoint": {
+        "id": 5,
+        "end_to_end_duration": 57,
+        "checkpointed_size": 75182,
+        "state_size": 75182,
+        "external_path": "hdfs://namenode:8020/backfill/latency_7cd9d160dabb_scenario/checkpoints/70795c21740cc5dbea4608d46c39ed5d/chk-5"
+      },
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 24150,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 150,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 141659,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "feca28aff5a3958840bee985ee7de4d3",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 16950,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 150,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 140802,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "685fa031c53f27eb72e36aade80e27bb",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 41488,
+            "read-bytes-complete": true,
+            "write-bytes": 32550,
+            "write-bytes-complete": true,
+            "read-records": 300,
+            "read-records-complete": true,
+            "write-records": 150,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 159118,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "029ab7989f44838e842a6df5056c257d",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 32744,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 150,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 143049,
+            "accumulated-busy-time": 0.0
+          }
+        }
+      ]
+    },
+    "sync_dws_trade_order_1d": {
+      "state": "RUNNING",
+      "job_id": "4df026503d186f1b2e50e0ee73f4fdbd",
+      "completed_during_measurement": 4,
+      "failed_during_measurement": 0,
+      "latest_checkpoint": {
+        "id": 5,
+        "end_to_end_duration": 86,
+        "checkpointed_size": 971,
+        "state_size": 971,
+        "external_path": "hdfs://namenode:8020/backfill/latency_7cd9d160dabb_scenario/checkpoints/4df026503d186f1b2e50e0ee73f4fdbd/chk-5"
+      },
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 128686,
+            "accumulated-busy-time": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "other_registered_streams_protected": 0,
+  "taskmanagers_after": [
+    {
+      "id": "192.168.80.9:46849-b81abe",
+      "path": "pekko.tcp://flink@192.168.80.9:46849/user/rpc/taskmanager_0",
+      "dataPort": 35139,
+      "jmxPort": -1,
+      "timeSinceLastHeartbeat": 1796997516071,
+      "slotsNumber": 40,
+      "freeSlots": 36,
+      "totalResource": {
+        "cpuCores": 40.0,
+        "taskHeapMemory": 1459,
+        "taskOffHeapMemory": 0,
+        "managedMemory": 1372,
+        "networkMemory": 343,
+        "extendedResources": {}
+      },
+      "freeResource": {
+        "cpuCores": 36.0,
+        "taskHeapMemory": 1313,
+        "taskOffHeapMemory": 0,
+        "managedMemory": 1234,
+        "networkMemory": 308,
+        "extendedResources": {}
+      },
+      "hardware": {
+        "cpuCores": 14,
+        "physicalMemory": 16501121024,
+        "freeMemory": 1665138688,
+        "managedMemory": 1438814063
+      },
+      "memoryConfiguration": {
+        "frameworkHeap": 134217728,
+        "taskHeap": 1530082070,
+        "frameworkOffHeap": 134217728,
+        "taskOffHeap": 0,
+        "networkMemory": 359703515,
+        "managedMemory": 1438814063,
+        "jvmMetaspace": 268435456,
+        "jvmOverhead": 429496736,
+        "totalFlinkMemory": 3597035104,
+        "totalProcessMemory": 4294967296
+      }
+    }
+  ],
+  "paimon": {
+    "ods": {
+      "snapshots": [
+        {
+          "id": 1,
+          "commit_time_utc": "2026-12-11 13:57:06.760",
+          "rows": 150
+        }
+      ],
+      "latest_data_files": 2
+    },
+    "dwd": {
+      "snapshots": [
+        {
+          "id": 1,
+          "commit_time_utc": "2026-12-11 13:57:26.246",
+          "rows": 150
+        }
+      ],
+      "latest_data_files": 2
+    },
+    "dws": {
+      "snapshots": [
+        {
+          "id": 1,
+          "commit_time_utc": "2026-12-11 13:58:01.671",
+          "rows": 150
+        }
+      ],
+      "latest_data_files": 2
+    }
+  },
+  "stage_durations_seconds": {
+    "mysql_to_ods": {
+      "samples": 150,
+      "p50": 17.627645,
+      "p95": 24.678952
+    },
+    "ods_to_dwd": {
+      "samples": 150,
+      "p50": 19.486,
+      "p95": 19.486
+    },
+    "dwd_to_dws": {
+      "samples": 150,
+      "p50": 35.425,
+      "p95": 35.425
+    },
+    "dws_to_doris": {
+      "samples": 150,
+      "p50": 39.466831,
+      "p95": 39.466831
+    }
+  }
+}

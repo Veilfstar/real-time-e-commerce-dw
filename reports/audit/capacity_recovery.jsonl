@@ -1,0 +1,1 @@
+{"status":"FAILED","record_type":"post_run_diagnostic","step":"restore from archived checkpoints","error":"cdc_geolocation: FAILED","unavailable_binlog":"mysql-bin.000011","position":39933,"affected":["cdc_geolocation","cdc_order_payments","cdc_reviews"]}

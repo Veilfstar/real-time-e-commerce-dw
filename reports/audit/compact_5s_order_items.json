@@ -1,0 +1,66 @@
+{
+  "run_id": "visibility_5s_order_items",
+  "minimum": 3,
+  "small_bytes": 1048576,
+  "apply": true,
+  "tables": {
+    "staging.latency_04a81685c72f_ods_trade_order_item": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 2,
+          "bytes": 52524,
+          "small": 2
+        }
+      ],
+      "selected": false
+    },
+    "staging.latency_04a81685c72f_dwd_trade_order_item": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 3,
+          "bytes": 57773,
+          "small": 3
+        }
+      ],
+      "selected": true,
+      "original": {
+        "snapshot": 38,
+        "content": {
+          "rows": 600,
+          "sha256": "e90b97931989b4103e228ea58d20f52d808bccbfdff3a94b6b4c46964a5a88be"
+        }
+      },
+      "job_id": "a6c0529347cb594be2d8e9932df0cc61",
+      "status": "FINISHED",
+      "final": {
+        "snapshot": 39,
+        "content": {
+          "rows": 600,
+          "sha256": "e90b97931989b4103e228ea58d20f52d808bccbfdff3a94b6b4c46964a5a88be"
+        }
+      },
+      "after": [
+        {
+          "bucket": 0,
+          "files": 1,
+          "bytes": 49003,
+          "small": 1
+        }
+      ],
+      "files_removed_from_snapshot": 2
+    },
+    "staging.latency_04a81685c72f_dws_trade_amount_1d": {
+      "before": [
+        {
+          "bucket": 0,
+          "files": 2,
+          "bytes": 11649,
+          "small": 2
+        }
+      ],
+      "selected": false
+    }
+  }
+}

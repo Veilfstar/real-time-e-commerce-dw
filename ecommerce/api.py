@@ -1,5 +1,6 @@
 """Authenticated control and metric query endpoints."""
 import os
+from contextlib import asynccontextmanager
 from dataclasses import asdict
 from datetime import date
 from decimal import Decimal
@@ -7,7 +8,7 @@ from hmac import compare_digest
 from typing import Literal
 from urllib.error import URLError
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from pymysql import MySQLError
@@ -15,7 +16,17 @@ from pymysql import MySQLError
 from . import backfill, backfill_publication, boundaries, control, metadata, quality, release, semantic
 from .flink import Flink, FlinkError
 
-app = FastAPI(title="Olist Lakehouse", docs_url=None, redoc_url=None)
+@asynccontextmanager
+async def lifespan(app):
+    pool = semantic.QueryConnectionPool(int(os.getenv("DORIS_QUERY_POOL_SIZE", "8")))
+    app.state.metric_connections = pool
+    try:
+        yield
+    finally:
+        pool.close()
+
+
+app = FastAPI(title="Olist Lakehouse", docs_url=None, redoc_url=None, lifespan=lifespan)
 
 
 ROLE_TOKENS = {
@@ -67,6 +78,7 @@ class MetricQuery(BaseModel):
     time_range: DateRange
     order_by: Sort | None = None
     limit: int = Field(default=100, ge=1, le=1000)
+    allow_daily_rollup: bool = Field(default=False, description="Allow Doris daily aggregates with their own materialization lag")
 
 
 class JobOperation(BaseModel):
@@ -126,20 +138,19 @@ def metric_lineage(metric_id: str):
 
 
 @app.post("/api/v1/metrics/query", dependencies=[metric_auth])
-def metric_query(query: MetricQuery):
+def metric_query(query: MetricQuery, request: Request):
     order = (query.order_by.metric, query.order_by.direction) if query.order_by else None
     try:
         sql, params, sources = semantic.compile_query(query.metrics, query.dimensions, query.time_range.start,
-                                                     query.time_range.end_exclusive, order, query.limit)
+                                                     query.time_range.end_exclusive, order, query.limit,
+                                                     allow_daily_rollup=query.allow_daily_rollup)
     except semantic.MetricError as error:
         raise HTTPException(422, detail=str(error)) from None
     try:
-        with semantic.connect() as connection, connection.cursor() as cursor:
-            cursor.execute(sql, params)
-            data = [{key: str(value) if isinstance(value, Decimal) else value for key, value in row.items()}
-                    for row in cursor.fetchall()]
+        rows = request.app.state.metric_connections.fetch_metrics(sql, params)
     except (MySQLError, OSError) as error:
         raise HTTPException(503, detail="DATA_NOT_READY") from None
+    data = [{key: str(value) if isinstance(value, Decimal) else value for key, value in row.items()} for row in rows]
     return {"data": data, "time_range": query.time_range, "sources": sources,
             "quality_status": "NOT_VERIFIED",
             "metrics": {name: {"unit": semantic.METRICS[name].unit, "version": semantic.METRICS[name].version}

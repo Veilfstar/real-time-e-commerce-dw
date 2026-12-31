@@ -1,0 +1,54 @@
+{
+  "jobs": {
+    "cdc_geolocation": "RUNNING",
+    "cdc_order_payments": "RUNNING",
+    "cdc_reviews": "RUNNING",
+    "dwd_order_review": "RUNNING",
+    "dwd_trade_logistics": "RUNNING",
+    "dwd_trade_payment": "RUNNING",
+    "dws_customer_lifetime": "RUNNING",
+    "dws_customer_trade_1d": "RUNNING",
+    "dws_logistics_region_1d": "RUNNING",
+    "dws_payment_type_1d": "RUNNING",
+    "dws_review_order_1d": "RUNNING",
+    "dws_trade_region_1d": "RUNNING",
+    "sync_dws_customer_lifetime": "RUNNING",
+    "sync_dws_customer_trade_1d": "RUNNING",
+    "sync_dws_logistics_region_1d": "RUNNING",
+    "sync_dws_payment_type_1d": "RUNNING",
+    "sync_dws_review_order_1d": "RUNNING",
+    "sync_dws_trade_region_1d": "RUNNING"
+  },
+  "A": {
+    "actual": {
+      "orders_view": 99441,
+      "delivered_view": 96478,
+      "canceled_view": 625,
+      "item_centavos_view": "1359164370.00",
+      "freight_centavos_view": "225190954.00",
+      "delivered_item_centavos_view": "1322149811.00",
+      "external_orders": 99441,
+      "external_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  },
+  "BC": {
+    "actual": {
+      "payments": 103886,
+      "payment_centavos": "1600887212.00",
+      "customers": 93358,
+      "lifetime_orders": 96478,
+      "logistics_total_seconds": 77773790568,
+      "logistics_samples": 96446,
+      "on_time_samples": 96470,
+      "on_time_orders": 89936,
+      "review_count": 99224,
+      "review_score_sum": 405471,
+      "review_bad_count": 14575,
+      "geography_ods": 1000163,
+      "region_orders": 99441,
+      "region_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-31T06:38:49.657394+00:00",
+  "node": "ecommerce-lakehouse-namenode-1",
+  "action": "LEAVE_STARTUP_SAFEMODE",
+  "quarantined_blocks": 63,
+  "inventory_sha256": "7636941fbd774fdf816bf21ff321de8e17c7b49f53f64df1f43273be42388055",
+  "fsck_root": "CORRUPT",
+  "status": "WRITABLE"
+}

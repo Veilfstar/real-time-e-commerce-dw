@@ -1,0 +1,602 @@
+{
+  "query": {
+    "metrics": [
+      "item_amount",
+      "delivered_item_amount",
+      "freight_amount",
+      "item_line_count"
+    ],
+    "dimensions": [
+      "biz_date"
+    ],
+    "time_range": {
+      "start": "2016-01-01",
+      "end_exclusive": "2019-01-01"
+    },
+    "limit": 1000
+  },
+  "checks": {
+    "by_day": {
+      "rows": 616,
+      "matched": true
+    },
+    "period": {
+      "rows": 1,
+      "matched": true
+    },
+    "empty_period": {
+      "rows": 1,
+      "matched": true
+    },
+    "top_days": {
+      "rows": 20,
+      "matched": true
+    }
+  },
+  "plans": {
+    "dwd.dwd_trade_order_item": [
+      {
+        "Explain String(Nereids Planner)": "PLAN FRAGMENT 0"
+      },
+      {
+        "Explain String(Nereids Planner)": "  OUTPUT EXPRS:"
+      },
+      {
+        "Explain String(Nereids Planner)": "    biz_date[#24]"
+      },
+      {
+        "Explain String(Nereids Planner)": "    item_amount[#25]"
+      },
+      {
+        "Explain String(Nereids Planner)": "    delivered_item_amount[#26]"
+      },
+      {
+        "Explain String(Nereids Planner)": "    freight_amount[#27]"
+      },
+      {
+        "Explain String(Nereids Planner)": "    item_line_count[#28]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  PARTITION: UNPARTITIONED"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  HAS_COLO_PLAN_NODE: false"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  VRESULT SINK"
+      },
+      {
+        "Explain String(Nereids Planner)": "     MYSQL_PROTOCOL"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  5:VMERGING-EXCHANGE"
+      },
+      {
+        "Explain String(Nereids Planner)": "     offset: 0"
+      },
+      {
+        "Explain String(Nereids Planner)": "     limit: 1000"
+      },
+      {
+        "Explain String(Nereids Planner)": "     distribute expr lists: "
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "PLAN FRAGMENT 1"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  PARTITION: HASH_PARTITIONED: biz_date[#14]"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  HAS_COLO_PLAN_NODE: true"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  STREAM DATA SINK"
+      },
+      {
+        "Explain String(Nereids Planner)": "    EXCHANGE ID: 05"
+      },
+      {
+        "Explain String(Nereids Planner)": "    UNPARTITIONED"
+      },
+      {
+        "Explain String(Nereids Planner)": "IS_MERGE: true"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  4:VTOP-N(231)"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  order by: biz_date[#24] ASC"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  TOPN filter targets: [0:7]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  algorithm: heap sort"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  local merge sort"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  merge by exchange"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  offset: 0"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  limit: 1000"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  distribute expr lists: biz_date[#19]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  "
+      },
+      {
+        "Explain String(Nereids Planner)": "  3:VAGGREGATE (merge finalize)(227)"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  output: sum(partial_sum(price)[#16])[#20], sum(partial_sum(if((order_status = 'delivered'), price, 0.00))[#18])[#21], sum(partial_sum(freight_value)[#17])[#22], count(partial_count(*)[#15])[#23]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  group by: biz_date[#14]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  sortByGroupKey:true"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  cardinality=9,387"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  limit: 1000"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  distribute expr lists: biz_date[#14]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  "
+      },
+      {
+        "Explain String(Nereids Planner)": "  2:VEXCHANGE"
+      },
+      {
+        "Explain String(Nereids Planner)": "     offset: 0"
+      },
+      {
+        "Explain String(Nereids Planner)": "     distribute expr lists: "
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "PLAN FRAGMENT 2"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  PARTITION: RANDOM"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  HAS_COLO_PLAN_NODE: false"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  STREAM DATA SINK"
+      },
+      {
+        "Explain String(Nereids Planner)": "    EXCHANGE ID: 02"
+      },
+      {
+        "Explain String(Nereids Planner)": "    HASH_PARTITIONED: biz_date[#14]"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  1:VAGGREGATE (update serialize)(219)"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  STREAMING"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  output: partial_count(*)[#15], partial_sum(price[#12])[#16], partial_sum(freight_value[#13])[#17], partial_sum(if((order_status[#11] = 'delivered'), price[#12], 0.00))[#18]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  group by: biz_date[#10]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  sortByGroupKey:true"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  cardinality=9,387"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  limit: 1000"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  distribute expr lists: "
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  "
+      },
+      {
+        "Explain String(Nereids Planner)": "  0:VPAIMON_SCAN_NODE(207)"
+      },
+      {
+        "Explain String(Nereids Planner)": "     table: paimon_test.dwd.dwd_trade_order_item"
+      },
+      {
+        "Explain String(Nereids Planner)": "     predicates: (biz_date[#7] >= '2016-01-01'), (biz_date[#7] < '2019-01-01')"
+      },
+      {
+        "Explain String(Nereids Planner)": "     inputSplitNum=2, totalFileSize=5658385, scanRanges=2"
+      },
+      {
+        "Explain String(Nereids Planner)": "     partition=1/0"
+      },
+      {
+        "Explain String(Nereids Planner)": "     cardinality=112650, numNodes=1"
+      },
+      {
+        "Explain String(Nereids Planner)": "     pushdown agg=NONE"
+      },
+      {
+        "Explain String(Nereids Planner)": "     TOPN OPT:4"
+      },
+      {
+        "Explain String(Nereids Planner)": "     paimonNativeReadSplits=2/2"
+      },
+      {
+        "Explain String(Nereids Planner)": "     predicatesFromPaimon:"
+      },
+      {
+        "Explain String(Nereids Planner)": "          GreaterOrEqual(biz_date, 16801)"
+      },
+      {
+        "Explain String(Nereids Planner)": "          LessThan(biz_date, 17897)"
+      },
+      {
+        "Explain String(Nereids Planner)": "     final projections: biz_date[#7], order_status[#6], price[#8], freight_value[#9]"
+      },
+      {
+        "Explain String(Nereids Planner)": "     final project output tuple id: 1"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "========== STATISTICS =========="
+      },
+      {
+        "Explain String(Nereids Planner)": "planned with unknown column statistics"
+      }
+    ],
+    "dws_trade_amount_1d": [
+      {
+        "Explain String(Nereids Planner)": "PLAN FRAGMENT 0"
+      },
+      {
+        "Explain String(Nereids Planner)": "  OUTPUT EXPRS:"
+      },
+      {
+        "Explain String(Nereids Planner)": "    biz_date[#19]"
+      },
+      {
+        "Explain String(Nereids Planner)": "    item_amount[#20]"
+      },
+      {
+        "Explain String(Nereids Planner)": "    delivered_item_amount[#21]"
+      },
+      {
+        "Explain String(Nereids Planner)": "    freight_amount[#22]"
+      },
+      {
+        "Explain String(Nereids Planner)": "    item_line_count[#23]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  PARTITION: UNPARTITIONED"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  HAS_COLO_PLAN_NODE: false"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  VRESULT SINK"
+      },
+      {
+        "Explain String(Nereids Planner)": "     MYSQL_PROTOCOL"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  3:VMaterializeNode"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  materialize tuple id:3"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  output tuple id:4"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  projectList:[biz_date, item_amount, delivered_item_amount, freight_amount, item_line_count]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  column_descs_lists[[`item_amount` decimalv3(38,2) NULL, `delivered_item_amount` decimalv3(38,2) NULL, `freight_amount` decimalv3(38,2) NULL]]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  locations: [[2, 3, 4]]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  column_idxs_lists: [[1, 2, 3]]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  row_ids: [__DORIS_GLOBAL_ROWID_COL__dws_trade_amount_1d]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  isTopMaterializeNode: true"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  final projections: biz_date[#14], item_amount[#16], delivered_item_amount[#17], freight_amount[#18], item_line_count[#15]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  final project output tuple id: 4"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  "
+      },
+      {
+        "Explain String(Nereids Planner)": "  2:VMERGING-EXCHANGE"
+      },
+      {
+        "Explain String(Nereids Planner)": "     offset: 0"
+      },
+      {
+        "Explain String(Nereids Planner)": "     limit: 1000"
+      },
+      {
+        "Explain String(Nereids Planner)": "     distribute expr lists: "
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "PLAN FRAGMENT 1"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  PARTITION: HASH_PARTITIONED: biz_date[#0]"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  HAS_COLO_PLAN_NODE: false"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  STREAM DATA SINK"
+      },
+      {
+        "Explain String(Nereids Planner)": "    EXCHANGE ID: 02"
+      },
+      {
+        "Explain String(Nereids Planner)": "    UNPARTITIONED"
+      },
+      {
+        "Explain String(Nereids Planner)": "IS_MERGE: true"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "  1:VTOP-N(242)"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  order by: biz_date[#11] ASC"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  algorithm: heap sort"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  local merge sort"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  merge by exchange"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  offset: 0"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  limit: 1000"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  distribute expr lists: biz_date[#8]"
+      },
+      {
+        "Explain String(Nereids Planner)": "  |  "
+      },
+      {
+        "Explain String(Nereids Planner)": "  0:VOlapScanNode(209)"
+      },
+      {
+        "Explain String(Nereids Planner)": "     TABLE: ecommerce_test.dws_trade_amount_1d(dws_trade_amount_1d), PREAGGREGATION: ON"
+      },
+      {
+        "Explain String(Nereids Planner)": "     SORT INFO:"
+      },
+      {
+        "Explain String(Nereids Planner)": "          biz_date[#11]"
+      },
+      {
+        "Explain String(Nereids Planner)": "     SORT LIMIT: 1000"
+      },
+      {
+        "Explain String(Nereids Planner)": "     PREDICATES: (((biz_date[#0] >= '2016-01-01') AND (biz_date[#0] < '2019-01-01')) AND (__DORIS_DELETE_SIGN__[#5] = 0))"
+      },
+      {
+        "Explain String(Nereids Planner)": "     partitions=1/1 (dws_trade_amount_1d)"
+      },
+      {
+        "Explain String(Nereids Planner)": "     tablets=2/2, tabletList=1796042595048,1796042595050"
+      },
+      {
+        "Explain String(Nereids Planner)": "     cardinality=616, avgRowSize=105.83604, numNodes=1"
+      },
+      {
+        "Explain String(Nereids Planner)": "     pushAggOp=NONE"
+      },
+      {
+        "Explain String(Nereids Planner)": "     final projections: biz_date[#0], coalesce(item_line_count[#4], 0), __DORIS_GLOBAL_ROWID_COL__dws_trade_amount_1d[#7]"
+      },
+      {
+        "Explain String(Nereids Planner)": "     final project output tuple id: 1"
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": ""
+      },
+      {
+        "Explain String(Nereids Planner)": "========== STATISTICS =========="
+      },
+      {
+        "Explain String(Nereids Planner)": "planned with unknown column statistics"
+      }
+    ]
+  },
+  "trials": [
+    {
+      "pool_size": 8,
+      "concurrency": 4,
+      "requests": 24,
+      "connections_opened": 3,
+      "response_sha256": "543c5714e51c13335bd8c6cec37b804a079c8a886b7f94947ee8d2c351d9edc3",
+      "result_sha256": "3b75752751bddb0ad7ef85d6c8780ce91c77d2d05d44617931dd673d6de57618",
+      "sources": [
+        "dwd.dwd_trade_order_item"
+      ],
+      "p50_ms": 158.17,
+      "p95_ms": 282.429,
+      "allow_daily_rollup": false
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 4,
+      "requests": 24,
+      "connections_opened": 3,
+      "response_sha256": "0561c56b29085112394fd49edaa541468668ddf63a59b7a66f032920346182c0",
+      "result_sha256": "3b75752751bddb0ad7ef85d6c8780ce91c77d2d05d44617931dd673d6de57618",
+      "sources": [
+        "dws_trade_amount_1d"
+      ],
+      "p50_ms": 94.257,
+      "p95_ms": 116.83,
+      "allow_daily_rollup": true
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 4,
+      "requests": 24,
+      "connections_opened": 3,
+      "response_sha256": "0561c56b29085112394fd49edaa541468668ddf63a59b7a66f032920346182c0",
+      "result_sha256": "3b75752751bddb0ad7ef85d6c8780ce91c77d2d05d44617931dd673d6de57618",
+      "sources": [
+        "dws_trade_amount_1d"
+      ],
+      "p50_ms": 82.695,
+      "p95_ms": 130.886,
+      "allow_daily_rollup": true
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 4,
+      "requests": 24,
+      "connections_opened": 3,
+      "response_sha256": "543c5714e51c13335bd8c6cec37b804a079c8a886b7f94947ee8d2c351d9edc3",
+      "result_sha256": "3b75752751bddb0ad7ef85d6c8780ce91c77d2d05d44617931dd673d6de57618",
+      "sources": [
+        "dwd.dwd_trade_order_item"
+      ],
+      "p50_ms": 228.923,
+      "p95_ms": 363.801,
+      "allow_daily_rollup": false
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 4,
+      "requests": 24,
+      "connections_opened": 3,
+      "response_sha256": "543c5714e51c13335bd8c6cec37b804a079c8a886b7f94947ee8d2c351d9edc3",
+      "result_sha256": "3b75752751bddb0ad7ef85d6c8780ce91c77d2d05d44617931dd673d6de57618",
+      "sources": [
+        "dwd.dwd_trade_order_item"
+      ],
+      "p50_ms": 172.44,
+      "p95_ms": 311.487,
+      "allow_daily_rollup": false
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 4,
+      "requests": 24,
+      "connections_opened": 3,
+      "response_sha256": "0561c56b29085112394fd49edaa541468668ddf63a59b7a66f032920346182c0",
+      "result_sha256": "3b75752751bddb0ad7ef85d6c8780ce91c77d2d05d44617931dd673d6de57618",
+      "sources": [
+        "dws_trade_amount_1d"
+      ],
+      "p50_ms": 99.495,
+      "p95_ms": 126.46,
+      "allow_daily_rollup": true
+    }
+  ]
+}

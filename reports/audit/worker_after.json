@@ -1,0 +1,244 @@
+{
+  "utc": "2026-12-27T11:42:53.349983+00:00",
+  "workers": {
+    "192.168.80.9:46213-e69451": {
+      "slots": 40,
+      "free": 22,
+      "process_bytes": 4294967296,
+      "heap_bytes": 1664299798
+    },
+    "192.168.80.11:36121-8d6cb0": {
+      "slots": 8,
+      "free": 8,
+      "process_bytes": 2415919104,
+      "heap_bytes": 818728126
+    }
+  },
+  "streams": {
+    "cdc_reviews": {
+      "id": "c61dbeac4e88521e14dedbe5d3de4de0",
+      "state": "RUNNING",
+      "checkpoint": 494,
+      "external": true,
+      "restores": 1,
+      "restored_id": 493,
+      "completed": 494,
+      "failed": 0
+    },
+    "dws_customer_lifetime": {
+      "id": "35a9abe7a51593cad2e2c207f1c5e032",
+      "state": "RUNNING",
+      "checkpoint": 4485,
+      "external": true,
+      "restores": 2,
+      "restored_id": 3974,
+      "completed": 510,
+      "failed": 1
+    },
+    "dws_trade_region_1d": {
+      "id": "c20320922b33fc0f942e52bc3d6dd5d6",
+      "state": "RUNNING",
+      "checkpoint": 4475,
+      "external": true,
+      "restores": 1,
+      "restored_id": 3965,
+      "completed": 510,
+      "failed": 0
+    },
+    "dwd_trade_logistics": {
+      "id": "d707c2e43ba362d344242981352e2ed1",
+      "state": "RUNNING",
+      "checkpoint": 4501,
+      "external": true,
+      "restores": 1,
+      "restored_id": 3990,
+      "completed": 511,
+      "failed": 0
+    },
+    "sync_dws_logistics_region_1d": {
+      "id": "459f9a6eb5ffdf03488dc506d2ad4f8b",
+      "state": "RUNNING",
+      "checkpoint": 4395,
+      "external": true,
+      "restores": 1,
+      "restored_id": 3906,
+      "completed": 489,
+      "failed": 0
+    },
+    "dws_logistics_region_1d": {
+      "id": "0ee3bdfb31c1ec72064f0dd41adbd1a2",
+      "state": "RUNNING",
+      "checkpoint": 4437,
+      "external": true,
+      "restores": 2,
+      "restored_id": 4436,
+      "completed": 492,
+      "failed": 0
+    },
+    "cdc_order_payments": {
+      "id": "1b436958c80b1cc78d134e9bec909351",
+      "state": "RUNNING",
+      "checkpoint": 495,
+      "external": true,
+      "restores": 1,
+      "restored_id": 494,
+      "completed": 495,
+      "failed": 0
+    },
+    "cdc_geolocation": {
+      "id": "1eb21eace70e67ab1263dfe6746da4b7",
+      "state": "RUNNING",
+      "checkpoint": 495,
+      "external": true,
+      "restores": 1,
+      "restored_id": 494,
+      "completed": 495,
+      "failed": 0
+    },
+    "dws_customer_trade_1d": {
+      "id": "7070c66b6f94423e96db7b6f114b78bd",
+      "state": "RUNNING",
+      "checkpoint": 4486,
+      "external": true,
+      "restores": 2,
+      "restored_id": 3976,
+      "completed": 510,
+      "failed": 0
+    },
+    "dwd_trade_payment": {
+      "id": "cf94c38acdd71c750c09dcdc23a70b75",
+      "state": "RUNNING",
+      "checkpoint": 4460,
+      "external": true,
+      "restores": 2,
+      "restored_id": 4459,
+      "completed": 493,
+      "failed": 0
+    },
+    "sync_dws_review_order_1d": {
+      "id": "e8d67fd45e90ee96702175c1630b7e5d",
+      "state": "RUNNING",
+      "checkpoint": 4396,
+      "external": true,
+      "restores": 1,
+      "restored_id": 3908,
+      "completed": 488,
+      "failed": 0
+    },
+    "sync_dws_customer_trade_1d": {
+      "id": "ce6d839ab968fd35a6be173d15185f3a",
+      "state": "RUNNING",
+      "checkpoint": 4426,
+      "external": true,
+      "restores": 2,
+      "restored_id": 4425,
+      "completed": 492,
+      "failed": 0
+    },
+    "sync_dws_customer_lifetime": {
+      "id": "52b81d3fee53e7665a8ebe45b2519d9d",
+      "state": "RUNNING",
+      "checkpoint": 4420,
+      "external": true,
+      "restores": 2,
+      "restored_id": 4419,
+      "completed": 492,
+      "failed": 0
+    },
+    "sync_dws_trade_region_1d": {
+      "id": "84d50965a01f6c958ae88c3a9888e4c0",
+      "state": "RUNNING",
+      "checkpoint": 4409,
+      "external": true,
+      "restores": 1,
+      "restored_id": 3917,
+      "completed": 492,
+      "failed": 0
+    },
+    "dws_payment_type_1d": {
+      "id": "68c3fd806f0e347cc5fc333a6bb368cb",
+      "state": "RUNNING",
+      "checkpoint": 4430,
+      "external": true,
+      "restores": 1,
+      "restored_id": 3939,
+      "completed": 491,
+      "failed": 0
+    },
+    "dws_review_order_1d": {
+      "id": "21de0441d521e91346173de131567856",
+      "state": "RUNNING",
+      "checkpoint": 4443,
+      "external": true,
+      "restores": 1,
+      "restored_id": 3953,
+      "completed": 490,
+      "failed": 0
+    },
+    "sync_dws_payment_type_1d": {
+      "id": "0cda042895e03b5994564cf7da97e383",
+      "state": "RUNNING",
+      "checkpoint": 4382,
+      "external": true,
+      "restores": 1,
+      "restored_id": 3893,
+      "completed": 489,
+      "failed": 0
+    },
+    "dwd_order_review": {
+      "id": "88642da388ff13d6988815e1c9aeb122",
+      "state": "RUNNING",
+      "checkpoint": 4464,
+      "external": true,
+      "restores": 2,
+      "restored_id": 4463,
+      "completed": 493,
+      "failed": 0
+    }
+  },
+  "missing": [],
+  "issues": [],
+  "restored": [
+    "cdc_reviews",
+    "dws_logistics_region_1d",
+    "cdc_order_payments",
+    "cdc_geolocation",
+    "dwd_trade_payment",
+    "sync_dws_customer_trade_1d",
+    "sync_dws_customer_lifetime",
+    "dwd_order_review"
+  ],
+  "extensions": {
+    "actual": {
+      "payments": 103886,
+      "payment_centavos": "1600887212.00",
+      "customers": 93358,
+      "lifetime_orders": 96478,
+      "logistics_total_seconds": 77773790568,
+      "logistics_samples": 96446,
+      "on_time_samples": 96470,
+      "on_time_orders": 89936,
+      "review_count": 99224,
+      "review_score_sum": 405471,
+      "review_bad_count": 14575,
+      "geography_ods": 1000163,
+      "region_orders": 99441,
+      "region_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  },
+  "doris": {
+    "actual": {
+      "orders_view": 99441,
+      "delivered_view": 96478,
+      "canceled_view": 625,
+      "item_centavos_view": "1359164370.00",
+      "freight_centavos_view": "225190954.00",
+      "delivered_item_centavos_view": "1322149811.00",
+      "external_orders": 99441,
+      "external_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  },
+  "passed": true
+}

@@ -35,7 +35,8 @@ services:
       - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
       - namenode:/var/lib/hadoop/name
     healthcheck:
-      test: ["CMD", "hdfs", "dfsadmin", "-safemode", "get"]
+      # The RPC also succeeds in read-only safe mode. Gate writers on the actual response.
+      test: ["CMD", "/bin/bash", "-o", "pipefail", "-c", "hdfs dfsadmin -safemode get | grep -F 'Safe mode is OFF'"]
       interval: 5s
       timeout: 8s
       retries: 30
@@ -50,13 +51,14 @@ services:
       - datanode:/var/lib/hadoop/data
     depends_on:
       namenode:
-        condition: service_healthy
+        # Block reports from this DataNode are required to leave safe mode.
+        condition: service_started
   hdfs-init:
     <<: *hdfs
     entrypoint: ["/bin/bash", "-ec"]
     command:
       - >
-        hdfs dfsadmin -safemode wait;
+        hdfs dfsadmin -safemode get | grep -F 'Safe mode is OFF';
         hdfs dfs -mkdir -p /warehouse/paimon/test /warehouse/paimon/prod /flink/checkpoints/test /flink/checkpoints/prod /flink/savepoints/test /flink/savepoints/prod /backfill/staging;
         hdfs dfs -chown -R flink /warehouse /flink /backfill;
         hdfs dfs -chmod -R 755 /warehouse /flink /backfill
@@ -64,6 +66,8 @@ services:
       - ./hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
     depends_on:
+      namenode:
+        condition: service_healthy
       datanode:
         condition: service_started
   hive-metastore:
@@ -112,7 +116,22 @@ services:
       - "127.0.0.1:${FLINK_REST_PORT:-18081}:8081"
   taskmanager:
     <<: *flink
+    restart: "on-failure:3"
     command: ["bash", "-ec", "ln -sf /opt/flink/usrlib/*.jar /opt/flink/lib/; exec /docker-entrypoint.sh taskmanager"]
+    depends_on:
+      jobmanager:
+        condition: service_started
+  taskmanager-extra:
+    <<: *flink
+    profiles: ["capacity"]
+    restart: "on-failure:3"
+    command:
+      - bash
+      - -ec
+      - |
+        ln -sf /opt/flink/usrlib/*.jar /opt/flink/lib/
+        export FLINK_PROPERTIES="$$(printf '%s\n' "$$FLINK_PROPERTIES" | sed -e 's/^taskmanager.numberOfTaskSlots:.*/taskmanager.numberOfTaskSlots: ${EXTRA_TM_SLOTS:-20}/' -e 's/^taskmanager.memory.process.size:.*/taskmanager.memory.process.size: ${EXTRA_TM_MEMORY:-3072m}/')"
+        exec /docker-entrypoint.sh taskmanager
     depends_on:
       jobmanager:
         condition: service_started

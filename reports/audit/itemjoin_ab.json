@@ -1,0 +1,661 @@
+{
+  "run_id": "itemjoin_ab",
+  "input_prefix": "rebuild_000983d8a6_",
+  "input_snapshots": {
+    "ods.ods_trade_order_item": 3,
+    "dwd.dwd_trade_order": 12,
+    "dim.dim_product": 4,
+    "dim.dim_seller": 4
+  },
+  "variants": {
+    "baseline": {
+      "job_id": "4eb1f746046ad40b2f987f290a23629d",
+      "stream_plan": [
+        [
+          "== Abstract Syntax Tree ==\nLogicalSink(table=[lakehouse_test.staging.itemjoin_ab_baseline], fields=[order_id, order_item_id, EXPR$2, EXPR$3, EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n+- LogicalProject(order_id=[$0], order_item_id=[$1], EXPR$2=[COALESCE($2, _UTF-16LE'UNKNOWN')], EXPR$3=[COALESCE($3, _UTF-16LE'UNKNOWN')], EXPR$4=[COALESCE($19, _UTF-16LE'UNKNOWN')], customer_state=[$10], order_status=[$11], biz_date=[$12], price=[$5], freight_value=[$6])\n   +- LogicalFilter(condition=[NOT(OR(IS NULL($5), <($5, 0), IS NULL($6), <($6, 0)))])\n      +- LogicalJoin(condition=[=($3, $22)], joinType=[left])\n         :- LogicalJoin(condition=[=($2, $18)], joinType=[left])\n         :  :- LogicalJoin(condition=[=($0, $7)], joinType=[inner])\n         :  :  :- LogicalTableScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_ods_trade_order_item]], hints=[[[OPTIONS inheritPath:[] options:{scan.snapshot-id=3, scan.mode=from-snapshot-full}]]])\n         :  :  +- LogicalTableScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dwd_trade_order]], hints=[[[OPTIONS inheritPath:[] options:{scan.snapshot-id=12, scan.mode=from-snapshot-full}]]])\n         :  +- LogicalTableScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_product]], hints=[[[OPTIONS inheritPath:[] options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n         +- LogicalTableScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_seller]], hints=[[[OPTIONS inheritPath:[] options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n\n== Optimized Physical Plan ==\nSink(table=[lakehouse_test.staging.itemjoin_ab_baseline], fields=[order_id, order_item_id, EXPR$2, EXPR$3, EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n+- Calc(select=[order_id, order_item_id, COALESCE(product_id, _UTF-16LE'UNKNOWN') AS EXPR$2, COALESCE(seller_id, _UTF-16LE'UNKNOWN') AS EXPR$3, COALESCE(category_code, _UTF-16LE'UNKNOWN') AS EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n   +- Join(joinType=[LeftOuterJoin], where=[=(seller_id, seller_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date, category_code, seller_id0], leftInputSpec=[NoUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :- Exchange(distribution=[hash[seller_id]])\n      :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date, category_code])\n      :     +- Join(joinType=[LeftOuterJoin], where=[=(product_id, product_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date, product_id0, category_code], leftInputSpec=[HasUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :        :- Exchange(distribution=[hash[product_id]])\n      :        :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date])\n      :        :     +- Join(joinType=[InnerJoin], where=[=(order_id, order_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, order_id0, customer_state, order_status, biz_date], leftInputSpec=[HasUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :        :        :- Exchange(distribution=[hash[order_id]])\n      :        :        :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value], where=[AND(>=(price, 0), >=(freight_value, 0))])\n      :        :        :     +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_ods_trade_order_item, filter=[and(>=(price, 0), >=(freight_value, 0))], project=[order_id, order_item_id, product_id, seller_id, price, freight_value]]], fields=[order_id, order_item_id, product_id, seller_id, price, freight_value], hints=[[[OPTIONS options:{scan.snapshot-id=3, scan.mode=from-snapshot-full}]]])\n      :        :        +- Exchange(distribution=[hash[order_id]])\n      :        :           +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dwd_trade_order, project=[order_id, customer_state, order_status, biz_date]]], fields=[order_id, customer_state, order_status, biz_date], hints=[[[OPTIONS options:{scan.snapshot-id=12, scan.mode=from-snapshot-full}]]])\n      :        +- Exchange(distribution=[hash[product_id]])\n      :           +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_product, project=[product_id, category_code]]], fields=[product_id, category_code], hints=[[[OPTIONS options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n      +- Exchange(distribution=[hash[seller_id]])\n         +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_seller, project=[seller_id]]], fields=[seller_id], hints=[[[OPTIONS options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n\n== Optimized Execution Plan ==\nSink(table=[lakehouse_test.staging.itemjoin_ab_baseline], fields=[order_id, order_item_id, EXPR$2, EXPR$3, EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n+- Calc(select=[order_id, order_item_id, COALESCE(product_id, 'UNKNOWN') AS EXPR$2, COALESCE(seller_id, 'UNKNOWN') AS EXPR$3, COALESCE(category_code, 'UNKNOWN') AS EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n   +- Join(joinType=[LeftOuterJoin], where=[(seller_id = seller_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date, category_code, seller_id0], leftInputSpec=[NoUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :- Exchange(distribution=[hash[seller_id]])\n      :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date, category_code])\n      :     +- Join(joinType=[LeftOuterJoin], where=[(product_id = product_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date, product_id0, category_code], leftInputSpec=[HasUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :        :- Exchange(distribution=[hash[product_id]])\n      :        :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date])\n      :        :     +- Join(joinType=[InnerJoin], where=[(order_id = order_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, order_id0, customer_state, order_status, biz_date], leftInputSpec=[HasUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :        :        :- Exchange(distribution=[hash[order_id]])\n      :        :        :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value], where=[((price >= 0) AND (freight_value >= 0))])\n      :        :        :     +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_ods_trade_order_item, filter=[and(>=(price, 0), >=(freight_value, 0))], project=[order_id, order_item_id, product_id, seller_id, price, freight_value]]], fields=[order_id, order_item_id, product_id, seller_id, price, freight_value], hints=[[[OPTIONS options:{scan.snapshot-id=3, scan.mode=from-snapshot-full}]]])\n      :        :        +- Exchange(distribution=[hash[order_id]])\n      :        :           +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dwd_trade_order, project=[order_id, customer_state, order_status, biz_date]]], fields=[order_id, customer_state, order_status, biz_date], hints=[[[OPTIONS options:{scan.snapshot-id=12, scan.mode=from-snapshot-full}]]])\n      :        +- Exchange(distribution=[hash[product_id]])\n      :           +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_product, project=[product_id, category_code]]], fields=[product_id, category_code], hints=[[[OPTIONS options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n      +- Exchange(distribution=[hash[seller_id]])\n         +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_seller, project=[seller_id]]], fields=[seller_id], hints=[[[OPTIONS options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n"
+        ]
+      ],
+      "result": {
+        "rows": 112650,
+        "sha256": "68025d78cc6e0ccfb45a579eef29221070294235e30ca03cddb4a9e5494bf6c1"
+      },
+      "observed_seconds": 62.641,
+      "checkpoint": {
+        "className": "completed",
+        "id": 2,
+        "status": "COMPLETED",
+        "is_savepoint": false,
+        "savepointFormat": null,
+        "trigger_timestamp": 1797408977580,
+        "latest_ack_timestamp": 1797408980811,
+        "checkpointed_size": 46666608,
+        "state_size": 46666608,
+        "end_to_end_duration": 3231,
+        "alignment_buffered": 0,
+        "processed_data": 4983,
+        "persisted_data": 0,
+        "num_subtasks": 17,
+        "num_acknowledged_subtasks": 17,
+        "checkpoint_type": "CHECKPOINT",
+        "tasks": {},
+        "external_path": "hdfs://namenode:8020/backfill/itemjoin_ab/baseline/checkpoints/4eb1f746046ad40b2f987f290a23629d/chk-2",
+        "discarded": false
+      },
+      "checkpoint_counts": {
+        "restored": 0,
+        "total": 2,
+        "in_progress": 0,
+        "completed": 2,
+        "failed": 0
+      },
+      "checkpoint_interval_ms": 30000,
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "name": "Source: rebuild_000983d8a6_ods_trade_order_item[48] -> Calc[49]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797408923907,
+          "end-time": -1,
+          "duration": 60709,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 18077696,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 112650,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 88883,
+            "accumulated-idle-time": 2445,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "feca28aff5a3958840bee985ee7de4d3",
+          "name": "Source: rebuild_000983d8a6_dwd_trade_order[51]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797408924041,
+          "end-time": -1,
+          "duration": 60575,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 10344400,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 99441,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 96561,
+            "accumulated-idle-time": 26642,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "605b35e407e90cda15ad084365733fdd",
+          "name": "Source: rebuild_000983d8a6_dim_product[56]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797408924101,
+          "end-time": -1,
+          "duration": 60515,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 2992631,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 32951,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 28405,
+            "accumulated-idle-time": 63218,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "3ba1d27b7fde4848a86e865c6c402dfa",
+          "name": "Source: rebuild_000983d8a6_dim_seller[61]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797408924343,
+          "end-time": -1,
+          "duration": 60273,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 201175,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 3095,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 91842,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "0d16729c106872a5c7aa471575968e72",
+          "name": "Join[53] -> Calc[54]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797408924355,
+          "end-time": -1,
+          "duration": 60261,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 28451717,
+            "read-bytes-complete": true,
+            "write-bytes": 22414184,
+            "write-bytes-complete": true,
+            "read-records": 211378,
+            "read-records-complete": true,
+            "write-records": 111936,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 41846,
+            "accumulated-idle-time": 1270,
+            "accumulated-busy-time": 44836.0
+          }
+        },
+        {
+          "id": "00d57afe57841458c9859a7e5d286c78",
+          "name": "Join[58] -> Calc[59]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797408924418,
+          "end-time": -1,
+          "duration": 60198,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 25109836,
+            "read-bytes-complete": true,
+            "write-bytes": 27102212,
+            "write-bytes-complete": true,
+            "read-records": 142980,
+            "read-records-complete": true,
+            "write-records": 120589,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 32533,
+            "accumulated-idle-time": 1838,
+            "accumulated-busy-time": 53630.0
+          }
+        },
+        {
+          "id": "ae428df9a9f3748f32e5d1b34ba9b8fd",
+          "name": "Join[63] -> Calc[64] -> ConstraintEnforcer[65] -> Map",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797408924420,
+          "end-time": -1,
+          "duration": 60196,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 26888966,
+            "read-bytes-complete": true,
+            "write-bytes": 27226194,
+            "write-bytes-complete": true,
+            "read-records": 121442,
+            "read-records-complete": true,
+            "write-records": 121178,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 3848,
+            "accumulated-idle-time": 7836,
+            "accumulated-busy-time": 74930.0
+          }
+        },
+        {
+          "id": "932e0a540fb0d707ad387ab16550a16f",
+          "name": "Writer : itemjoin_ab_baseline",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797408924421,
+          "end-time": -1,
+          "duration": 60195,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 27240929,
+            "read-bytes-complete": true,
+            "write-bytes": 7942,
+            "write-bytes-complete": true,
+            "read-records": 121121,
+            "read-records-complete": true,
+            "write-records": 2,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 80160,
+            "accumulated-busy-time": 6776.0
+          }
+        },
+        {
+          "id": "89d2e8c93ac24711d44405888f6c3f0c",
+          "name": "Global Committer : itemjoin_ab_baseline -> end: Writer",
+          "maxParallelism": 1,
+          "parallelism": 1,
+          "status": "RUNNING",
+          "start-time": 1797408924459,
+          "end-time": -1,
+          "duration": 60157,
+          "tasks": {
+            "RUNNING": 1,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 8026,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 2,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 36698,
+            "accumulated-busy-time": 7372.0
+          }
+        }
+      ]
+    },
+    "optimized": {
+      "job_id": "eae514c621b15db505fdf9c0b3e33dd8",
+      "stream_plan": [
+        [
+          "== Abstract Syntax Tree ==\nLogicalSink(table=[lakehouse_test.staging.itemjoin_ab_optimized], fields=[order_id, order_item_id, EXPR$2, EXPR$3, EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n+- LogicalProject(order_id=[$0], order_item_id=[$1], EXPR$2=[COALESCE($2, _UTF-16LE'UNKNOWN')], EXPR$3=[COALESCE($3, _UTF-16LE'UNKNOWN')], EXPR$4=[COALESCE($19, _UTF-16LE'UNKNOWN')], customer_state=[$10], order_status=[$11], biz_date=[$12], price=[$5], freight_value=[$6])\n   +- LogicalFilter(condition=[NOT(OR(IS NULL($5), <($5, 0), IS NULL($6), <($6, 0)))])\n      +- LogicalJoin(condition=[=($2, $18)], joinType=[left])\n         :- LogicalJoin(condition=[=($0, $7)], joinType=[inner])\n         :  :- LogicalTableScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_ods_trade_order_item]], hints=[[[OPTIONS inheritPath:[] options:{scan.snapshot-id=3, scan.mode=from-snapshot-full}]]])\n         :  +- LogicalTableScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dwd_trade_order]], hints=[[[OPTIONS inheritPath:[] options:{scan.snapshot-id=12, scan.mode=from-snapshot-full}]]])\n         +- LogicalTableScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_product]], hints=[[[OPTIONS inheritPath:[] options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n\n== Optimized Physical Plan ==\nSink(table=[lakehouse_test.staging.itemjoin_ab_optimized], fields=[order_id, order_item_id, EXPR$2, EXPR$3, EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n+- Calc(select=[order_id, order_item_id, COALESCE(product_id, _UTF-16LE'UNKNOWN') AS EXPR$2, COALESCE(seller_id, _UTF-16LE'UNKNOWN') AS EXPR$3, COALESCE(category_code, _UTF-16LE'UNKNOWN') AS EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n   +- Join(joinType=[LeftOuterJoin], where=[=(product_id, product_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date, product_id0, category_code], leftInputSpec=[HasUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :- Exchange(distribution=[hash[product_id]])\n      :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date])\n      :     +- Join(joinType=[InnerJoin], where=[=(order_id, order_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, order_id0, customer_state, order_status, biz_date], leftInputSpec=[HasUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :        :- Exchange(distribution=[hash[order_id]])\n      :        :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value], where=[AND(>=(price, 0), >=(freight_value, 0))])\n      :        :     +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_ods_trade_order_item, filter=[and(>=(price, 0), >=(freight_value, 0))], project=[order_id, order_item_id, product_id, seller_id, price, freight_value]]], fields=[order_id, order_item_id, product_id, seller_id, price, freight_value], hints=[[[OPTIONS options:{scan.snapshot-id=3, scan.mode=from-snapshot-full}]]])\n      :        +- Exchange(distribution=[hash[order_id]])\n      :           +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dwd_trade_order, project=[order_id, customer_state, order_status, biz_date]]], fields=[order_id, customer_state, order_status, biz_date], hints=[[[OPTIONS options:{scan.snapshot-id=12, scan.mode=from-snapshot-full}]]])\n      +- Exchange(distribution=[hash[product_id]])\n         +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_product, project=[product_id, category_code]]], fields=[product_id, category_code], hints=[[[OPTIONS options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n\n== Optimized Execution Plan ==\nSink(table=[lakehouse_test.staging.itemjoin_ab_optimized], fields=[order_id, order_item_id, EXPR$2, EXPR$3, EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n+- Calc(select=[order_id, order_item_id, COALESCE(product_id, 'UNKNOWN') AS EXPR$2, COALESCE(seller_id, 'UNKNOWN') AS EXPR$3, COALESCE(category_code, 'UNKNOWN') AS EXPR$4, customer_state, order_status, biz_date, price, freight_value])\n   +- Join(joinType=[LeftOuterJoin], where=[(product_id = product_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date, product_id0, category_code], leftInputSpec=[HasUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :- Exchange(distribution=[hash[product_id]])\n      :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value, customer_state, order_status, biz_date])\n      :     +- Join(joinType=[InnerJoin], where=[(order_id = order_id0)], select=[order_id, order_item_id, product_id, seller_id, price, freight_value, order_id0, customer_state, order_status, biz_date], leftInputSpec=[HasUniqueKey], rightInputSpec=[JoinKeyContainsUniqueKey])\n      :        :- Exchange(distribution=[hash[order_id]])\n      :        :  +- Calc(select=[order_id, order_item_id, product_id, seller_id, price, freight_value], where=[((price >= 0) AND (freight_value >= 0))])\n      :        :     +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_ods_trade_order_item, filter=[and(>=(price, 0), >=(freight_value, 0))], project=[order_id, order_item_id, product_id, seller_id, price, freight_value]]], fields=[order_id, order_item_id, product_id, seller_id, price, freight_value], hints=[[[OPTIONS options:{scan.snapshot-id=3, scan.mode=from-snapshot-full}]]])\n      :        +- Exchange(distribution=[hash[order_id]])\n      :           +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dwd_trade_order, project=[order_id, customer_state, order_status, biz_date]]], fields=[order_id, customer_state, order_status, biz_date], hints=[[[OPTIONS options:{scan.snapshot-id=12, scan.mode=from-snapshot-full}]]])\n      +- Exchange(distribution=[hash[product_id]])\n         +- TableSourceScan(table=[[lakehouse_test, staging, rebuild_000983d8a6_dim_product, project=[product_id, category_code]]], fields=[product_id, category_code], hints=[[[OPTIONS options:{scan.snapshot-id=4, scan.mode=from-snapshot-full}]]])\n"
+        ]
+      ],
+      "result": {
+        "rows": 112650,
+        "sha256": "68025d78cc6e0ccfb45a579eef29221070294235e30ca03cddb4a9e5494bf6c1"
+      },
+      "observed_seconds": 16.937,
+      "checkpoint": {
+        "className": "completed",
+        "id": 1,
+        "status": "COMPLETED",
+        "is_savepoint": false,
+        "savepointFormat": null,
+        "trigger_timestamp": 1797409032399,
+        "latest_ack_timestamp": 1797409034135,
+        "checkpointed_size": 34597963,
+        "state_size": 34597963,
+        "end_to_end_duration": 1736,
+        "alignment_buffered": 0,
+        "processed_data": 4003,
+        "persisted_data": 0,
+        "num_subtasks": 13,
+        "num_acknowledged_subtasks": 13,
+        "checkpoint_type": "CHECKPOINT",
+        "tasks": {},
+        "external_path": "hdfs://namenode:8020/backfill/itemjoin_ab/optimized/checkpoints/eae514c621b15db505fdf9c0b3e33dd8/chk-1",
+        "discarded": false
+      },
+      "checkpoint_counts": {
+        "restored": 0,
+        "total": 1,
+        "in_progress": 0,
+        "completed": 1,
+        "failed": 0
+      },
+      "checkpoint_interval_ms": 30000,
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "name": "Source: rebuild_000983d8a6_ods_trade_order_item[117] -> Calc[118]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797409020225,
+          "end-time": -1,
+          "duration": 16565,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 18136650,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 112650,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 2377,
+            "accumulated-idle-time": 22089,
+            "accumulated-busy-time": 526.0
+          }
+        },
+        {
+          "id": "feca28aff5a3958840bee985ee7de4d3",
+          "name": "Source: rebuild_000983d8a6_dwd_trade_order[120]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797409020227,
+          "end-time": -1,
+          "duration": 16563,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 10415985,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 99441,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 1734,
+            "accumulated-idle-time": 22942,
+            "accumulated-busy-time": 329.0
+          }
+        },
+        {
+          "id": "605b35e407e90cda15ad084365733fdd",
+          "name": "Source: rebuild_000983d8a6_dim_product[125]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797409020228,
+          "end-time": -1,
+          "duration": 16562,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 2992631,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 32951,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 182,
+            "accumulated-idle-time": 24624,
+            "accumulated-busy-time": 210.0
+          }
+        },
+        {
+          "id": "7d712d6dc8052fdb4c87a1c5ef9c2772",
+          "name": "Join[122] -> Calc[123]",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797409020229,
+          "end-time": -1,
+          "duration": 16561,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 28552971,
+            "read-bytes-complete": true,
+            "write-bytes": 22616458,
+            "write-bytes-complete": true,
+            "read-records": 212091,
+            "read-records-complete": true,
+            "write-records": 112650,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 648,
+            "accumulated-idle-time": 22254,
+            "accumulated-busy-time": 1963.0
+          }
+        },
+        {
+          "id": "c337693b6b89f73d2ca95f85c008eb36",
+          "name": "Join[127] -> Calc[128] -> ConstraintEnforcer[129] -> Map",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797409020229,
+          "end-time": -1,
+          "duration": 16561,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 25609425,
+            "read-bytes-complete": true,
+            "write-bytes": 26330644,
+            "write-bytes-complete": true,
+            "read-records": 145601,
+            "read-records-complete": true,
+            "write-records": 116460,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 22575,
+            "accumulated-busy-time": 2284.0
+          }
+        },
+        {
+          "id": "65e721d9e27b72076348488e5e589a92",
+          "name": "Writer : itemjoin_ab_optimized",
+          "maxParallelism": 128,
+          "parallelism": 2,
+          "status": "RUNNING",
+          "start-time": 1797409020230,
+          "end-time": -1,
+          "duration": 16560,
+          "tasks": {
+            "RUNNING": 2,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 26330812,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 116460,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 24934,
+            "accumulated-busy-time": 54.0
+          }
+        },
+        {
+          "id": "62a4090e637cf73f59e275d579d89795",
+          "name": "Global Committer : itemjoin_ab_optimized -> end: Writer",
+          "maxParallelism": 1,
+          "parallelism": 1,
+          "status": "RUNNING",
+          "start-time": 1797409020232,
+          "end-time": -1,
+          "duration": 16558,
+          "tasks": {
+            "RUNNING": 1,
+            "FINISHED": 0,
+            "CANCELING": 0,
+            "RECONCILING": 0,
+            "INITIALIZING": 0,
+            "CREATED": 0,
+            "DEPLOYING": 0,
+            "CANCELED": 0,
+            "FAILED": 0,
+            "SCHEDULED": 0
+          },
+          "metrics": {
+            "read-bytes": 8,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 12625,
+            "accumulated-busy-time": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "seller_rows": 3095
+}

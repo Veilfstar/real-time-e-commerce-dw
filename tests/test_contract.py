@@ -18,6 +18,62 @@ from scheduler import workflows
 
 
 class ContractsTest(unittest.TestCase):
+    def test_item_rollup_is_opt_in_and_requires_compatible_dimensions(self):
+        start, end = date(2018, 7, 1), date(2018, 8, 1)
+        settings = {"database": "ecommerce_test", "external_catalog": "paimon_test"}
+        metrics = ["item_amount", "item_line_count"]
+        detail, params, sources = semantic.compile_query(metrics, ["biz_date"], start, end, **settings)
+        self.assertIn("FROM paimon_test.dwd.dwd_trade_order_item", detail)
+        self.assertEqual(sources, ["dwd.dwd_trade_order_item"])
+
+        rollup, rollup_params, sources = semantic.compile_query(metrics, ["biz_date"], start, end,
+                                                                allow_daily_rollup=True, **settings)
+        self.assertIn("FROM ecommerce_test.dws_trade_amount_1d", rollup)
+        self.assertIn("COALESCE(SUM(item_line_count),0)", rollup)
+        self.assertEqual(rollup_params, params)
+        self.assertEqual(sources, ["dws_trade_amount_1d"])
+
+        by_seller, _, sources = semantic.compile_query(metrics, ["seller_id"], start, end,
+                                                     allow_daily_rollup=True, **settings)
+        self.assertIn("FROM paimon_test.dwd.dwd_trade_order_item", by_seller)
+        self.assertEqual(sources, ["dwd.dwd_trade_order_item"])
+
+    def test_metric_connections_are_reused_and_failed_connections_are_discarded(self):
+        first, replacement = Mock(), Mock()
+        pool = semantic.QueryConnectionPool(1, acquire_timeout=0)
+        with patch.object(semantic, "connect", side_effect=[first, replacement]) as connect:
+            with pool.connection() as lease:
+                self.assertIs(lease, first)
+                with self.assertRaises(TimeoutError):
+                    with pool.connection():
+                        self.fail("A saturated pool must not hand out a second connection")
+
+            with self.assertRaises(OSError):
+                with pool.connection() as lease:
+                    self.assertIs(lease, first)
+                    raise OSError("session lost")
+            first.close.assert_called_once()
+
+            with pool.connection() as lease:
+                self.assertIs(lease, replacement)
+            self.assertEqual(connect.call_count, 2)
+            pool.close()
+            replacement.close.assert_called_once()
+
+    @patch.dict(os.environ, {"CHECKPOINT_URI": "hdfs://namenode:8020/flink/checkpoints/test"})
+    def test_streaming_checkpoint_interval_configuration(self):
+        os.environ.pop("FLINK_CHECKPOINT_INTERVAL_SECONDS", None)
+        self.assertIn("SET 'execution.checkpointing.interval' = '30 s'", warehouse.streaming())
+
+        os.environ["FLINK_CHECKPOINT_INTERVAL_SECONDS"] = "15"
+        self.assertIn("SET 'execution.checkpointing.interval' = '15 s'", warehouse.streaming())
+        self.assertIn("SET 'execution.checkpointing.min-pause' = '10 s'", warehouse.streaming())
+
+        for invalid in ("14", "121", "15 ms"):
+            os.environ["FLINK_CHECKPOINT_INTERVAL_SECONDS"] = invalid
+            with self.assertRaisesRegex(ValueError, "FLINK_CHECKPOINT_INTERVAL_SECONDS"):
+                warehouse.streaming()
+
     def test_snapshot_preflight_rejects_out_of_range_ids_without_pushing_a_filter(self):
         flink = Mock()
         flink.sql.side_effect = [{"rows": []}, {"rows": [[1], [4]]}]

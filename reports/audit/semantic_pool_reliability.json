@@ -1,0 +1,172 @@
+{
+  "query": {
+    "metrics": [
+      "delivered_avg_order_amount"
+    ],
+    "dimensions": [
+      "biz_date"
+    ],
+    "time_range": {
+      "start": "2018-07-01",
+      "end_exclusive": "2018-08-01"
+    }
+  },
+  "trials": [
+    {
+      "pool_size": 0,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 46.029,
+      "p95_ms": 75.018
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 0,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 21.49,
+      "p95_ms": 39.514
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 0,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 13.931,
+      "p95_ms": 27.576
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 35.757,
+      "p95_ms": 54.099
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 22.567,
+      "p95_ms": 44.629
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 1,
+      "requests": 48,
+      "connections_opened": 0,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 9.489,
+      "p95_ms": 33.061
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 34.175,
+      "p95_ms": 44.107
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 7,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 24.068,
+      "p95_ms": 37.561
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 7,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 24.77,
+      "p95_ms": 40.916
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 35.772,
+      "p95_ms": 58.717
+    },
+    {
+      "pool_size": 0,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 48,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 44.33,
+      "p95_ms": 67.285
+    },
+    {
+      "pool_size": 8,
+      "concurrency": 8,
+      "requests": 48,
+      "connections_opened": 7,
+      "response_sha256": "07590fb7754e1aae4293dd33eb46dc3683257ff3c2016e9c9f8b13c29efcde7b",
+      "result_sha256": "f0e771a2ce1d933ff5f4cced841e451bacd3ffa5e426762190d5d2891b669e20",
+      "sources": [
+        "ads_trade_daily_report"
+      ],
+      "p50_ms": 29.831,
+      "p95_ms": 53.225
+    }
+  ]
+}

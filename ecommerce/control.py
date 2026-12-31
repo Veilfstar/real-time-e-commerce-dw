@@ -57,7 +57,13 @@ def lock(cursor, key):
         raise RuntimeError("Job control lock busy")
     try:
         yield
-    finally:
+    except BaseException as cause:
+        try:
+            cursor.execute("SELECT RELEASE_LOCK(%s)", (lock_id,))
+        except Exception as error:
+            cause.add_note(f"Lock cleanup also failed: {type(error).__name__}")
+        raise
+    else:
         cursor.execute("SELECT RELEASE_LOCK(%s)", (lock_id,))
 
 
@@ -87,11 +93,8 @@ def refresh(cursor, flink, instance):
     return {**instance, "flink_job_id": job_id, "status": details["state"]}
 
 
-def archived_state_path(flink, instance, checkpoint, prior_savepoint=False):
+def require_archived_writer(flink, instance):
     job_id = instance["flink_job_id"]
-    root = os.environ["CHECKPOINT_URI"].rstrip("/")
-    if not job_id or (not prior_savepoint and not re.fullmatch(re.escape(f"{root}/{job_id}/chk-") + r"[0-9]+", checkpoint)):
-        raise ValueError("Checkpoint path does not belong to the registered Flink instance")
     try:
         flink.status(job_id)
     except FlinkError as error:
@@ -102,10 +105,19 @@ def archived_state_path(flink, instance, checkpoint, prior_savepoint=False):
     prefix = f"ecommerce:{instance['job_key']}:"
     if any(job["name"].startswith(prefix) and job["state"] not in TERMINAL for job in flink.overview()):
         raise RuntimeError("An active writer for this job still exists")
+
+
+def archived_state_path(flink, instance, checkpoint, prior_savepoint=False):
+    job_id = instance["flink_job_id"]
+    root = os.environ["CHECKPOINT_URI"].rstrip("/")
+    if not job_id or (not prior_savepoint and not re.fullmatch(re.escape(f"{root}/{job_id}/chk-") + r"[0-9]+", checkpoint)):
+        raise ValueError("Checkpoint path does not belong to the registered Flink instance")
+    require_archived_writer(flink, instance)
     return checkpoint
 
 
-def ensure(connection, flink, key, release, request_id, restore=False, recover_checkpoint=False, archived_checkpoint=None):
+def ensure(connection, flink, key, release, request_id, restore=False, recover_checkpoint=False, archived_checkpoint=None,
+           *, expected_instance=None, verified_offset=None, reuse_payment_input=False):
     jobs = job_catalog()
     if key not in jobs:
         raise ValueError("Unknown job")
@@ -114,7 +126,15 @@ def ensure(connection, flink, key, release, request_id, restore=False, recover_c
 
         verify(None, release, job_key=key)
     fn, target = jobs[key]
-    statements = fn(target)
+    if verified_offset is not None:
+        if (fn is not warehouse.cdc or target not in ("geolocation", "reviews", "order_payments")
+                or not os.environ["MYSQL_DATABASE"].endswith("_test") or not os.environ["DORIS_DATABASE"].endswith("_test")
+                or expected_instance is None or not verified_offset["matched"].get(target)
+                or not restore or recover_checkpoint or archived_checkpoint):
+            raise ValueError("Invalid local CDC alignment")
+        statements = fn(target, offset=verified_offset)
+    else:
+        statements = fn(target)
     if (recover_checkpoint or archived_checkpoint) and not restore:
         raise ValueError("Checkpoint recovery requires restore mode")
     if recover_checkpoint and archived_checkpoint:
@@ -131,10 +151,33 @@ def ensure(connection, flink, key, release, request_id, restore=False, recover_c
         if prior:
             return refresh(cursor, flink, prior)
         old = active(cursor, key)
+        if expected_instance is not None and (not old or old["id"] != expected_instance
+                                              or old["status"] not in ("RUNNING", "FAILED", "CREATED",
+                                                                       "INITIALIZING", "SUBMITTED", "RESTARTING")):
+            raise RuntimeError("Recovery target changed after preflight")
         savepoint = None
-        if archived_checkpoint:
+        if verified_offset is not None:
+            old = refresh(cursor, flink, old)
+            if (old["status"] != "FAILED" or old["release_version"] != release
+                    or any(j["state"] not in TERMINAL and j["name"].startswith(f"ecommerce:{key}:")
+                           for j in flink.overview())):
+                raise RuntimeError("CDC alignment requires a failed instance with no live writer")
+        elif archived_checkpoint:
             if not old or old["release_version"] != release:
                 raise RuntimeError("Checkpoint recovery requires the registered release")
+            if reuse_payment_input:
+                if (key != "dwd_trade_payment" or expected_instance is None or not restore
+                        or not os.environ["DORIS_DATABASE"].endswith("_test")):
+                    raise ValueError("Only local payment recovery can reuse the audited restore input")
+                require_archived_writer(flink, old)
+                cursor.execute("""SELECT evidence FROM operation_audit WHERE instance_id=%s AND action='restore-archived'
+                                  ORDER BY id DESC LIMIT 1""", (old["id"],))
+                if (cursor.fetchone() or {}).get("evidence") != archived_checkpoint:
+                    raise RuntimeError("Restore input differs from the active instance audit")
+            elif expected_instance is not None and old["flink_job_id"] != archived_checkpoint.split("/")[-2]:
+                old = refresh(cursor, flink, old)
+                if old["status"] != "FAILED":
+                    raise RuntimeError("Previous checkpoint requires a confirmed failed attempt")
             savepoint_root = os.environ["SAVEPOINT_URI"].rstrip("/")
             prior_savepoint = bool(re.fullmatch(re.escape(savepoint_root) + r"/savepoint-[0-9a-f]+-[0-9a-f]+",
                                                 archived_checkpoint))
@@ -146,7 +189,7 @@ def ensure(connection, flink, key, release, request_id, restore=False, recover_c
                     raise ValueError("Savepoint is not registered for this job and release")
             state_owner = old
             checkpoint_job_id = archived_checkpoint.rpartition("/")[0].rpartition("/")[2] if not prior_savepoint else None
-            if old["status"] == "FAILED" and (prior_savepoint or old["flink_job_id"] != checkpoint_job_id):
+            if reuse_payment_input or (old["status"] == "FAILED" and (prior_savepoint or old["flink_job_id"] != checkpoint_job_id)):
                 # A failed restore can have a JobID without having written a checkpoint.
                 cursor.execute("""SELECT * FROM job_instance WHERE job_key=%s AND release_version=%s AND id < %s
                                   AND (%s IS NULL OR flink_job_id=%s) AND flink_job_id IS NOT NULL
@@ -190,8 +233,11 @@ def ensure(connection, flink, key, release, request_id, restore=False, recover_c
                            (key, instance_id))
             action = ("restore-archived" if archived_checkpoint else "restore-checkpoint" if recover_checkpoint
                       else "restore" if restore else "ensure")
+            evidence = savepoint
+            if verified_offset is not None:
+                action, evidence = "cdc-align", json.dumps(verified_offset)
             cursor.execute("INSERT INTO operation_audit (action,job_key,instance_id,evidence) VALUES (%s,%s,%s,%s)",
-                           (action, key, instance_id, savepoint))
+                           (action, key, instance_id, evidence))
             connection.commit()
         except BaseException:
             connection.rollback()

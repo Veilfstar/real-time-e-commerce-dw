@@ -1,0 +1,347 @@
+{
+  "capacity": {
+    "jobs": 47,
+    "streaming_jobs": 45,
+    "minimum_steady_slots": 45,
+    "minimum_startup_slots": 45,
+    "registered_slots": 48,
+    "available_slots": 30,
+    "taskmanagers": 2,
+    "registered_slot_shortfall": 0,
+    "startup_slot_shortfall": 15,
+    "basis": "cold start, one slot per job, excluding memory and throughput"
+  },
+  "before": {
+    "dwd_trade_payment": {
+      "jid": "cf94c38acdd71c750c09dcdc23a70b75",
+      "checkpoint": 3976,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "cdc_reviews": {
+      "jid": "c61dbeac4e88521e14dedbe5d3de4de0",
+      "checkpoint": 10,
+      "failed": 0,
+      "external": true,
+      "restored": false
+    },
+    "sync_dws_review_order_1d": {
+      "jid": "e8d67fd45e90ee96702175c1630b7e5d",
+      "checkpoint": 3912,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_trade_region_1d": {
+      "jid": "c20320922b33fc0f942e52bc3d6dd5d6",
+      "checkpoint": 3991,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "cdc_geolocation": {
+      "jid": "1eb21eace70e67ab1263dfe6746da4b7",
+      "checkpoint": 12,
+      "failed": 0,
+      "external": true,
+      "restored": false
+    },
+    "sync_dws_customer_lifetime": {
+      "jid": "52b81d3fee53e7665a8ebe45b2519d9d",
+      "checkpoint": 3936,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dwd_order_review": {
+      "jid": "88642da388ff13d6988815e1c9aeb122",
+      "checkpoint": 3981,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "cdc_order_payments": {
+      "jid": "1b436958c80b1cc78d134e9bec909351",
+      "checkpoint": 11,
+      "failed": 0,
+      "external": true,
+      "restored": false
+    },
+    "dws_logistics_region_1d": {
+      "jid": "0ee3bdfb31c1ec72064f0dd41adbd1a2",
+      "checkpoint": 3953,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_customer_trade_1d": {
+      "jid": "ce6d839ab968fd35a6be173d15185f3a",
+      "checkpoint": 3942,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_customer_trade_1d": {
+      "jid": "7070c66b6f94423e96db7b6f114b78bd",
+      "checkpoint": 4002,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_review_order_1d": {
+      "jid": "21de0441d521e91346173de131567856",
+      "checkpoint": 3959,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dwd_trade_logistics": {
+      "jid": "d707c2e43ba362d344242981352e2ed1",
+      "checkpoint": 4017,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_trade_region_1d": {
+      "jid": "84d50965a01f6c958ae88c3a9888e4c0",
+      "checkpoint": 3925,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_payment_type_1d": {
+      "jid": "68c3fd806f0e347cc5fc333a6bb368cb",
+      "checkpoint": 3946,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_payment_type_1d": {
+      "jid": "0cda042895e03b5994564cf7da97e383",
+      "checkpoint": 3898,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_customer_lifetime": {
+      "jid": "35a9abe7a51593cad2e2c207f1c5e032",
+      "checkpoint": 4001,
+      "failed": 1,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_logistics_region_1d": {
+      "jid": "459f9a6eb5ffdf03488dc506d2ad4f8b",
+      "checkpoint": 3912,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    }
+  },
+  "repeat": {
+    "plan": {
+      "cdc_geolocation": "RUNNING",
+      "cdc_order_payments": "RUNNING",
+      "cdc_reviews": "RUNNING",
+      "dwd_order_review": "RUNNING",
+      "dwd_trade_logistics": "RUNNING",
+      "dwd_trade_payment": "RUNNING",
+      "dws_customer_lifetime": "RUNNING",
+      "dws_customer_trade_1d": "RUNNING",
+      "dws_logistics_region_1d": "RUNNING",
+      "dws_payment_type_1d": "RUNNING",
+      "dws_review_order_1d": "RUNNING",
+      "dws_trade_region_1d": "RUNNING",
+      "sync_dws_customer_lifetime": "RUNNING",
+      "sync_dws_customer_trade_1d": "RUNNING",
+      "sync_dws_logistics_region_1d": "RUNNING",
+      "sync_dws_payment_type_1d": "RUNNING",
+      "sync_dws_review_order_1d": "RUNNING",
+      "sync_dws_trade_region_1d": "RUNNING"
+    },
+    "restored": {}
+  },
+  "extensions": {
+    "actual": {
+      "payments": 103886,
+      "payment_centavos": "1600887212.00",
+      "customers": 93358,
+      "lifetime_orders": 96478,
+      "logistics_total_seconds": 77773790568,
+      "logistics_samples": 96446,
+      "on_time_samples": 96470,
+      "on_time_orders": 89936,
+      "review_count": 99224,
+      "review_score_sum": 405471,
+      "review_bad_count": 14575,
+      "geography_ods": 1000163,
+      "region_orders": 99441,
+      "region_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  },
+  "doris": {
+    "actual": {
+      "orders_view": 99441,
+      "delivered_view": 96478,
+      "canceled_view": 625,
+      "item_centavos_view": "1359164370.00",
+      "freight_centavos_view": "225190954.00",
+      "delivered_item_centavos_view": "1322149811.00",
+      "external_orders": 99441,
+      "external_item_centavos": "1359164370.00"
+    },
+    "differences": {}
+  },
+  "after": {
+    "dws_trade_region_1d": {
+      "jid": "c20320922b33fc0f942e52bc3d6dd5d6",
+      "checkpoint": 3994,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_review_order_1d": {
+      "jid": "21de0441d521e91346173de131567856",
+      "checkpoint": 3961,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_logistics_region_1d": {
+      "jid": "459f9a6eb5ffdf03488dc506d2ad4f8b",
+      "checkpoint": 3914,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_payment_type_1d": {
+      "jid": "68c3fd806f0e347cc5fc333a6bb368cb",
+      "checkpoint": 3948,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_logistics_region_1d": {
+      "jid": "0ee3bdfb31c1ec72064f0dd41adbd1a2",
+      "checkpoint": 3956,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "cdc_geolocation": {
+      "jid": "1eb21eace70e67ab1263dfe6746da4b7",
+      "checkpoint": 14,
+      "failed": 0,
+      "external": true,
+      "restored": false
+    },
+    "dwd_order_review": {
+      "jid": "88642da388ff13d6988815e1c9aeb122",
+      "checkpoint": 3983,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "cdc_reviews": {
+      "jid": "c61dbeac4e88521e14dedbe5d3de4de0",
+      "checkpoint": 13,
+      "failed": 0,
+      "external": true,
+      "restored": false
+    },
+    "dwd_trade_payment": {
+      "jid": "cf94c38acdd71c750c09dcdc23a70b75",
+      "checkpoint": 3978,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_customer_lifetime": {
+      "jid": "52b81d3fee53e7665a8ebe45b2519d9d",
+      "checkpoint": 3939,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_customer_trade_1d": {
+      "jid": "7070c66b6f94423e96db7b6f114b78bd",
+      "checkpoint": 4004,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dwd_trade_logistics": {
+      "jid": "d707c2e43ba362d344242981352e2ed1",
+      "checkpoint": 4020,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_trade_region_1d": {
+      "jid": "84d50965a01f6c958ae88c3a9888e4c0",
+      "checkpoint": 3927,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_payment_type_1d": {
+      "jid": "0cda042895e03b5994564cf7da97e383",
+      "checkpoint": 3900,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "sync_dws_customer_trade_1d": {
+      "jid": "ce6d839ab968fd35a6be173d15185f3a",
+      "checkpoint": 3944,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "cdc_order_payments": {
+      "jid": "1b436958c80b1cc78d134e9bec909351",
+      "checkpoint": 13,
+      "failed": 0,
+      "external": true,
+      "restored": false
+    },
+    "sync_dws_review_order_1d": {
+      "jid": "e8d67fd45e90ee96702175c1630b7e5d",
+      "checkpoint": 3914,
+      "failed": 0,
+      "external": true,
+      "restored": true
+    },
+    "dws_customer_lifetime": {
+      "jid": "35a9abe7a51593cad2e2c207f1c5e032",
+      "checkpoint": 4004,
+      "failed": 1,
+      "external": true,
+      "restored": true
+    }
+  },
+  "seconds": 70.25,
+  "advancing": [
+    "dws_trade_region_1d",
+    "dws_review_order_1d",
+    "sync_dws_logistics_region_1d",
+    "dws_payment_type_1d",
+    "dws_logistics_region_1d",
+    "cdc_geolocation",
+    "dwd_order_review",
+    "cdc_reviews",
+    "dwd_trade_payment",
+    "sync_dws_customer_lifetime",
+    "dws_customer_trade_1d",
+    "dwd_trade_logistics",
+    "sync_dws_trade_region_1d",
+    "sync_dws_payment_type_1d",
+    "sync_dws_customer_trade_1d",
+    "cdc_order_payments",
+    "sync_dws_review_order_1d",
+    "dws_customer_lifetime"
+  ],
+  "passed": true
+}

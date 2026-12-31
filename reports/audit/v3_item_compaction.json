@@ -1,0 +1,89 @@
+{
+  "job_id": "9274fa2aebfa731387e4a50b8bf932bf",
+  "elapsed_seconds": 5.56,
+  "before": {
+    "asset": "staging.latency_d2da01091bb5_ods_trade_order_item",
+    "snapshots": [
+      [
+        5,
+        "APPEND",
+        "2026-12-16T08:25:43.33"
+      ],
+      [
+        4,
+        "APPEND",
+        "2026-12-16T08:25:33.226"
+      ],
+      [
+        3,
+        "APPEND",
+        "2026-12-16T08:25:24.246"
+      ],
+      [
+        2,
+        "APPEND",
+        "2026-12-16T08:25:12.148"
+      ],
+      [
+        1,
+        "APPEND",
+        "2026-12-16T08:24:59.675"
+      ]
+    ],
+    "file_summary": [
+      [
+        6,
+        45508
+      ]
+    ],
+    "content": {
+      "rows": 300,
+      "sha256": "9df295788f398a861b0e26fb29bc3cdfb2478ab7377d102e1cfc8cf525ffde91"
+    }
+  },
+  "after": {
+    "asset": "staging.latency_d2da01091bb5_ods_trade_order_item",
+    "snapshots": [
+      [
+        6,
+        "COMPACT",
+        "2026-12-16T08:30:21.794"
+      ],
+      [
+        5,
+        "APPEND",
+        "2026-12-16T08:25:43.33"
+      ],
+      [
+        4,
+        "APPEND",
+        "2026-12-16T08:25:33.226"
+      ],
+      [
+        3,
+        "APPEND",
+        "2026-12-16T08:25:24.246"
+      ],
+      [
+        2,
+        "APPEND",
+        "2026-12-16T08:25:12.148"
+      ],
+      [
+        1,
+        "APPEND",
+        "2026-12-16T08:24:59.675"
+      ]
+    ],
+    "file_summary": [
+      [
+        2,
+        30751
+      ]
+    ],
+    "content": {
+      "rows": 300,
+      "sha256": "9df295788f398a861b0e26fb29bc3cdfb2478ab7377d102e1cfc8cf525ffde91"
+    }
+  }
+}

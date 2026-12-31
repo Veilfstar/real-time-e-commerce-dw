@@ -1,0 +1,1195 @@
+{
+  "run_id": "reliability_check_01",
+  "namespace": "latency_998a91ab1386_scenario",
+  "status": "COMPLETE",
+  "requested_interval_seconds": 0.1,
+  "source_transaction_rows": 5,
+  "workload": "order_items",
+  "scope": "original Olist order_items, one record per distinct sale date, MySQL CDC through dws_trade_amount_1d",
+  "clock": "host monotonic, MySQL COMMIT response to first matching Doris SELECT; polling every 2 seconds",
+  "cdf": "nearest rank",
+  "source_sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+  "jobs": {
+    "cdc_order_items": "6da2a5a7885a54051bd80d9eeaae6277",
+    "dws_trade_amount_1d": "61f929e555b231ac60bb0553dbc8a43a",
+    "dwd_trade_order_item": "7cc0df7c034d00204e210c487789f35d",
+    "sync_dws_trade_amount_1d": "ecaf97dd64ebd99bc4e872d82f6b7923"
+  },
+  "code_sha256": {
+    "warehouse.py": "8ee2de20317e51596643055cc766f43e52ebc9686fbbfd650bb5b59e5b185d15",
+    "model.py": "9bf37d21296dc3fbf5c6ae6763fd3e6d10603d679a5f43252b5fe8198c0dd451",
+    "replay_latency.py": "ca693e5b8e2f0c6e3632ec7c3b76328a289a39892470c07c6b6f16d736548b68"
+  },
+  "checkpoint_interval_seconds": 10,
+  "paimon_buckets": 1,
+  "other_registered_streams_running_before": 0,
+  "taskmanagers_before": [
+    {
+      "id": "192.168.80.9:46213-e69451",
+      "path": "pekko.tcp://flink@192.168.80.9:46213/user/rpc/taskmanager_0",
+      "dataPort": 36083,
+      "jmxPort": -1,
+      "timeSinceLastHeartbeat": 1798348630699,
+      "slotsNumber": 40,
+      "freeSlots": 40,
+      "totalResource": {
+        "cpuCores": 40.0,
+        "taskHeapMemory": 1459,
+        "taskOffHeapMemory": 0,
+        "managedMemory": 1372,
+        "networkMemory": 343,
+        "extendedResources": {}
+      },
+      "freeResource": {
+        "cpuCores": 40.0,
+        "taskHeapMemory": 1459,
+        "taskOffHeapMemory": 0,
+        "managedMemory": 1372,
+        "networkMemory": 343,
+        "extendedResources": {}
+      },
+      "hardware": {
+        "cpuCores": 14,
+        "physicalMemory": 16501112832,
+        "freeMemory": 1665138688,
+        "managedMemory": 1438814063
+      },
+      "memoryConfiguration": {
+        "frameworkHeap": 134217728,
+        "taskHeap": 1530082070,
+        "frameworkOffHeap": 134217728,
+        "taskOffHeap": 0,
+        "networkMemory": 359703515,
+        "managedMemory": 1438814063,
+        "jvmMetaspace": 268435456,
+        "jvmOverhead": 429496736,
+        "totalFlinkMemory": 3597035104,
+        "totalProcessMemory": 4294967296
+      }
+    }
+  ],
+  "dependency_seeds": {
+    "dwd.dwd_trade_order": {
+      "job_id": "d2d78fe81bd7d92b5ffbc7a7ad0d337f",
+      "rows": 20
+    },
+    "dim.dim_product": {
+      "job_id": "793b3436d06c6bdc3212f2037805b43f",
+      "rows": 20
+    }
+  },
+  "taskmanager_metrics": [
+    {
+      "elapsed_seconds": 0.0,
+      "metrics": {
+        "192.168.80.9:46213-e69451": {
+          "Status.JVM.Memory.NonHeap.Used": "147263464",
+          "Status.JVM.CPU.Load": "0.021934921557234165",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431596058",
+          "Status.JVM.Memory.Heap.Used": "181278432"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 10.0,
+      "metrics": {
+        "192.168.80.9:46213-e69451": {
+          "Status.JVM.Memory.NonHeap.Used": "194956224",
+          "Status.JVM.CPU.Load": "0.019934696683278914",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431773070",
+          "Status.JVM.Memory.Heap.Used": "270138880"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 20.0,
+      "metrics": {
+        "192.168.80.9:46213-e69451": {
+          "Status.JVM.Memory.NonHeap.Used": "194956224",
+          "Status.JVM.CPU.Load": "0.019934696683278914",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431773070",
+          "Status.JVM.Memory.Heap.Used": "270138880"
+        }
+      }
+    },
+    {
+      "elapsed_seconds": 30.0,
+      "metrics": {
+        "192.168.80.9:46213-e69451": {
+          "Status.JVM.Memory.NonHeap.Used": "198782368",
+          "Status.JVM.CPU.Load": "0.01578578541658983",
+          "Status.JVM.Memory.Direct.MemoryUsed": "431988313",
+          "Status.JVM.Memory.Heap.Used": "359267840"
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "event_id": "74c67d58975603b5991c1fb4a62910a0cd4338bcda9e79029e2e847d1577180b",
+      "order_id": "bfbd0f9bdef84302105ad712db648a6c",
+      "source_key": [
+        "bfbd0f9bdef84302105ad712db648a6c",
+        1
+      ],
+      "source_record": 84390,
+      "biz_date": "2016-09-15",
+      "expected_counts": [
+        "44.99",
+        "44.99",
+        "2.83",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:10.611165+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 38.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:10.596915+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "30489e0edbd0211f48c6b370decef27e7294d33427cc5176c2cebfe3641ba81d",
+      "order_id": "0c5d85fbd4b20a1d9d5fc6a29e739f36",
+      "source_key": [
+        "0c5d85fbd4b20a1d9d5fc6a29e739f36",
+        1
+      ],
+      "source_record": 5472,
+      "biz_date": "2017-01-25",
+      "expected_counts": [
+        "30.00",
+        "30.00",
+        "20.80",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:10.611165+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 38.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:10.600273+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "fd3d9c1b61759395542324e80c861909838e144b8ff1060b7edc842e911eafd0",
+      "order_id": "0880410ce1538dfc180e260708256fcb",
+      "source_key": [
+        "0880410ce1538dfc180e260708256fcb",
+        1
+      ],
+      "source_record": 3750,
+      "biz_date": "2017-02-25",
+      "expected_counts": [
+        "39.90",
+        "39.90",
+        "10.96",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:10.611165+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 38.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:10.601931+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "f76db16b2a91abc42612a080ed3e7f08e844c3e3388d495c501f96c07b09b8b1",
+      "order_id": "0476f6eca64ad7ce1bef51f7308871bd",
+      "source_key": [
+        "0476f6eca64ad7ce1bef51f7308871bd",
+        1
+      ],
+      "source_record": 1964,
+      "biz_date": "2017-03-27",
+      "expected_counts": [
+        "99.00",
+        "99.00",
+        "17.43",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:10.611165+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 38.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:10.603561+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "c8d2a1f72edbd018508d9ad9c8fff33d9445c5127219a0eb6f291a22610f6264",
+      "order_id": "01ebb9ed879d6fa1da4857ed617972ab",
+      "source_key": [
+        "01ebb9ed879d6fa1da4857ed617972ab",
+        1
+      ],
+      "source_record": 842,
+      "biz_date": "2017-04-27",
+      "expected_counts": [
+        "32.90",
+        "32.90",
+        "10.96",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:10.611165+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 38.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:10.604764+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "e7646ba2fe3ff010508f8b4c354560f39d387d499cdc6a3c99baeab70b2bd0a4",
+      "order_id": "01bb5b3cb7df4da98ea2214d083784c4",
+      "source_key": [
+        "01bb5b3cb7df4da98ea2214d083784c4",
+        1
+      ],
+      "source_record": 754,
+      "biz_date": "2017-05-28",
+      "expected_counts": [
+        "39.90",
+        "39.90",
+        "12.69",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.119293+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.092141+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "72bb9be14848400e21a016839df1d13c268e1a8384d1794d3d2def1425b4377f",
+      "order_id": "039749cde6a67a679fa5602f776cefa4",
+      "source_key": [
+        "039749cde6a67a679fa5602f776cefa4",
+        1
+      ],
+      "source_record": 1559,
+      "biz_date": "2017-06-27",
+      "expected_counts": [
+        "159.90",
+        "159.90",
+        "14.14",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.119293+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.095584+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "14d383abc24a547787f1c923e6df5b68e740a5d1cd5d730e7c4a1acd71a9c09f",
+      "order_id": "033cec9a46b0dd28fc10c800f9f3d878",
+      "source_key": [
+        "033cec9a46b0dd28fc10c800f9f3d878",
+        1
+      ],
+      "source_record": 1397,
+      "biz_date": "2017-07-28",
+      "expected_counts": [
+        "1199.90",
+        "1199.90",
+        "26.94",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.119293+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.098065+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "fc0fff0ef290eb0d1ae8894df78459094f195a06578bd6d8b04654c4c4dccbb0",
+      "order_id": "00685d31ae12e47470ba5c18ba74f22c",
+      "source_key": [
+        "00685d31ae12e47470ba5c18ba74f22c",
+        1
+      ],
+      "source_record": 166,
+      "biz_date": "2017-08-27",
+      "expected_counts": [
+        "59.00",
+        "59.00",
+        "16.17",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.119293+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.099992+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "4b7f52cafa13d8b754367db75aade2d65d14d52d6e3a3b667ac734b5235306bc",
+      "order_id": "01094e169d4b14edaf6954eeddb83633",
+      "source_key": [
+        "01094e169d4b14edaf6954eeddb83633",
+        1
+      ],
+      "source_record": 434,
+      "biz_date": "2017-09-27",
+      "expected_counts": [
+        "79.90",
+        "79.90",
+        "28.96",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.119293+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.101621+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "a6d971829c6992d9d8c2769c1617821c0b7eb001b24f9f354cec33873ed3edf8",
+      "order_id": "01358622f65717728b3b2ec2cf4e8812",
+      "source_key": [
+        "01358622f65717728b3b2ec2cf4e8812",
+        1
+      ],
+      "source_record": 532,
+      "biz_date": "2017-10-28",
+      "expected_counts": [
+        "13.99",
+        "13.99",
+        "7.78",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.613299+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.591355+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "e42cd7e5652e6fc17d23c5928f8c3e74125584f262895ebb742d124f9e7249cd",
+      "order_id": "00a174dbf11967d260033fa6ab711493",
+      "source_key": [
+        "00a174dbf11967d260033fa6ab711493",
+        1
+      ],
+      "source_record": 246,
+      "biz_date": "2017-11-27",
+      "expected_counts": [
+        "249.90",
+        "249.90",
+        "41.53",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.613299+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.592911+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "483f66fdc42a86d59f26a5d5da173aa6bdbb9d0387996d166b8e023347e690a8",
+      "order_id": "023b3575b6649cf01cb239c0e9603262",
+      "source_key": [
+        "023b3575b6649cf01cb239c0e9603262",
+        1
+      ],
+      "source_record": 959,
+      "biz_date": "2017-12-28",
+      "expected_counts": [
+        "149.90",
+        "149.90",
+        "21.54",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.613299+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.594123+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "fea0165eeec4be87fc7e96907225af3d28f910c648f184fb9511c1c46b7130b9",
+      "order_id": "016f868b096c236312e8bcb818ccd11d",
+      "source_key": [
+        "016f868b096c236312e8bcb818ccd11d",
+        1
+      ],
+      "source_record": 618,
+      "biz_date": "2018-01-27",
+      "expected_counts": [
+        "29.99",
+        "29.99",
+        "7.78",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.613299+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.596905+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "b90eb50553be6a898ab220282916f0071665e96f177ced54ab5f3a1178636a3f",
+      "order_id": "001021efaa8636c29475e7734483457d",
+      "source_key": [
+        "001021efaa8636c29475e7734483457d",
+        1
+      ],
+      "source_record": 24,
+      "biz_date": "2018-02-27",
+      "expected_counts": [
+        "49.00",
+        "49.00",
+        "15.10",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:11.613299+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 37.203,
+      "mysql_audit_write_utc": "2026-12-27T05:19:11.600518+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "b1b68450760492cb7de54531be9b02a39d2baccd6996c39258a15e7591978102",
+      "order_id": "01074135a88ffa5978eaadfc7f482f2b",
+      "source_key": [
+        "01074135a88ffa5978eaadfc7f482f2b",
+        1
+      ],
+      "source_record": 431,
+      "biz_date": "2018-03-30",
+      "expected_counts": [
+        "89.90",
+        "89.90",
+        "26.71",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:12.114944+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 36.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:12.082191+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "0581ec3fb7bdb7ed75e9dc6ff19d28034eef21439558868fe47f8fadbeacd819",
+      "order_id": "008a40c2b8b21893e04945ce58854b55",
+      "source_key": [
+        "008a40c2b8b21893e04945ce58854b55",
+        1
+      ],
+      "source_record": 206,
+      "biz_date": "2018-04-29",
+      "expected_counts": [
+        "99.00",
+        "99.00",
+        "13.00",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:12.114944+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 36.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:12.083631+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "0a0ab03606dfcd719a4e02eb8da3178f1aff1294794cd4630b3f7ca8f6701b17",
+      "order_id": "016fbc333d66b414be541c6159576c40",
+      "source_key": [
+        "016fbc333d66b414be541c6159576c40",
+        1
+      ],
+      "source_record": 619,
+      "biz_date": "2018-05-30",
+      "expected_counts": [
+        "84.90",
+        "84.90",
+        "18.52",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:12.114944+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 36.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:12.085082+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "b9bc7238c2f67cfc05bed57b7c0d02ca9dbe3f48d1998fdd066660b61259f89c",
+      "order_id": "033dac2c6721b55b4323f622ea5c1500",
+      "source_key": [
+        "033dac2c6721b55b4323f622ea5c1500",
+        1
+      ],
+      "source_record": 1400,
+      "biz_date": "2018-06-29",
+      "expected_counts": [
+        "259.90",
+        "259.90",
+        "20.73",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:12.114944+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 36.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:12.086344+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    },
+    {
+      "event_id": "5948b1711c1cfc6f5c743e936489cb1be645df28d85a649b158ebbc5c3e3a542",
+      "order_id": "015e051dbb2407d4bd305635e46b732f",
+      "source_key": [
+        "015e051dbb2407d4bd305635e46b732f",
+        1
+      ],
+      "source_record": 587,
+      "biz_date": "2018-07-30",
+      "expected_counts": [
+        "29.00",
+        "29.00",
+        "15.30",
+        1
+      ],
+      "commit_ack_utc": "2026-12-27T05:19:12.114944+00:00",
+      "doris_visible_utc": "2026-12-27T05:19:48.823550+00:00",
+      "latency_seconds": 36.703,
+      "mysql_audit_write_utc": "2026-12-27T05:19:12.088250+00:00",
+      "paimon": {
+        "ods": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646"
+        },
+        "dwd": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627"
+        },
+        "dws": {
+          "first_snapshot": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673"
+        }
+      }
+    }
+  ],
+  "requested": 20,
+  "committed": 20,
+  "visible": 20,
+  "timeout_seconds_after_last_scheduled_send": 360,
+  "target_p95_seconds": 120,
+  "latency_p50_seconds": 37.203,
+  "latency_p95_seconds": 38.203,
+  "doris_query_p50_ms": 15.0,
+  "doris_query_p95_ms": 16.0,
+  "source_commit_rate_per_second": 10.0,
+  "observed_throughput_per_second": 0.524,
+  "target_met": true,
+  "flink": {
+    "cdc_order_items": {
+      "state": "RUNNING",
+      "job_id": "6da2a5a7885a54051bd80d9eeaae6277",
+      "completed_during_measurement": 3,
+      "failed_during_measurement": 0,
+      "latest_checkpoint": {
+        "id": 7,
+        "end_to_end_duration": 80,
+        "checkpointed_size": 4228,
+        "state_size": 4228,
+        "external_path": "hdfs://namenode:8020/backfill/latency_998a91ab1386_scenario/checkpoints/6da2a5a7885a54051bd80d9eeaae6277/chk-7"
+      },
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 3380,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 20,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 59739,
+            "accumulated-busy-time": 2508.0
+          }
+        },
+        {
+          "id": "c27dcf7b54ef6bfd6cff02ca8870b681",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 3612,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 20,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 67536,
+            "accumulated-busy-time": 0.0
+          }
+        }
+      ]
+    },
+    "dws_trade_amount_1d": {
+      "state": "RUNNING",
+      "job_id": "61f929e555b231ac60bb0553dbc8a43a",
+      "completed_during_measurement": 3,
+      "failed_during_measurement": 0,
+      "latest_checkpoint": {
+        "id": 6,
+        "end_to_end_duration": 514,
+        "checkpointed_size": 15244,
+        "state_size": 15244,
+        "external_path": "hdfs://namenode:8020/backfill/latency_998a91ab1386_scenario/checkpoints/61f929e555b231ac60bb0553dbc8a43a/chk-6"
+      },
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 980,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 20,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 70880,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "90bea66de1c231edf33913ecd54406c1",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 1212,
+            "read-bytes-complete": true,
+            "write-bytes": 2100,
+            "write-bytes-complete": true,
+            "read-records": 20,
+            "read-records-complete": true,
+            "write-records": 20,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 79710,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "19843528532cdce10b652a1bfda378b5",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 2332,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 20,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 66651,
+            "accumulated-busy-time": 3373.0
+          }
+        }
+      ]
+    },
+    "dwd_trade_order_item": {
+      "state": "RUNNING",
+      "job_id": "7cc0df7c034d00204e210c487789f35d",
+      "completed_during_measurement": 3,
+      "failed_during_measurement": 0,
+      "latest_checkpoint": {
+        "id": 5,
+        "end_to_end_duration": 60,
+        "checkpointed_size": 37289,
+        "state_size": 37289,
+        "external_path": "hdfs://namenode:8020/backfill/latency_998a91ab1386_scenario/checkpoints/7cc0df7c034d00204e210c487789f35d/chk-5"
+      },
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 3220,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 20,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 61599,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "feca28aff5a3958840bee985ee7de4d3",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 2100,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 20,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 62101,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "605b35e407e90cda15ad084365733fdd",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 1836,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 20,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 61985,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "7d712d6dc8052fdb4c87a1c5ef9c2772",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 5708,
+            "read-bytes-complete": true,
+            "write-bytes": 4020,
+            "write-bytes-complete": true,
+            "read-records": 40,
+            "read-records-complete": true,
+            "write-records": 20,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 61317,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "c337693b6b89f73d2ca95f85c008eb36",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 6244,
+            "read-bytes-complete": true,
+            "write-bytes": 4556,
+            "write-bytes-complete": true,
+            "read-records": 40,
+            "read-records-complete": true,
+            "write-records": 20,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 62423,
+            "accumulated-busy-time": 0.0
+          }
+        },
+        {
+          "id": "0254b2c9dccf526bb5ff289bdb7d49cb",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 4750,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 20,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 55026,
+            "accumulated-busy-time": 6148.0
+          }
+        }
+      ]
+    },
+    "sync_dws_trade_amount_1d": {
+      "state": "RUNNING",
+      "job_id": "ecaf97dd64ebd99bc4e872d82f6b7923",
+      "completed_during_measurement": 4,
+      "failed_during_measurement": 0,
+      "latest_checkpoint": {
+        "id": 5,
+        "end_to_end_duration": 34,
+        "checkpointed_size": 973,
+        "state_size": 973,
+        "external_path": "hdfs://namenode:8020/backfill/latency_998a91ab1386_scenario/checkpoints/ecaf97dd64ebd99bc4e872d82f6b7923/chk-5"
+      },
+      "vertices": [
+        {
+          "id": "cbc357ccb763df2852fee8c4fc7d55f2",
+          "parallelism": 1,
+          "metrics": {
+            "read-bytes": 0,
+            "read-bytes-complete": true,
+            "write-bytes": 0,
+            "write-bytes-complete": true,
+            "read-records": 0,
+            "read-records-complete": true,
+            "write-records": 0,
+            "write-records-complete": true,
+            "accumulated-backpressured-time": 0,
+            "accumulated-idle-time": 49570,
+            "accumulated-busy-time": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "other_registered_streams_protected": 0,
+  "taskmanagers_after": [
+    {
+      "id": "192.168.80.9:46213-e69451",
+      "path": "pekko.tcp://flink@192.168.80.9:46213/user/rpc/taskmanager_0",
+      "dataPort": 36083,
+      "jmxPort": -1,
+      "timeSinceLastHeartbeat": 1798348780696,
+      "slotsNumber": 40,
+      "freeSlots": 36,
+      "totalResource": {
+        "cpuCores": 40.0,
+        "taskHeapMemory": 1459,
+        "taskOffHeapMemory": 0,
+        "managedMemory": 1372,
+        "networkMemory": 343,
+        "extendedResources": {}
+      },
+      "freeResource": {
+        "cpuCores": 36.0,
+        "taskHeapMemory": 1313,
+        "taskOffHeapMemory": 0,
+        "managedMemory": 1234,
+        "networkMemory": 308,
+        "extendedResources": {}
+      },
+      "hardware": {
+        "cpuCores": 14,
+        "physicalMemory": 16501112832,
+        "freeMemory": 1665138688,
+        "managedMemory": 1438814063
+      },
+      "memoryConfiguration": {
+        "frameworkHeap": 134217728,
+        "taskHeap": 1530082070,
+        "frameworkOffHeap": 134217728,
+        "taskOffHeap": 0,
+        "networkMemory": 359703515,
+        "managedMemory": 1438814063,
+        "jvmMetaspace": 268435456,
+        "jvmOverhead": 429496736,
+        "totalFlinkMemory": 3597035104,
+        "totalProcessMemory": 4294967296
+      }
+    }
+  ],
+  "paimon": {
+    "ods": {
+      "snapshots": [
+        {
+          "id": 1,
+          "commit_time_utc": "2026-12-27 05:19:19.646",
+          "rows": 20
+        }
+      ],
+      "latest_data_files": 1
+    },
+    "dwd": {
+      "snapshots": [
+        {
+          "id": 1,
+          "commit_time_utc": "2026-12-27 05:19:29.627",
+          "rows": 20
+        }
+      ],
+      "latest_data_files": 1
+    },
+    "dws": {
+      "snapshots": [
+        {
+          "id": 1,
+          "commit_time_utc": "2026-12-27 05:19:42.673",
+          "rows": 20
+        }
+      ],
+      "latest_data_files": 1
+    }
+  },
+  "stage_durations_seconds": {
+    "mysql_to_ods": {
+      "samples": 20,
+      "p50": 8.032701,
+      "p95": 9.034835
+    },
+    "ods_to_dwd": {
+      "samples": 20,
+      "p50": 9.981,
+      "p95": 9.981
+    },
+    "dwd_to_dws": {
+      "samples": 20,
+      "p50": 13.046,
+      "p95": 13.046
+    },
+    "dws_to_doris": {
+      "samples": 20,
+      "p50": 6.15055,
+      "p95": 6.15055
+    }
+  },
+  "cleanup_states": {
+    "7cc0df7c034d00204e210c487789f35d": "CANCELED",
+    "61f929e555b231ac60bb0553dbc8a43a": "CANCELED",
+    "ecaf97dd64ebd99bc4e872d82f6b7923": "CANCELED",
+    "6da2a5a7885a54051bd80d9eeaae6277": "CANCELED"
+  },
+  "acceptance_issues": [],
+  "accepted": true
+}

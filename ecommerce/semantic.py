@@ -1,6 +1,9 @@
 """Approved Olist metric queries. SQL identifiers and expressions are registry-owned."""
 import os
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass
+from queue import Empty, LifoQueue
+from time import monotonic
 
 from .warehouse import identifier
 
@@ -81,7 +84,16 @@ class MetricError(ValueError):
     pass
 
 
-def compile_query(metrics, dimensions, start, end, order_by=None, limit=100, *, database=None, external_catalog=None):
+ITEM_DAILY_AGGREGATES = {
+    "item_amount": "SUM(item_amount)",
+    "delivered_item_amount": "SUM(delivered_item_amount)",
+    "freight_amount": "SUM(freight_amount)",
+    "item_line_count": "COALESCE(SUM(item_line_count),0)",
+}
+
+
+def compile_query(metrics, dimensions, start, end, order_by=None, limit=100, *, database=None, external_catalog=None,
+                  allow_daily_rollup=False):
     if not metrics or len(set(metrics)) != len(metrics) or len(set(dimensions)) != len(dimensions):
         raise MetricError("INVALID_QUERY")
     if start >= end or (end - start).days > 3660 or not 1 <= limit <= 1000:
@@ -95,11 +107,17 @@ def compile_query(metrics, dimensions, start, end, order_by=None, limit=100, *, 
     if any(set(dimensions) - set(definition.dimensions) for definition in definitions):
         raise MetricError("INVALID_DIMENSION")
     source = definitions[0].relation
+    aggregates = [definition.aggregate for definition in definitions]
     date_field = definitions[0].date_field
     database = identifier(database or os.environ["DORIS_DATABASE"])
     source_assets = [source]
     where = f" WHERE {date_field}>=%s AND {date_field}<%s"
-    if source == "customer_period":
+    if (allow_daily_rollup and source == "dwd.dwd_trade_order_item" and set(dimensions) <= {"biz_date"}
+            and set(metrics) <= ITEM_DAILY_AGGREGATES.keys()):
+        source_assets = ["dws_trade_amount_1d"]
+        source = database + "." + source_assets[0]
+        aggregates = [ITEM_DAILY_AGGREGATES[metric] for metric in metrics]
+    elif source == "customer_period":
         source = f"""(SELECT customer_unique_id, SUM(delivered_order_count) AS orders,
                       SUM(delivered_item_amount) AS amount
                    FROM {database}.dws_customer_trade_1d {where} GROUP BY customer_unique_id) AS customer_period"""
@@ -119,7 +137,7 @@ def compile_query(metrics, dimensions, start, end, order_by=None, limit=100, *, 
             ordering += ", " + ", ".join(dimensions)
     elif dimensions:
         ordering = " ORDER BY " + ", ".join(dimensions)
-    select = dimensions + [f"{definition.aggregate} AS {name}" for name, definition in zip(metrics, definitions)]
+    select = dimensions + [f"{aggregate} AS {name}" for name, aggregate in zip(metrics, aggregates, strict=True)]
     group = " GROUP BY " + ", ".join(dimensions) if dimensions else ""
     sql = f"SELECT {', '.join(select)} FROM {source}{where}{group}{ordering} LIMIT %s"
     return sql, (start, end, limit), source_assets
@@ -132,3 +150,79 @@ def connect():
                            user=os.environ["DORIS_QUERY_USER"], password=os.environ["DORIS_QUERY_PASSWORD"],
                            cursorclass=pymysql.cursors.DictCursor,
                            autocommit=True, connect_timeout=5, read_timeout=30, write_timeout=10)
+
+
+class QueryConnectionPool:
+    """Bound the number of connections used by one API worker process."""
+
+    def __init__(self, size, acquire_timeout=2, idle_timeout=30):
+        if size < 0:
+            raise ValueError("DORIS_QUERY_POOL_SIZE must be nonnegative")
+        self.size = size
+        self.acquire_timeout = acquire_timeout
+        self.idle_timeout = idle_timeout
+        self.slots = LifoQueue(maxsize=size)
+        for _ in range(size):
+            self.slots.put_nowait((None, 0))
+
+    @contextmanager
+    def connection(self):
+        with self._lease() as (connection, _):
+            yield connection
+
+    @staticmethod
+    def _discard(connection):
+        from pymysql import MySQLError
+
+        if connection is not None and connection.open:
+            with suppress(MySQLError, OSError):
+                connection.close()
+
+    @contextmanager
+    def _lease(self, fresh=False):
+        if not self.size:
+            with connect() as connection:
+                yield connection, False
+            return
+
+        try:
+            connection, returned_at = self.slots.get(timeout=self.acquire_timeout)
+        except Empty:
+            raise TimeoutError("Doris query connection pool exhausted") from None
+
+        try:
+            if connection is not None and (fresh or not connection.open or monotonic() - returned_at >= self.idle_timeout):
+                self._discard(connection)
+                connection = None
+            reused = connection is not None
+            if not reused:
+                connection = connect()
+            yield connection, reused
+        except BaseException:
+            failed, connection = connection, None
+            self._discard(failed)
+            raise
+        finally:
+            self.slots.put_nowait((connection, monotonic()))
+
+    def fetch_metrics(self, sql, params):
+        """Retry a registry-generated SELECT once if an idle server session disappeared."""
+        from pymysql.constants import CR
+        from pymysql.err import OperationalError
+
+        for fresh in (False, True):
+            reused = False
+            try:
+                with self._lease(fresh) as (connection, reused), connection.cursor() as cursor:
+                    cursor.execute(sql, params)
+                    return cursor.fetchall()
+            except OperationalError as error:
+                if (not reused or not error.args or error.args[0] not in (CR.CR_SERVER_GONE_ERROR, CR.CR_SERVER_LOST)
+                        or isinstance(error.__context__, TimeoutError)):
+                    raise
+
+    def close(self):
+        # The ASGI lifespan closes the pool after outstanding requests exit.
+        while not self.slots.empty():
+            connection, _ = self.slots.get_nowait()
+            self._discard(connection)

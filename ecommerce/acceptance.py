@@ -126,18 +126,56 @@ def validate_extensions(batch, database=None, external_catalog=None):
     return doris_checks(checks)
 
 
+def validate_payments():
+    """Compare every payment key and every daily payment type in a quiet test window."""
+    from pymysql.cursors import SSCursor
+    from . import cdc_alignment, replay
+
+    catalog = warehouse.identifier(os.environ["DORIS_EXTERNAL_CATALOG"])
+    db = warehouse.identifier(os.environ["DORIS_DATABASE"])
+    counts = cdc_alignment.verify({"order_payments"})["matched"]
+    expected = {}
+    with (replay.connect() as mysql, mysql.cursor(SSCursor) as src,
+          semantic.connect() as doris, doris.cursor(SSCursor) as dest):
+        src.execute("""SELECT p.order_id,p.payment_sequential,DATE(o.order_purchase_timestamp),
+                       COALESCE(p.payment_type,'UNKNOWN'),p.payment_installments,p.payment_value
+                       FROM order_payments p JOIN orders o ON p.order_id=o.order_id
+                       ORDER BY p.order_id,p.payment_sequential""")
+        dest.execute(f"""SELECT order_id,payment_sequential,order_date,payment_type,
+                         payment_installments,payment_value FROM {catalog}.dwd.dwd_trade_payment
+                         ORDER BY order_id,payment_sequential""")
+
+        def accumulate():
+            for row in src:
+                key = row[2:4]
+                amount, lines = expected.get(key, (Decimal(0), 0))
+                expected[key] = (amount + row[5], lines + 1)
+                yield row
+
+        counts["detail"] = cdc_alignment.compare(accumulate(), dest, "payment detail")
+        if counts["detail"] != counts["order_payments"]:
+            raise RuntimeError("Missing order for source payment")
+        for layer, schema in (("daily", catalog + ".dws"), ("serving", db)):
+            dest.execute(f"""SELECT order_date,payment_type,payment_amount,payment_record_count
+                             FROM {schema}.dws_payment_type_1d ORDER BY order_date,payment_type""")
+            rows = (key + expected[key] for key in sorted(expected))
+            counts[layer] = cdc_alignment.compare(rows, dest, layer)
+    return {"matched": counts, "differences": {}}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=("lake", "doris", "extensions"))
+    parser.add_argument("target", choices=("lake", "doris", "extensions", "payments"))
     parser.add_argument("--batch", choices=("A", "B", "C"), default="A")
     parser.add_argument("--database")
     parser.add_argument("--external-catalog")
     args = parser.parse_args()
     if args.target == "extensions" and args.batch == "A":
         parser.error("Extension checks require B or C")
-    if bool(args.database) != bool(args.external_catalog) or (args.target == "lake" and args.database):
+    if bool(args.database) != bool(args.external_catalog) or (args.target in ("lake", "payments") and args.database):
         parser.error("Set both serving selectors for a Doris or extension check")
     operations = {"lake": lambda: validate_lake(args.batch),
+                  "payments": validate_payments,
                   "doris": lambda: validate_doris(args.database, args.external_catalog),
                   "extensions": lambda: validate_extensions(args.batch, args.database, args.external_catalog)}
     result = operations[args.target]()

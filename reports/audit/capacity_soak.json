@@ -1,0 +1,38 @@
+{
+  "scheduled_seconds": 180,
+  "streams": {
+    "orders": {
+      "run_id": "capacity_orders",
+      "rows": {
+        "ods": 600,
+        "dwd": 600,
+        "dws": 600,
+        "doris": 600
+      },
+      "send_span_seconds": 179.766,
+      "p95_seconds": 57.531,
+      "source_rate": 3.31,
+      "sampled_peak_pending": 195,
+      "completed_checkpoints": 85,
+      "failed_checkpoints": 0
+    },
+    "order_items": {
+      "run_id": "capacity_order_items",
+      "rows": {
+        "ods": 600,
+        "dwd": 600,
+        "dws": 600,
+        "doris": 600
+      },
+      "send_span_seconds": 179.984,
+      "p95_seconds": 57.187,
+      "source_rate": 3.306,
+      "sampled_peak_pending": 195,
+      "completed_checkpoints": 83,
+      "failed_checkpoints": 0
+    }
+  },
+  "issues": [],
+  "overlap_seconds": 164.709,
+  "accepted": true
+}

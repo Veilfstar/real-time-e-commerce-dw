@@ -92,13 +92,12 @@ model("dwd", "dwd_trade_order", "A", "order_id",
 model("dwd", "dwd_trade_order_item", "A", "order_id order_item_id",
       "order_id:STRING order_item_id:INT product_id:STRING seller_id:STRING category_code:STRING "
       "customer_state:STRING order_status:STRING biz_date:DATE price:DECIMAL(18,2) freight_value:DECIMAL(18,2)",
-      "ods.ods_trade_order_item dwd.dwd_trade_order dim.dim_product dim.dim_seller",
+      "ods.ods_trade_order_item dwd.dwd_trade_order dim.dim_product",
       f"""SELECT i.order_id, i.order_item_id, COALESCE(i.product_id,'UNKNOWN'),
                  COALESCE(i.seller_id,'UNKNOWN'), COALESCE(p.category_code,'UNKNOWN'), o.customer_state,
                  o.order_status, o.biz_date, i.price, i.freight_value
           FROM ods.ods_trade_order_item i JOIN dwd.dwd_trade_order o ON i.order_id=o.order_id
           LEFT JOIN dim.dim_product p ON i.product_id=p.product_id
-          LEFT JOIN dim.dim_seller s ON i.seller_id=s.seller_id
           WHERE NOT {ITEM_INVALID}""")
 
 model("quality", "quarantine_order", "A", "order_id",
